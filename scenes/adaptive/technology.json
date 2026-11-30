@@ -1,0 +1,56 @@
+{
+  "brief": {
+    "illustrative": true,
+    "structure": "current-event-to-history",
+    "seed": 215,
+    "hook": "A dispatch tool goes live",
+    "research": {
+      "trendingTopic": "A small dispatch launch",
+      "subjectName": "Ivo Sen",
+      "currentEvent": "A dispatch tool goes live.",
+      "eventDate": "2026-05-14",
+      "researchedAt": "2026-05-15T12:00:00Z",
+      "popularityScore": 73,
+      "contentCategory": "Technology entrepreneur",
+      "sourceUrls": [],
+      "facts": [
+        {
+          "id": "launch",
+          "text": "The dispatch tool went live.",
+          "date": "2026-05-14",
+          "role": "current",
+          "headline": "It goes live",
+          "environment": "office",
+          "motion": "point"
+        },
+        {
+          "id": "origin",
+          "text": "Ivo first sketched the idea in class.",
+          "date": "2024-07-06",
+          "role": "origin",
+          "headline": "A classroom sketch",
+          "environment": "classroom",
+          "motion": "think"
+        },
+        {
+          "id": "trial",
+          "text": "The first trial ran on one server.",
+          "date": "2025-01-18",
+          "role": "practice",
+          "headline": "One server",
+          "environment": "laboratory",
+          "motion": "work"
+        },
+        {
+          "id": "impact",
+          "text": "Then a second team signed up.",
+          "date": "2026-05-15",
+          "role": "result",
+          "headline": "The second team",
+          "environment": "office",
+          "motion": "celebration"
+        }
+      ]
+    }
+  }
+}

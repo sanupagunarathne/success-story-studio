@@ -1,0 +1,230 @@
+{
+  "storyboard": {
+    "version": 2,
+    "illustrative": true,
+    "subject": "Mara Vale",
+    "category": "Sports",
+    "structure": "reverse-timeline",
+    "seed": 153,
+    "hook": "The final leg",
+    "research": {
+      "trendingTopic": "A relay finish",
+      "subjectName": "Mara Vale",
+      "currentEvent": "Mara wins a relay.",
+      "eventDate": "2026-05-14",
+      "researchedAt": "2026-05-15T12:00:00Z",
+      "popularityScore": 87,
+      "contentCategory": "Sports",
+      "sourceUrls": [],
+      "facts": [
+        {
+          "id": "finish",
+          "text": "Mara took the final relay leg.",
+          "date": "2026-05-14"
+        },
+        {
+          "id": "drills",
+          "text": "Weeks earlier, she practiced the handoff.",
+          "date": "2026-03-03"
+        },
+        {
+          "id": "start",
+          "text": "It began with a run before dawn.",
+          "date": "2025-12-02"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "finish",
+        "duration": 3,
+        "environment": "stadium",
+        "title": [
+          "THE FINAL LEG"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 174,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "run",
+          "period": 1.15,
+          "stride": 91
+        },
+        "camera": {
+          "ease": "none",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 686,
+            "y": 1160,
+            "zoom": 1.18
+          }
+        },
+        "factIds": [
+          "finish"
+        ],
+        "props": [
+          {
+            "type": "marker",
+            "x": 635,
+            "y": 1090,
+            "accent": "gold"
+          },
+          {
+            "type": "trophy",
+            "x": 786,
+            "y": 892,
+            "accent": "gold",
+            "scale": 0.9
+          }
+        ]
+      },
+      {
+        "id": "drills",
+        "duration": 3,
+        "environment": "street",
+        "title": [
+          "REWIND TO",
+          "THE DRILLS"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 320,
+          "y": 1160,
+          "scale": 1.64,
+          "motion": "walk"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 440,
+            "y": 1160,
+            "zoom": 0.92
+          }
+        },
+        "factIds": [
+          "drills"
+        ],
+        "text": {
+          "placement": "upper",
+          "animation": "slide"
+        },
+        "transition": {
+          "type": "dissolve",
+          "duration": 0.48
+        },
+        "props": [
+          {
+            "type": "marker",
+            "x": 727,
+            "y": 1090,
+            "accent": "grey"
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "duration": 3.5,
+        "environment": "outdoors",
+        "title": [
+          "BEFORE DAWN"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 444,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "idle",
+          "period": 1.24,
+          "stride": 69
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 570,
+            "y": 1160,
+            "zoom": 1.22
+          }
+        },
+        "factIds": [
+          "start"
+        ],
+        "actions": [
+          {
+            "at": 0.8,
+            "motion": "run",
+            "blend": 0.15
+          }
+        ],
+        "text": {
+          "placement": "lower",
+          "align": "center",
+          "animation": "fade"
+        },
+        "transition": {
+          "type": "dip",
+          "duration": 0.54
+        }
+      }
+    ],
+    "narration": [
+      {
+        "id": "line-0",
+        "text": "Mara took the final relay leg.",
+        "start": 0.18,
+        "duration": 2.6,
+        "factIds": [
+          "finish"
+        ]
+      },
+      {
+        "id": "line-1",
+        "text": "Weeks earlier, she practiced the handoff.",
+        "start": 3.18,
+        "duration": 2.6,
+        "factIds": [
+          "drills"
+        ]
+      },
+      {
+        "id": "line-2",
+        "text": "It began with a run before dawn.",
+        "start": 6.18,
+        "duration": 3.1,
+        "factIds": [
+          "start"
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "kind": "music",
+        "file": "demo/ambient.ogg",
+        "start": 0,
+        "duration": 9.5,
+        "volume": 0.16
+      },
+      {
+        "kind": "sfx",
+        "file": "demo/chime.ogg",
+        "start": 2.25,
+        "duration": 0.42,
+        "volume": 0.34
+      }
+    ]
+  }
+}

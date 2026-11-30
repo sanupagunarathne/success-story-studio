@@ -1,0 +1,313 @@
+{
+  "storyboard": {
+    "version": 2,
+    "illustrative": true,
+    "subject": "Lena Moss",
+    "category": "Inventor",
+    "structure": "mystery-revelation",
+    "seed": 951,
+    "hook": "Why the rattle?",
+    "research": {
+      "trendingTopic": "A quiet wheel prototype",
+      "subjectName": "Lena Moss",
+      "currentEvent": "Lena demonstrates a quieter wheel.",
+      "eventDate": "2026-05-14",
+      "researchedAt": "2026-05-15T12:00:00Z",
+      "popularityScore": 69,
+      "contentCategory": "Inventor",
+      "sourceUrls": [],
+      "facts": [
+        {
+          "id": "question",
+          "text": "Why did the wheel rattle?",
+          "date": "2025-04-18"
+        },
+        {
+          "id": "clue",
+          "text": "She traced the sound to the hub.",
+          "date": "2025-04-22"
+        },
+        {
+          "id": "setback",
+          "text": "The first sleeve cracked during a test.",
+          "date": "2025-05-14"
+        },
+        {
+          "id": "reveal",
+          "text": "A split sleeve changed the result.",
+          "date": "2025-08-26"
+        },
+        {
+          "id": "result",
+          "text": "The new wheel ran quietly.",
+          "date": "2026-05-14"
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "question",
+        "duration": 3,
+        "environment": "workshop",
+        "title": [
+          "WHY THE RATTLE?"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 460,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "think"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 460,
+            "y": 1160,
+            "zoom": 1.25
+          }
+        },
+        "factIds": [
+          "question"
+        ],
+        "props": [
+          {
+            "type": "prototype",
+            "x": 710,
+            "y": 774,
+            "accent": "grey",
+            "scale": 1.2
+          }
+        ]
+      },
+      {
+        "id": "clue",
+        "duration": 3,
+        "environment": "laboratory",
+        "title": [
+          "TRACE THE SOUND"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 408,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "point"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 570,
+            "y": 1160,
+            "zoom": 1.05
+          }
+        },
+        "factIds": [
+          "clue"
+        ],
+        "text": {
+          "placement": "lower",
+          "align": "right",
+          "animation": "slide"
+        },
+        "props": [
+          {
+            "type": "prototype",
+            "x": 685,
+            "y": 752,
+            "accent": "blue",
+            "scale": 1.15
+          }
+        ]
+      },
+      {
+        "id": "setback",
+        "duration": 3,
+        "environment": "factory",
+        "title": [
+          "THE SLEEVE CRACKS"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 520,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "disappointment"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 570,
+            "y": 1160,
+            "zoom": 0.88
+          }
+        },
+        "factIds": [
+          "setback"
+        ],
+        "transition": {
+          "type": "flash",
+          "duration": 0.33
+        },
+        "props": [
+          {
+            "type": "crate",
+            "x": 240,
+            "y": 1087,
+            "accent": "grey"
+          }
+        ]
+      },
+      {
+        "id": "reveal",
+        "duration": 3,
+        "environment": "classroom",
+        "title": [
+          "THE SPLIT SLEEVE"
+        ],
+        "accent": "grey",
+        "actor": {
+          "x": 439,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "point"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 575,
+            "y": 1160,
+            "zoom": 1.13
+          }
+        },
+        "factIds": [
+          "reveal"
+        ],
+        "transition": {
+          "type": "dissolve",
+          "duration": 0.5
+        },
+        "props": [
+          {
+            "type": "blueprint",
+            "x": 725,
+            "y": 698,
+            "accent": "blue",
+            "scale": 1.22
+          }
+        ]
+      },
+      {
+        "id": "result",
+        "duration": 3.5,
+        "environment": "outdoors",
+        "title": [
+          "A QUIETER WHEEL"
+        ],
+        "accent": "gold",
+        "actor": {
+          "x": 520,
+          "y": 1090,
+          "scale": 1.64,
+          "motion": "celebration"
+        },
+        "camera": {
+          "ease": "sine.inOut",
+          "from": {
+            "x": 525,
+            "y": 1160,
+            "zoom": 1
+          },
+          "to": {
+            "x": 510,
+            "y": 1160,
+            "zoom": 1.2
+          }
+        },
+        "factIds": [
+          "result"
+        ],
+        "text": {
+          "align": "center",
+          "animation": "fade"
+        },
+        "props": [
+          {
+            "type": "prototype",
+            "x": 753,
+            "y": 1075,
+            "accent": "gold",
+            "scale": 1.2
+          }
+        ]
+      }
+    ],
+    "narration": [
+      {
+        "id": "line-0",
+        "text": "Why did the wheel rattle?",
+        "start": 0.18,
+        "duration": 2.6,
+        "factIds": [
+          "question"
+        ]
+      },
+      {
+        "id": "line-1",
+        "text": "She traced the sound to the hub.",
+        "start": 3.18,
+        "duration": 2.6,
+        "factIds": [
+          "clue"
+        ]
+      },
+      {
+        "id": "line-2",
+        "text": "The first sleeve cracked during a test.",
+        "start": 6.18,
+        "duration": 2.6,
+        "factIds": [
+          "setback"
+        ]
+      },
+      {
+        "id": "line-3",
+        "text": "A split sleeve changed the result.",
+        "start": 9.18,
+        "duration": 2.6,
+        "factIds": [
+          "reveal"
+        ]
+      },
+      {
+        "id": "line-4",
+        "text": "The new wheel ran quietly.",
+        "start": 12.18,
+        "duration": 3.1,
+        "factIds": [
+          "result"
+        ]
+      }
+    ]
+  }
+}

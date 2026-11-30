@@ -1,0 +1,40 @@
+{
+  "name": "Success Story Studio — local render",
+  "active": false,
+  "nodes": [
+    {
+      "id": "46c4f3d8-032c-4b0f-b4d1-c233ec36c878",
+      "name": "Storyboard or researched brief",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "parameters": { "inputSource": "passthrough" }
+    },
+    {
+      "id": "de4d40aa-5a6e-4d9f-8ebc-bba89fad87a1",
+      "name": "Generate and verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 1260000,
+          "response": {
+            "response": { "neverError": true, "responseFormat": "json" }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Storyboard or researched brief": {
+      "main": [[{ "node": "Generate and verify", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

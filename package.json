@@ -1,0 +1,26 @@
+{
+  "name": "success-story-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.js",
+    "dev": "hyperframes preview",
+    "check": "hyperframes check",
+    "lint": "hyperframes lint",
+    "validate": "hyperframes validate",
+    "inspect": "hyperframes inspect",
+    "render": "hyperframes render --fps 30 --output stickman-demo.mp4",
+    "generate": "node src/generate.js",
+    "serve": "node src/server.js",
+    "test": "node --test",
+    "release": "node src/release.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.2"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "transition": { "duration": 0.52 },
+  "scenes": [
+    {
+      "id": "rejection",
+      "duration": 5,
+      "stage": "theater",
+      "title": ["THEY SAID", "HE COULDN'T."],
+      "accent": "red",
+      "actor": { "motion": "disappointment", "x": 543, "y": 1113, "scale": 1.89, "delay": 1.32 },
+      "camera": {
+        "from": { "x": 542, "y": 1177, "zoom": 1 },
+        "to": { "x": 534, "y": 1165, "zoom": 1.17 }
+      },
+      "spotlight": { "x": 544, "y": 939, "width": 864, "height": 892, "beam": true },
+      "rejections": [
+        { "x": 285, "y": 650, "size": 43, "angle": -11 },
+        { "x": 771, "y": 560, "size": 29, "angle": 12 },
+        { "x": 819, "y": 867, "size": 48, "angle": -8 },
+        { "x": 208, "y": 941, "size": 24, "angle": 19 },
+        { "x": 469, "y": 506, "size": 20, "angle": 9 }
+      ],
+      "particles": { "seed": 93, "count": 44 }
+    },
+    {
+      "id": "persistence",
+      "duration": 5,
+      "stage": "concrete",
+      "title": ["BUT HE KEPT", "MOVING FORWARD."],
+      "accent": "grey",
+      "actor": { "motion": "climb", "x": 122, "y": 1176, "scale": 1.49, "delay": 0.12, "travel": 4.65 },
+      "camera": {
+        "from": { "x": 337, "y": 1220, "zoom": 1.09 },
+        "to": { "x": 648, "y": 1160, "zoom": 1.17 }
+      },
+      "stairs": { "x": 261, "y": 1176, "run": 74, "rise": 47, "steps": 7 },
+      "particles": { "seed": 141, "count": 24, "light": false }
+    },
+    {
+      "id": "achievement",
+      "duration": 5,
+      "stage": "summit",
+      "title": ["SUCCESS IS", "EARNED."],
+      "accent": "gold",
+      "actor": { "motion": "celebration", "x": 542, "y": 1107, "scale": 1.83, "delay": 0.42 },
+      "camera": {
+        "from": { "x": 527, "y": 1178, "zoom": 1.07 },
+        "to": { "x": 550, "y": 1182, "zoom": 1 }
+      },
+      "achievement": { "x": 544, "y": 801, "radius": 245 },
+      "particles": { "seed": 307, "count": 37 }
+    }
+  ]
+}

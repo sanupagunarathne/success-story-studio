@@ -1,0 +1,9 @@
+node_modules/
+.hyperframes/
+renders/
+*.mp4
+*.tmp
+/output/
+.env
+.env.*
+!.env.example
