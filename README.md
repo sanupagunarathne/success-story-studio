@@ -87,3 +87,22 @@ npm run serve
 Import `workflows/generate-success-story.json` into a local n8n instance that can reach the service on loopback. Call the workflow with either a storyboard or a brief item. The technology example exercises brief-to-video planning. All three subjects and events are illustrative.
 
 For landscape and vertical production formats, rights and originality checks, and manual approval, see [Production and release workflow](docs/monetisation.md).
+
+## Cinematic visual storyboards
+
+Version 2 scenes can omit the character, stage up to six actors, or combine
+physical scenery with a separate graphic layer. The new registry covers
+narration-timed object animation, directed information flows, quantitative
+charts, counters, milestones, and kinetic text.
+
+```sh
+node src/generate.js scenes/visual/visual-storytelling-demo.json renders/jobs media output/visual-storytelling-demo.mp4
+node src/generate.js scenes/visual/relay-rewind.json renders/jobs media output/relay-rewind.mp4
+node src/generate.js scenes/visual/cache-breakthrough.json renders/jobs media output/cache-breakthrough.mp4
+```
+
+Use a fresh output filename for each export. The CLI emits machine-readable
+JSON. See [Cinematic storyboards](docs/visual-storytelling.md) for the visual
+registry, timing, layout, landscape examples, and the production contract.
+
+For PowerShell transfer, setup, and render commands, see [Windows setup and transfer](docs/windows-setup.md).

@@ -1,0 +1,190 @@
+{
+  "storyboard": {
+    "version": 2,
+    "illustrative": true,
+    "subject": "Relay Rewind",
+    "category": "Sports",
+    "structure": "reverse-timeline",
+    "seed": 7203,
+    "hook": "How a fictional relay improved",
+    "research": {
+      "trendingTopic": "How a fictional relay improved",
+      "subjectName": "Relay Rewind",
+      "currentEvent": "How a fictional relay improved",
+      "eventDate": "2026-06-01",
+      "researchedAt": "2026-06-01T12:00:00Z",
+      "popularityScore": 50,
+      "contentCategory": "Sports",
+      "sourceUrls": [],
+      "facts": [
+        {
+          "id": "finish",
+          "text": "The race came down to the last handoff."
+        },
+        {
+          "id": "practice",
+          "text": "Earlier, the team drilled footwork and handoffs."
+        },
+        {
+          "id": "splits",
+          "text": "In these fictional trials, the split fell from twenty six to twenty three seconds."
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "finish",
+        "duration": 4,
+        "title": [
+          "THE LAST HANDOFF."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "flag",
+            "type": "object",
+            "x": 770,
+            "y": 650,
+            "kind": "flag",
+            "scale": 0.43,
+            "color": "gold",
+            "at": 1.6
+          }
+        ],
+        "intent": "Show the athlete running toward the relay line.",
+        "factIds": [
+          "finish"
+        ],
+        "environment": "stadium",
+        "actor": {
+          "x": 200,
+          "y": 1135,
+          "scale": 1.35,
+          "motion": "run",
+          "stride": 68,
+          "period": 1.02
+        },
+        "camera": {
+          "from": {
+            "x": 409,
+            "y": 1200,
+            "zoom": 1
+          },
+          "to": {
+            "x": 660,
+            "y": 1190,
+            "zoom": 1.1
+          }
+        }
+      },
+      {
+        "id": "practice",
+        "duration": 3,
+        "title": [
+          "START WITH THE DRILL."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "drills",
+            "type": "timeline",
+            "x": 500,
+            "y": 450,
+            "color": "blue",
+            "duration": 1.9,
+            "marks": [
+              {
+                "date": "DAY 1",
+                "label": "Footwork"
+              },
+              {
+                "date": "DAY 4",
+                "label": "Handoffs"
+              },
+              {
+                "date": "DAY 8",
+                "label": "Full relay"
+              }
+            ]
+          }
+        ],
+        "intent": "Reverse from race day to the training plan.",
+        "factIds": [
+          "practice"
+        ],
+        "text": {
+          "placement": "upper"
+        }
+      },
+      {
+        "id": "splits",
+        "duration": 4,
+        "title": [
+          "SECONDS CAME OFF."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "split",
+            "type": "chart",
+            "x": 535,
+            "y": 458,
+            "max": 30,
+            "min": 0,
+            "mode": "bar",
+            "color": "gold",
+            "unit": " s",
+            "duration": 2,
+            "values": [
+              26,
+              24,
+              23
+            ],
+            "labels": [
+              "Trial A",
+              "Trial B",
+              "Trial C"
+            ]
+          }
+        ],
+        "intent": "Use accurate trial times and a zero-baseline chart to demonstrate improvement.",
+        "factIds": [
+          "splits"
+        ]
+      }
+    ],
+    "narration": [
+      {
+        "id": "finish",
+        "text": "The race came down to the last handoff.",
+        "start": 0.3,
+        "duration": 3.4,
+        "factIds": [
+          "finish"
+        ]
+      },
+      {
+        "id": "practice",
+        "text": "Earlier, the team drilled footwork and handoffs.",
+        "start": 4.3,
+        "duration": 2.4,
+        "factIds": [
+          "practice"
+        ]
+      },
+      {
+        "id": "splits",
+        "text": "In these fictional trials, the split fell from twenty six to twenty three seconds.",
+        "start": 7.3,
+        "duration": 3.4,
+        "factIds": [
+          "splits"
+        ]
+      }
+    ],
+    "transition": {
+      "type": "dissolve",
+      "duration": 0.45
+    }
+  }
+}

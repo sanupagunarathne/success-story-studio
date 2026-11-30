@@ -1,3 +1,4 @@
+import { bindVisuals, sampleKeys } from "./visuals.js";
 import { bindCharacter, blendPose, mix, smooth } from "./character.js";
 import { animateCamera, bindCounter, bindGrowth, bindShadow, dipTransition, titleEntrance } from "./components.js";
 import { sampleActor } from "./motion.js";
@@ -26,16 +27,31 @@ function actorSampler(scene) {
 }
 
 function updateScene(element, scene) {
-  const sample = actorSampler(scene);
-  const drawActor = bindCharacter(element.querySelector("[data-actor]"));
-  const drawShadow = bindShadow(element.querySelector("[data-actor-shadow]"));
+  const actors=[...(scene.actor?[scene.actor]:[]),...(scene.actors??[])];
+  const drawPerformers=[...element.querySelectorAll("[data-performer]")].map((node,i)=>{
+    const sample=actorSampler({...scene,actor:actors[i],direction:i===0&&scene.actor?scene.direction:undefined});
+    const drawActor=bindCharacter(node.querySelector("[data-actor]"));
+    const drawShadow=bindShadow(node.querySelector("[data-actor-shadow]"));
+    return time=>{
+      const frame=sample(time);
+      drawActor(frame.position,frame.pose);
+      drawShadow(frame);
+    };
+  });
+  const drawVisuals=bindVisuals(element,scene);
+  const camera=element.querySelector("[data-camera]");
+  const keys=scene.camera.keyframes?.length ? [...scene.camera.keyframes] : null;
+  if(keys && keys.at(-1).at<scene.duration) keys.push({at:scene.duration,...scene.camera.to});
   const drawCounter = scene.counter && bindCounter(element.querySelector("[data-counter]"), scene.counter);
   const drawChart = scene.chart && bindGrowth(element.querySelector("[data-growth]"), scene.chart);
   const dust = element.querySelector(".particles");
   return (time) => {
-    const frame = sample(time);
-    drawActor(frame.position, frame.pose);
-    drawShadow(frame);
+    drawPerformers.forEach(draw=>draw(time));
+    drawVisuals(time);
+    if(keys){
+      const {x,y,zoom}=sampleKeys(scene.camera.from,keys,time);
+      camera.setAttribute("transform",`matrix(${zoom} 0 0 ${zoom} ${540-x*zoom} ${960-y*zoom})`);
+    }
     drawCounter?.(time);
     drawChart?.(time);
 
@@ -46,8 +62,9 @@ function updateScene(element, scene) {
 }
 
 function addEntrances(timeline, element, scene, start) {
-  titleEntrance(timeline, element, start + Math.min(0.64, scene.duration * 0.22), scene.direction?.textAnimation);
-  timeline.from(element.querySelector(".actor-enter"), {
+  if(scene.title.length) titleEntrance(timeline, element, start + Math.min(0.64, scene.duration * 0.22), scene.direction?.textAnimation);
+  const performers=element.querySelectorAll(".actor-enter");
+  if(performers.length) timeline.from(performers, {
     opacity: 0, duration: 0.37, ease: "sine.out",
   }, start + 0.1);
   const spot = element.querySelector(".spotlight");
@@ -92,7 +109,7 @@ export function populateTimeline(timeline, root, story) {
 
     if (previous) {
       const transition = scene.direction?.transition ?? story.transition;
-      if (transition.type === "dissolve") {
+      if (["dissolve","match"].includes(transition.type)) {
         timeline.fromTo(element, { opacity:0 }, { opacity:1, duration:transition.duration,
           ease:"sine.inOut", immediateRender:false }, at - transition.duration / 2);
         timeline.set(previous, {opacity:0}, at + transition.duration / 2);
@@ -106,8 +123,8 @@ export function populateTimeline(timeline, root, story) {
     timeline.fromTo(elapsed, { time: 0 }, {
       time: scene.duration, duration: scene.duration, ease: "none", immediateRender: false,
     }, at);
-    animateCamera(timeline, element.querySelector("[data-camera]"), scene.camera, at, scene.duration,
-      scene.direction?.cameraEase ?? (scene.actor.motion === "climb" ? "none" : "sine.inOut"));
+    if(!scene.camera.keyframes?.length) animateCamera(timeline, element.querySelector("[data-camera]"), scene.camera, at, scene.duration,
+      scene.direction?.cameraEase ?? (scene.actor?.motion === "climb" ? "none" : "sine.inOut"));
     addEntrances(timeline, element, scene, at);
     at += scene.duration;
     previous = element;

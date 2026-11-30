@@ -1,0 +1,258 @@
+{
+  "storyboard": {
+    "version": 2,
+    "illustrative": true,
+    "subject": "Cache Breakthrough",
+    "category": "Technology inventor",
+    "structure": "problem-breakthrough",
+    "seed": 7203,
+    "hook": "A fictional power-saving design",
+    "research": {
+      "trendingTopic": "A fictional power-saving design",
+      "subjectName": "Cache Breakthrough",
+      "currentEvent": "A fictional power-saving design",
+      "eventDate": "2026-06-01",
+      "researchedAt": "2026-06-01T12:00:00Z",
+      "popularityScore": 50,
+      "contentCategory": "Technology inventor",
+      "sourceUrls": [],
+      "facts": [
+        {
+          "id": "problem",
+          "text": "Imagine a prototype that used too much power."
+        },
+        {
+          "id": "switch",
+          "text": "The team moved repeated work into a local cache."
+        },
+        {
+          "id": "result",
+          "text": "In this fictional test the energy per run fell from ninety to forty five millijoules."
+        },
+        {
+          "id": "comparison",
+          "text": "That was half the energy for the same test."
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "id": "problem",
+        "duration": 3,
+        "title": [
+          "A DEVICE THAT DRAINED."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "cell",
+            "type": "object",
+            "x": 500,
+            "y": 462,
+            "kind": "battery",
+            "scale": 1.65,
+            "effect": "discharge",
+            "color": "red",
+            "duration": 2.2
+          },
+          {
+            "id": "measure",
+            "type": "type",
+            "x": 500,
+            "y": 705,
+            "text": "TEST BENCH",
+            "size": 38,
+            "color": "grey"
+          }
+        ],
+        "intent": "Use a battery indicator to locate the power problem.",
+        "factIds": [
+          "problem"
+        ]
+      },
+      {
+        "id": "switch",
+        "duration": 4,
+        "title": [
+          "MOVE WORK OFF CHIP."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "schema",
+            "type": "graph",
+            "x": 500,
+            "y": 435,
+            "duration": 2.6,
+            "nodes": [
+              {
+                "id": "chip",
+                "x": -225,
+                "y": 0,
+                "label": "Device",
+                "icon": "chip",
+                "shape": "square",
+                "color": "blue",
+                "size": 75
+              },
+              {
+                "id": "service",
+                "x": 225,
+                "y": 0,
+                "label": "Local cache",
+                "icon": "phone",
+                "shape": "square",
+                "size": 75,
+                "reveal": 0.28
+              }
+            ],
+            "edges": [
+              {
+                "from": "chip",
+                "to": "service",
+                "bend": -93,
+                "direction": "both",
+                "color": "blue",
+                "reveal": 0.23,
+                "particles": 3
+              }
+            ]
+          }
+        ],
+        "intent": "Show the device and cache exchanging data in both directions.",
+        "factIds": [
+          "switch"
+        ],
+        "text": {
+          "placement": "upper"
+        }
+      },
+      {
+        "id": "result",
+        "duration": 5,
+        "title": [
+          "LESS ENERGY PER RUN."
+        ],
+        "accent": "blue",
+        "visuals": [
+          {
+            "id": "before-after",
+            "type": "chart",
+            "x": 535,
+            "y": 460,
+            "max": 100,
+            "min": 0,
+            "mode": "bar",
+            "color": "green",
+            "unit": " mJ",
+            "duration": 2.35,
+            "values": [
+              90,
+              45
+            ],
+            "labels": [
+              "Before",
+              "After"
+            ]
+          }
+        ],
+        "intent": "Compare supplied fictional test results on the same energy scale.",
+        "factIds": [
+          "result"
+        ]
+      },
+      {
+        "id": "comparison",
+        "duration": 3,
+        "title": [
+          "SAME TEST.",
+          "HALF THE ENERGY."
+        ],
+        "accent": "green",
+        "intent": "Translate the exact before-and-after values into the derived percentage reduction.",
+        "factIds": [
+          "comparison"
+        ],
+        "visualCamera": [
+          {
+            "at": 0,
+            "x": 500,
+            "y": 450,
+            "zoom": 0.94
+          },
+          {
+            "at": 2,
+            "x": 500,
+            "y": 450,
+            "zoom": 1
+          }
+        ],
+        "visuals": [
+          {
+            "id": "reduction",
+            "type": "counter",
+            "x": 500,
+            "y": 468,
+            "to": 50,
+            "suffix": "%",
+            "label": "LESS ENERGY",
+            "color": "green",
+            "duration": 1.5
+          },
+          {
+            "id": "context",
+            "type": "type",
+            "x": 500,
+            "y": 690,
+            "text": "ILLUSTRATIVE BENCH TEST",
+            "size": 29,
+            "color": "grey",
+            "at": 1
+          }
+        ]
+      }
+    ],
+    "narration": [
+      {
+        "id": "problem",
+        "text": "Imagine a prototype that used too much power.",
+        "start": 0.3,
+        "duration": 2.4,
+        "factIds": [
+          "problem"
+        ]
+      },
+      {
+        "id": "switch",
+        "text": "The team moved repeated work into a local cache.",
+        "start": 3.3,
+        "duration": 3.4,
+        "factIds": [
+          "switch"
+        ]
+      },
+      {
+        "id": "result",
+        "text": "In this fictional test the energy per run fell from ninety to forty five millijoules.",
+        "start": 7.3,
+        "duration": 4.4,
+        "factIds": [
+          "result"
+        ]
+      },
+      {
+        "id": "comparison",
+        "text": "That was half the energy for the same test.",
+        "start": 12.25,
+        "duration": 2.5,
+        "factIds": [
+          "comparison"
+        ]
+      }
+    ],
+    "transition": {
+      "type": "dissolve",
+      "duration": 0.45
+    }
+  }
+}

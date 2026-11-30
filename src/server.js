@@ -1,3 +1,4 @@
+import { visualCatalog, objectKinds, objectEffects, objectEffectsByKind } from "./visual-schema.js";
 import { createServer } from "node:http";
 import { errorResult, generate } from "./generate.js";
 
@@ -12,8 +13,8 @@ const server=createServer(async (request,response)=>{
   if (request.method==="GET" && request.url==="/health") return respond(response,200,{ok:true,busy});
   if (request.method==="GET" && request.url==="/catalog") {
     return respond(response,200,{ok:true,storyboardVersion:2,structures,
-      environments:["theater","concrete","summit",...environments],components:componentTypes,props:propTypes,
-      motions:Object.keys(motions),transitions:["dip","flash","dissolve"]});
+      environments:["theater","concrete","summit","abstract",...environments],components:componentTypes,props:propTypes,visualCatalog,objectKinds,objectEffects,objectEffectsByKind,
+      motions:Object.keys(motions),transitions:["dip","flash","dissolve","match"]});
   }
   if (request.method!=="POST" || request.url!=="/generate") return failure(response,404,"NOT_FOUND","Use POST /generate");
   if (!/^application\/json(?:;|$)/i.test(request.headers["content-type"]??"")) return failure(response,415,"INVALID_REQUEST","Expected application/json");

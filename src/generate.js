@@ -1,9 +1,10 @@
+import { constants } from "node:fs";
 import { videoFormat } from "./format.js";
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { mkdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
-import { extname, isAbsolute, relative, resolve } from "node:path";
+import { copyFile, mkdir, readFile, realpath, rename, rm, stat, writeFile } from "node:fs/promises";
+import { dirname, extname, isAbsolute, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { compileStory, root, writeGenerated } from "./build.js";
@@ -18,7 +19,7 @@ function fail(code,message,field) {
   throw Object.assign(new Error(message),{code,field});
 }
 export function errorResult(error) {
-  return {ok:false,error:{code:typeof error.code==="string" ? error.code : "GENERATION_FAILED",
+  return {ok:false,status:"failed",error:{code:typeof error.code==="string" ? error.code : "GENERATION_FAILED",
     message:error.message, ...(error.field ? {field:error.field} : {}), ...(error.jobId ? {jobId:error.jobId} : {})}};
 }
 async function command(bin,args,code,options={}) {
@@ -92,9 +93,9 @@ function memory(story) {
     scriptText,scriptFingerprint:fingerprint(scriptText),hook,hookFingerprint:fingerprint(hook),
     topicFingerprint:fingerprint(topic),structure:story.structure??null,publishingPlatform:story.publishingPlatform??null,
     generatedAt:new Date().toISOString(),engagement:{views:null,likes:null,shares:null,completionRate:null},
-    sceneSequence:story.scenes.map(scene=>({id:scene.id,environment:scene.stage,duration:scene.duration,motion:scene.actor.motion,
+    sceneSequence:story.scenes.map(scene=>({id:scene.id,environment:scene.stage,duration:scene.duration,motion:scene.actor?.motion??null,
       actions:(scene.direction?.actions??[]).map(cue=>cue.motion),factIds:scene.factIds??[],
-      components:[...componentTypes.filter(type=>scene[type]!==undefined),...(scene.direction?.props??[]).map(prop=>prop.type)]})),
+      components:[...componentTypes.filter(type=>scene[type]!==undefined),...(scene.direction?.props??[]).map(prop=>prop.type),...(scene.visuals??[]).map(visual=>visual.type)]})),
     sourceUrls:story.research?.sourceUrls??[],researchedAt:story.research?.researchedAt??null};
   const fields=["topicFingerprint","hookFingerprint",...(scriptText ? ["scriptFingerprint"] : [])];
   row.matches=(story.history??[]).flatMap((previous,index)=>{
@@ -123,29 +124,39 @@ export async function generate(request,{outputRoot=resolve(root,"renders/jobs"),
       Math.abs(request.format.durationSeconds-duration)>1e-7)) {
     fail("INVALID_FORMAT","Scene durations must total the requested duration and cannot exceed 900 seconds","format.durationSeconds");
   }
-  const id=randomUUID();
+  const quality=request.quality??"high";
+  if(!["draft","standard","high"].includes(quality)) fail("INVALID_REQUEST","Unknown render quality","quality");
+  const started=performance.now();
+  const id=request.jobId??randomUUID();
+  if(typeof id!=="string"||! /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(id)) fail("INVALID_REQUEST","Invalid job identifier","jobId");
+  const fps=request.fps??30;
+  if(![24,25,30,60].includes(fps)||Math.abs(duration*fps-Math.round(duration*fps))>1e-7) {
+    fail("INVALID_REQUEST","Use 24, 25, 30 or 60 FPS and a frame-aligned duration","fps");
+  }
   const dir=resolve(outputRoot,id);
-  await mkdir(dir,{recursive:true,mode:0o700});
+  await mkdir(resolve(outputRoot),{recursive:true});
+  try { await mkdir(dir,{mode:0o700}); }
+  catch(error) { if(error.code==="EEXIST") fail("INVALID_REQUEST","Job identifier already exists","jobId"); throw error; }
   try {
     const input=resolve(dir,"request.json");
     await writeGenerated(input,JSON.stringify(request,null,2)+"\n");
     const audio=await stageAudio(story,dir,mediaRoot,voice);
     const index=await compileStory({...story,audio,format},dir);
     const encoding=resolve(dir,"encoding.mp4");
-    await command(process.execPath,[cli,"render",dir,"--fps","30","--quality","high","--strict-all","--no-best-effort",
+    await command(process.execPath,[cli,"render",dir,"--fps",String(fps),"--quality",quality,"--strict-all","--no-best-effort",
       "--workers",String(request.workers??1),"--output",encoding],"RENDER_FAILED",
       { env:{...process.env,HYPERFRAMES_NO_TELEMETRY:"1"} });
     const info=await probe(encoding);
     const video=info.streams.find(stream=>stream.codec_type==="video");
     const hasAudio=info.streams.some(stream=>stream.codec_type==="audio");
-    if (!video || video.width!==format.width || video.height!==format.height || video.avg_frame_rate!=="30/1" ||
-        +video.nb_frames!==Math.round(duration*30) || Math.abs(+info.format.duration-duration)>.06 ||
+    if (!video || video.width!==format.width || video.height!==format.height || video.avg_frame_rate!==`${fps}/1` ||
+        +video.nb_frames!==Math.round(duration*fps) || Math.abs(+info.format.duration-duration)>.06 ||
         (audio.length>0&&!hasAudio)) fail("OUTPUT_INVALID","Rendered media did not match the requested specification");
     await command("ffmpeg",["-v","error","-xerror","-i",encoding,"-f","null","-"],"OUTPUT_INVALID");
     const output=resolve(dir,"video.mp4");
     await rename(encoding,output);
-    const result={ok:true,jobId:id,output,input,composition:index,aspectRatio:format.aspectRatio,videoFingerprint:await fileHash(output),width:video.width,height:video.height,fps:30,
-      frames:+video.nb_frames,duration,hasAudio,sceneCount:story.scenes.length,seed:story.seed??null,
+    const result={ok:true,jobId:id,output,input,composition:index,aspectRatio:format.aspectRatio,videoFingerprint:await fileHash(output),width:video.width,height:video.height,fps,
+      frames:+video.nb_frames,duration,status:"complete",renderSeconds:Math.round((performance.now()-started)/100)/10,warnings:[],hasAudio,sceneCount:story.scenes.length,seed:story.seed??null,
       audio:audio.map(({kind,start,duration,src,fingerprint,sourceFile,sourceFingerprint})=>({kind,start,duration,src,fingerprint,sourceFile,sourceFingerprint})),
       memory:{jobId:id,...memory(story)}};
     await writeGenerated(resolve(dir,"result.json"),JSON.stringify(result,null,2)+"\n");
@@ -168,11 +179,23 @@ async function stdin() {
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   try {
-    const [input="-",outputRoot,mediaRoot]=process.argv.slice(2);
+    const [input="-",outputRoot,mediaRoot,exportPath]=process.argv.slice(2);
     let inputData;
     try { inputData=JSON.parse(input==="-"?await stdin():await readFile(input)); }
     catch(error) { fail("INVALID_JSON",error.message); }
-    console.log(JSON.stringify(await generate(inputData,{outputRoot,mediaRoot})));
+    const path=exportPath ? resolve(exportPath) : null;
+    if(path) {
+      try { await stat(path); fail("OUTPUT_EXISTS","The export path already exists","output"); }
+      catch(error) { if(error.code!=="ENOENT") throw error; }
+    }
+    const result=await generate(inputData,{outputRoot,mediaRoot});
+    if(path) {
+      await mkdir(dirname(path),{recursive:true});
+      await copyFile(result.output,path,constants.COPYFILE_EXCL);
+      result.jobOutput=result.output;
+      result.output=path;
+    }
+    console.log(JSON.stringify(result));
   } catch(error) {
     console.log(JSON.stringify(errorResult(error)));
     process.exitCode=1;

@@ -4,9 +4,9 @@ import { componentTypes, propTypes } from "./registry.js";
 
 export const structures = Object.freeze([
   "chronological", "reverse-timeline", "failure-to-success", "current-event-to-history",
-  "mystery-revelation", "comparison", "turning-point", "hidden-facts", "milestones",
+  "mystery-revelation", "comparison", "turning-point", "hidden-facts", "milestones", "cause-and-effect", "problem-breakthrough",
 ]);
-const transitions = ["dip", "flash", "dissolve"];
+const transitions = ["dip", "flash", "dissolve", "match"];
 const accents = Object.keys(colors);
 const eases = ["none","sine.inOut","power2.inOut","power3.out"];
 const isObject = (value) => value && typeof value === "object" && !Array.isArray(value);
@@ -37,6 +37,7 @@ export function validateDirection(scene, path) {
   })) mode(d[key], rules, `${path}.direction.${key}`);
   demand(range(d.shadow,0,1), path + ".direction.shadow", "expected opacity from 0 to 1");
   if (d.transition) transition(d.transition, path + ".transition");
+  demand(!d.actions.length || scene.actor,path+".actions","requires a primary actor");
   let previous = -1;
   for (const [i,cue] of d.actions.entries()) {
     const field = `${path}.actions[${i}]`;
@@ -46,7 +47,7 @@ export function validateDirection(scene, path) {
     demand(cue.facing === undefined || [-1,1].includes(cue.facing), field + ".facing", "expected 1 or -1");
     previous = cue.at;
   }
-  demand(!d.actions.length || scene.actor.motion !== "climb", path + ".actions", "use a dedicated staircase shot for climb");
+  demand(!d.actions.length || scene.actor?.motion !== "climb", path + ".actions", "use a dedicated staircase shot for climb");
   for (const [i,prop] of d.props.entries()) {
     const field = `${path}.props[${i}]`;
     demand(isObject(prop) && propTypes.includes(prop.type), field, "unknown prop type");
@@ -121,8 +122,9 @@ export function normalizeAdaptive(story) {
     const particle = slots.particles ?? scene.particles;
     if (particle) slots.particles = { seed:(story.seed + Math.imul(i+1,2654435761))>>>0, ...particle };
     return {
-      ...scene, ...slots, factIds:references, stage:scene.environment ?? scene.stage,
-      title:scene.title ?? (i===0 ? story.hookLines : undefined),
+      ...scene, ...slots, factIds:references, stage:scene.environment ?? scene.stage ?? "abstract",
+      title:scene.title ?? (i===0 ? story.hookLines : undefined) ?? [],
+      camera:scene.camera ?? {from:{x:540,y:960,zoom:1},to:{x:540,y:960,zoom:1}},
       direction: {
         seed:(story.seed + Math.imul(i+1,2654435761))>>>0,
         placement:scene.text?.placement ?? "lower", align:scene.text?.align ?? "left",
@@ -140,6 +142,12 @@ export function normalizeAdaptive(story) {
     demand(range(cue.start,0,duration) && range(cue.duration,.1,duration-cue.start+1e-8),path,"cue must fit within the story");
     const refs = list(cue.factIds ?? [],30,path+".factIds");
     demand(refs.every(id=>ids.has(id)) && (story.illustrative || refs.length),path+".factIds","link narration to supplied facts");
+    let wordEnd=cue.start;
+    for(const [i,word] of list(cue.words??[],1500,path+".words").entries()){
+      demand(isObject(word)&&isText(word.text)&&range(word.start,wordEnd,cue.start+cue.duration)&&
+        range(word.end,word.start,cue.start+cue.duration),path+`.words[${i}]`,"expected ordered absolute word times within the cue");
+      wordEnd=word.end;
+    }
     return { ...cue, factIds:refs };
   }).sort((a,b)=>a.start-b.start);
   demand(new Set(narration.map(cue=>cue.id)).size === narration.length && narration.every((cue,i)=>!i || cue.start>=narration[i-1].start+narration[i-1].duration-1e-7),"narration","cue IDs must be unique and times cannot overlap");

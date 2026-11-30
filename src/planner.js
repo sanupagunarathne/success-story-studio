@@ -10,6 +10,8 @@ const roleOrders = {
   comparison:["question","before","after","result"],
   "turning-point":["origin","setback","pivot","result"],
   "hidden-facts":["current","clue","reveal","result"],
+  "cause-and-effect":["origin","practice","pivot","result"],
+  "problem-breakthrough":["question","setback","clue","reveal","result"],
   milestones:["origin","milestone","pivot","result"],
 };
 export const hash = (text) => createHash("sha256").update(text).digest("hex");

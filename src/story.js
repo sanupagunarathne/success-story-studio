@@ -1,3 +1,4 @@
+import { validateVisuals, validateKeyframes } from "./visual-schema.js";
 import { colors } from "./components.js";
 import { environments } from "./registry.js";
 import { normalizeAdaptive, validateDirection } from "./adaptive.js";
@@ -55,18 +56,33 @@ function sceneConfig(scene, path, adaptive) {
   requireThat(typeof scene.id === "string" && /^[a-z][a-z0-9-]{0,45}$/.test(scene.id), `${path}.id`, "a lowercase identifier");
   number(scene.duration, `${path}.duration`, 2, 180);
   requireThat(Math.abs(scene.duration * 30 - Math.round(scene.duration * 30)) < 1e-7, `${path}.duration`, "aligned to a 30 FPS frame");
-  oneOf(scene.stage, ["theater", "concrete", "summit", ...environments], `${path}.stage`);
-  requireThat(Array.isArray(scene.title) && scene.title.length >= 1 && scene.title.length <= 3, `${path}.title`, "an array of one to three lines");
+  oneOf(scene.stage, ["theater", "concrete", "summit", "abstract", ...environments], `${path}.stage`);
+  requireThat(Array.isArray(scene.title) && scene.title.length >= (adaptive ? 0 : 1) && scene.title.length <= 3, `${path}.title`, "an array of one to three lines");
   scene.title.forEach((line, i) => text(line, `${path}.title[${i}]`, 28));
   accent(scene.accent, `${path}.accent`);
 
-  geometry(scene.actor, `${path}.actor`, { x: [-350, 1430], y: [250, 1600], scale: [0.4, 3] });
-  oneOf(scene.actor.motion, Object.keys(motions), `${path}.actor.motion`);
-  if (scene.actor.facing !== undefined) oneOf(scene.actor.facing, [-1, 1], `${path}.actor.facing`);
-  optionalNumber(scene.actor, "delay", `${path}.actor`, 0, scene.duration - 0.1);
-  optionalNumber(scene.actor, "period", `${path}.actor`, 0.35, 3);
-  optionalNumber(scene.actor, "stride", `${path}.actor`, 30, 142);
-  optionalNumber(scene.actor, "travel", `${path}.actor`, 0.5, scene.duration - (scene.actor.delay ?? 0));
+  const extras=scene.actors??[];
+  requireThat(Array.isArray(extras)&&extras.length<=5,path+".actors","an array of up to five additional actors");
+  requireThat(adaptive||scene.actor,path+".actor","present in legacy scenes");
+  requireThat(scene.actor||extras.length||scene.title.length||scene.visuals?.length,path,"visually populated");
+  const actors=[...(scene.actor ? [[scene.actor,path+".actor"]] : []),...extras.map((actor,i)=>[actor,`${path}.actors[${i}]`])];
+  for(const [actor,actorPath] of actors) {
+    geometry(actor, `${actorPath}`, { x: [-350, 1430], y: [250, 1600], scale: [0.4, 3] });
+    oneOf(actor.motion, Object.keys(motions), `${actorPath}.motion`);
+    if (actor.facing !== undefined) oneOf(actor.facing, [-1, 1], `${actorPath}.facing`);
+    optionalNumber(actor, "delay", `${actorPath}`, 0, scene.duration - 0.1);
+    optionalNumber(actor, "period", `${actorPath}`, 0.35, 3);
+    optionalNumber(actor, "stride", `${actorPath}`, 30, 142);
+    optionalNumber(actor, "travel", `${actorPath}`, 0.5, scene.duration - (actor.delay ?? 0));
+    optionalNumber(actor,"opacity",actorPath,0,1);
+    if(actor.id!==undefined) requireThat(typeof actor.id==="string" && /^[a-z][a-z0-9-]{0,45}$/.test(actor.id),actorPath+".id","a lowercase identifier");
+  }
+  const actorIds=actors.map(([actor],i)=>actor.id??"actor-"+i);
+  requireThat(new Set(actorIds).size===actorIds.length,path+".actors","uniquely identified");
+  if(scene.visuals!==undefined) validateVisuals(scene.visuals,scene.duration,path+".visuals");
+  if(scene.camera?.keyframes!==undefined) validateKeyframes(scene.camera.keyframes,scene.duration,path+".camera.keyframes",true);
+  if(scene.visualCamera!==undefined) validateKeyframes(scene.visualCamera,scene.duration,path+".visualCamera",true);
+  if(scene.intent!==undefined) text(scene.intent,path+".intent",350);
 
   object(scene.camera, `${path}.camera`);
   for (const key of ["from", "to"]) {
@@ -76,13 +92,13 @@ function sceneConfig(scene, path, adaptive) {
   if (scene.stairs !== undefined) {
     geometry(scene.stairs, `${path}.stairs`, { x: [80, 960], y: [460, 1500], run: [30, 105], rise: [18, 85], steps: [2, 12, true] });
   }
-  if (scene.actor.motion === "climb") {
+  for(const [actor,actorPath] of actors.filter(([actor])=>actor.motion==="climb")) {
     requireThat(scene.stairs !== undefined, `${path}.stairs`, "present for climb motion");
-    requireThat(scene.actor.facing !== -1, `${path}.actor.facing`, "1 for ascending right");
-    requireThat((scene.actor.travel ?? 4.4) + (scene.actor.delay ?? 0.15) <= scene.duration,
-      `${path}.actor.travel`, "short enough to complete the climb in the scene");
-    requireThat(scene.actor.x + 27 < scene.stairs.x - scene.stairs.run * 0.23,
-      `${path}.actor.x`, "far enough before the first step to walk in");
+    requireThat(actor.facing !== -1, `${actorPath}.facing`, "1 for ascending right");
+    requireThat((actor.travel ?? 4.4) + (actor.delay ?? 0.15) <= scene.duration,
+      `${actorPath}.travel`, "short enough to complete the climb in the scene");
+    requireThat(actor.x + 27 < scene.stairs.x - scene.stairs.run * 0.23,
+      `${actorPath}.x`, "far enough before the first step to walk in");
   }
 
   if (scene.spotlight !== undefined) {
@@ -136,7 +152,7 @@ function sceneConfig(scene, path, adaptive) {
   optionalNumber(scene, "ground", path, 500, 1500);
   const { direction, ...fields } = scene;
   if (adaptive) validateDirection(scene, path);
-  return { ...fields, ...(adaptive ? { direction } : {}), actor: { facing: 1, ...scene.actor } };
+  return { ...fields, ...(adaptive ? { direction } : {}), actor: scene.actor ? { facing:1, ...scene.actor } : null, ...(extras.length ? {actors:extras.map(actor=>({facing:1,...actor}))} : {}) };
 }
 
 export function validateStory(story) {
@@ -149,5 +165,12 @@ export function validateStory(story) {
     "scenes", "an array of 1–60 scenes");
   const scenes = story.scenes.map((scene, i) => sceneConfig(scene, `scenes[${i}]`, story.version === 2));
   requireThat(new Set(scenes.map((scene) => scene.id)).size === scenes.length, "scene IDs", "unique");
+  for(const [i,scene] of scenes.entries()) {
+    const t=scene.direction?.transition ?? transition;
+    if(i && t.type==="match") {
+      requireThat(scene.visuals?.some(v=>v.id===t.anchor) && scenes[i-1].visuals?.some(v=>v.id===t.anchor),
+        `scenes[${i}].transition.anchor`,"a visual ID present in both scenes");
+    }
+  }
   return story.version === 1 ? { version: 1, transition, scenes } : { ...story, transition, scenes };
 }

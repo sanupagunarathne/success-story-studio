@@ -119,7 +119,29 @@ function celebrate(t) {
   };
 }
 
+function gesture(t, end, duration=.7) {
+  return {pose:blendPose(idle(t),createPose({...end,breath:Math.sin(t*2)*1}),smooth(t/duration))};
+}
+function jump(t) {
+  const flight=clamp((t-.34)/.72);
+  const height=4*flight*(1-flight)*53;
+  const flex=smooth(t/.20)*(1-smooth((t-.22)/.12))+.63*(smooth((t-1.00)/.15)*(1-smooth((t-1.19)/.22)));
+  return {yOffset:-height,pose:createPose({hipY:-103+flex*22,lean:9*flex,
+    hands:[point(-29,-86-86*height/53),point(33,-87-79*height/53)]})};
+}
 export const motions = {
+  breathe: (_actor,t) => ({pose:idle(t)}),
+  "stand-up": (_actor,t) => ({pose:blendPose(seated(0,false),idle(t),smooth(t/.85))}),
+  type: (_actor,t) => ({pose:seated(t,true)}),
+  jump: (_actor,t) => jump(t),
+  push: (_actor,t) => gesture(t,{hipX:9,lean:22,hands:[point(79,-118),point(91,-133)]}),
+  pull: (_actor,t) => gesture(t,{hipX:-12,lean:-12,hands:[point(37,-111),point(44,-120)]}),
+  carry: (actor,t) => {
+    const sample=gait(actor,t,false);
+    return {...sample,pose:{...sample.pose,hands:[point(36,-105),point(45,-115)]}};
+  },
+  "open-door": (_actor,t) => gesture(t,{lean:13,hands:[point(8,-84),point(73-38*smooth((t-.45)/.6),-117)]},.45),
+  greet: (_actor,t) => gesture(t,{lean:6,hands:[point(0,-85),point(69,-148+6*Math.sin(t*8))]}),
   idle: (_actor, t) => ({ pose: idle(t) }),
   walk: (actor, t) => gait(actor, t, false),
   run: (actor, t) => gait(actor, t, true),

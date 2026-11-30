@@ -1,3 +1,4 @@
+import { visualMarkup } from "./visuals.js";
 import { videoFormat } from "./format.js";
 import { environments, environmentMarkup, propMarkup } from "./registry.js";
 import { characterMarkup } from "./character.js";
@@ -78,20 +79,24 @@ function summitPlatform(id) {
 
 function stageMarkup(scene, landscape) {
   const id = scene.id;
+  const performers=[...(scene.actor?[scene.actor]:[]),...(scene.actors??[])];
+  const contrast=scene.stage==="abstract" && performers.length && !scene.spotlight
+    ? spotlight(id,{x:scene.camera.from.x,y:(performers[0].y??1090)-170,width:1040,height:820}) : "";
   return `<svg class="stage" viewBox="${landscape ? "0 225 1080 1080" : "0 0 1080 1920"}" aria-hidden="true" data-layout-ignore>
     <defs>${shadowDefinitions(id)}</defs>
     <g data-camera>
-      ${environments.includes(scene.stage) ? environmentMarkup(id, scene.stage, scene.direction?.seed ?? 0, scene.ground ?? scene.actor.y) : stages[scene.stage](id)}
-      ${scene.spotlight ? spotlight(id, scene.spotlight) : ""}
+      ${environments.includes(scene.stage) ? environmentMarkup(id, scene.stage, scene.direction?.seed ?? 0, scene.ground ?? scene.actor?.y ?? 1090) : (stages[scene.stage]?.(id) ?? "")}
+      ${scene.spotlight ? spotlight(id, scene.spotlight) : contrast}
       ${scene.achievement ? achievement(scene.achievement) : ""}
       ${scene.particles ? particles(scene.particles) : ""}
       ${scene.rejections ? rejectionSymbols(scene.rejections) : ""}
       ${scene.stairs ? staircase(scene.stairs) : ""}
       ${scene.stage === "summit" ? summitPlatform(id) : ""}
-      ${scene.direction ? `<g opacity="${scene.direction.shadow}">${characterShadow(id)}</g>` : characterShadow(id)}
+
       ${scene.direction?.props.map(propMarkup).join("") ?? ""}
       ${scene.desk ? desk(scene.desk) : ""}
-      ${characterMarkup()}
+      ${performers.map(actor=>`<g data-performer opacity="${actor.opacity??1}">
+        <g opacity="${scene.direction?.shadow??1}">${characterShadow(id)}</g>${characterMarkup()}</g>`).join("")}
       ${scene.chart ? growthChart(scene.chart) : ""}
       ${scene.counter ? counterMarkup(scene.counter) : ""}
     </g>
@@ -99,14 +104,14 @@ function stageMarkup(scene, landscape) {
 }
 
 export function sceneMarkup(scene, landscape) {
-  const longestLine = Math.max(...scene.title.map((line) => [...line].length));
+  const longestLine = Math.max(1,...scene.title.map((line) => [...line].length));
   const fontSize = Math.min(scene.title.length > 2 ? 82 : 119, Math.floor(1515 / longestLine));
-  return `<section class="scene ${scene.stage}${environments.includes(scene.stage) ? " concrete" : ""}" id="shot-${scene.id}" data-scene="${scene.id}" style="--accent:var(--${scene.accent});--headline-size:${fontSize}px">
+  return `<section class="scene ${scene.actor||scene.actors?.length ? "has-performers " : ""}${scene.visuals?.length ? "has-visuals " : ""}${scene.stage}${environments.includes(scene.stage) ? " concrete" : ""}" id="shot-${scene.id}" data-scene="${scene.id}" style="--accent:var(--${scene.accent});--headline-size:${fontSize}px">
     ${stageMarkup(scene, landscape)}
     <div class="tone" aria-hidden="true" data-layout-ignore></div>
+    ${scene.visuals?.length ? visualMarkup(scene) : ""}
     <div class="scene-content${scene.direction ? ` title-${scene.direction.placement} align-${scene.direction.align}` : ""}">
-      <div class="title-rule" aria-hidden="true"></div>
-      ${titleMarkup(scene.title)}
+      ${scene.title.length ? `<div class="title-rule" aria-hidden="true"></div>${titleMarkup(scene.title)}` : ""}
     </div>
   </section>`;
 }

@@ -15,7 +15,7 @@ test("original storyboard retains its stage, motions, and timing", async () => {
   ]);
 });
 
-test("all nine planners retain supplied fact text and attach provenance in narration", async () => {
+test("all available planners retain supplied fact text and attach provenance in narration", async () => {
   const {brief} = await fixture("adaptive/technology");
   for (const structure of structures) {
     const story=validateStory(planStory({...brief,structure}));
