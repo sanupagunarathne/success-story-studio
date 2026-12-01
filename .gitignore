@@ -21,3 +21,5 @@ renders/
 *.pfx
 id_rsa
 id_ed25519
+
+voice-tests/
