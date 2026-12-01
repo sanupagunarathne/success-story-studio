@@ -1,0 +1,700 @@
+{
+  "studies": [
+    {
+      "id": "a-shared-path",
+      "direction": "hand-directed",
+      "narrationSeconds": 13.077333,
+      "renderSeconds": 13.1,
+      "frames": 393,
+      "ttsWallSeconds": 21.882118199999997,
+      "transcriptionSeconds": 2.4995596,
+      "transcriptionMethod": "native-whisper-tiny.en",
+      "lexicalWer": 0,
+      "exactTokenRatio": 1,
+      "compilation": {
+        "compileWallSeconds": 0.051216,
+        "directionSha256": "4c5b7999538b5292ccf46c91140accd83ac3d2bd9b8625e58cb9aa1655e50862",
+        "modelCalledDuringThisBuild": false,
+        "note": "HTML/SVG emission, local asset links/copies and existing esbuild bundle; excludes rendering and model generation"
+      },
+      "checkWallSeconds": 11.4776543,
+      "renderWallSeconds": 90.6080236,
+      "videoBytes": 2732912,
+      "videoSha256": "987f2b5f15ba6012c2406f660222539f10571a63cabae1079bcb2d260316e73a",
+      "gpu": {
+        "samples": 30,
+        "device": "NVIDIA GeForce RTX 2050",
+        "baselineWholeDeviceMiB": 586,
+        "peakWholeDeviceMiB": 1148
+      },
+      "sampledCombinedChromeWorkingSetBytes": 805023744,
+      "sampledCombinedFfmpegWorkingSetBytes": 673964032,
+      "native": {
+        "lint": {
+          "errors": 0,
+          "warnings": 7
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "backwardSeekStable": true,
+      "automaticProvenance": null,
+      "attachmentProbe": {
+        "applicable": false
+      },
+      "browserDiagnostics": [],
+      "quality": {
+        "errors": [],
+        "warnings": [],
+        "editorial": [
+          "Object recognisability",
+          "Metaphor clarity",
+          "Repetition justified by narration",
+          "Visual implications and causal relationships",
+          "Cinematic quality"
+        ]
+      },
+      "audioCorrelation": {
+        "correlation": 0.9999681068594263,
+        "lagMilliseconds": 0,
+        "searchWindowMilliseconds": [
+          -100,
+          100
+        ],
+        "note": "PCM correlation checks media placement, not phonetic word alignment"
+      }
+    },
+    {
+      "id": "b-light-takes-shape",
+      "direction": "hand-directed",
+      "narrationSeconds": 14.485333,
+      "renderSeconds": 14.5,
+      "frames": 435,
+      "ttsWallSeconds": 27.785713599999998,
+      "transcriptionSeconds": 2.5563307000000006,
+      "transcriptionMethod": "native-whisper-tiny.en",
+      "lexicalWer": 0,
+      "exactTokenRatio": 1,
+      "compilation": {
+        "compileWallSeconds": 0.0385176,
+        "directionSha256": "94a51e6e6930d9fb8f9b143d380a3a549dec500c7fd6db02abb0d938a9a1ea2c",
+        "modelCalledDuringThisBuild": false,
+        "note": "HTML/SVG emission, local asset links/copies and existing esbuild bundle; excludes rendering and model generation"
+      },
+      "checkWallSeconds": 11.0544674,
+      "renderWallSeconds": 99.60008380000001,
+      "videoBytes": 5205611,
+      "videoSha256": "537fd87e0889d6d1a54007e4be11802cf808ca9de0028cc62b0ecf4b55cc8e63",
+      "gpu": {
+        "samples": 33,
+        "device": "NVIDIA GeForce RTX 2050",
+        "baselineWholeDeviceMiB": 586,
+        "peakWholeDeviceMiB": 1015
+      },
+      "sampledCombinedChromeWorkingSetBytes": 1254387712,
+      "sampledCombinedFfmpegWorkingSetBytes": 648933376,
+      "native": {
+        "lint": {
+          "errors": 0,
+          "warnings": 7
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "backwardSeekStable": true,
+      "automaticProvenance": null,
+      "attachmentProbe": {
+        "applicable": false
+      },
+      "browserDiagnostics": [],
+      "quality": {
+        "errors": [],
+        "warnings": [],
+        "editorial": [
+          "Object recognisability",
+          "Metaphor clarity",
+          "Repetition justified by narration",
+          "Visual implications and causal relationships",
+          "Cinematic quality"
+        ]
+      },
+      "audioCorrelation": {
+        "correlation": 0.9999735567566554,
+        "lagMilliseconds": 0,
+        "searchWindowMilliseconds": [
+          -100,
+          100
+        ],
+        "note": "PCM correlation checks media placement, not phonetic word alignment"
+      }
+    },
+    {
+      "id": "c-feedback",
+      "direction": "local-gemma; no manual scene rewrite",
+      "narrationSeconds": 13.930667,
+      "renderSeconds": 13.933333,
+      "frames": 418,
+      "ttsWallSeconds": 25.9237733,
+      "transcriptionSeconds": 2.575676600000001,
+      "transcriptionMethod": "native-whisper-tiny.en",
+      "lexicalWer": 0,
+      "exactTokenRatio": 1,
+      "compilation": {
+        "compileWallSeconds": 0.02353140000000002,
+        "directionSha256": "263779bc2948fed8c3424c0f13fcdc8392e5cfb024dd7003269a812fcbc11a4f",
+        "modelCalledDuringThisBuild": false,
+        "note": "HTML/SVG emission, local asset links/copies and existing esbuild bundle; excludes rendering and model generation"
+      },
+      "checkWallSeconds": 17.807415799999998,
+      "renderWallSeconds": 105.38308439999999,
+      "videoBytes": 6067165,
+      "videoSha256": "fd283297ff1deb4458e6448341b7a625230a0e17c55f6485de89e7fb62bbc7a1",
+      "gpu": {
+        "samples": 35,
+        "device": "NVIDIA GeForce RTX 2050",
+        "baselineWholeDeviceMiB": 586,
+        "peakWholeDeviceMiB": 1186
+      },
+      "sampledCombinedChromeWorkingSetBytes": 870137856,
+      "sampledCombinedFfmpegWorkingSetBytes": 645160960,
+      "native": {
+        "lint": {
+          "errors": 0,
+          "warnings": 8
+        },
+        "runtime": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "layout": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "motion": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "contrast": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "craft": {
+          "errors": 0,
+          "warnings": 0
+        },
+        "audio": {
+          "errors": 0,
+          "warnings": 0
+        }
+      },
+      "backwardSeekStable": true,
+      "automaticProvenance": true,
+      "attachmentProbe": {
+        "applicable": true,
+        "before": "389.7131254108697,1325.1148605328501",
+        "after": "457.95157728067034,1298.4865941202993",
+        "changedWithSource": true,
+        "restored": true
+      },
+      "browserDiagnostics": [
+        {
+          "category": "heuristic",
+          "code": "SMALL_FOCAL_SPAN",
+          "time": 5.35,
+          "fraction": 0.07275199890136719
+        }
+      ],
+      "quality": {
+        "errors": [],
+        "warnings": [
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "lamp-1",
+            "label": "An idea"
+          },
+          {
+            "category": "heuristic",
+            "code": "UNUSED_ENTITY",
+            "entity": "door-1"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "door-1",
+            "label": "An idea"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "bulb-1",
+            "label": "An idea"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "gear-1",
+            "label": "The test"
+          },
+          {
+            "category": "heuristic",
+            "code": "UNUSED_ENTITY",
+            "entity": "phone-1"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "phone-1",
+            "label": "The test"
+          },
+          {
+            "category": "heuristic",
+            "code": "UNUSED_ENTITY",
+            "entity": "chip-1"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "chip-1",
+            "label": "An idea"
+          },
+          {
+            "category": "editorial",
+            "code": "AMBIGUOUS_REPEATED_LABEL",
+            "entity": "node-1",
+            "label": "An idea"
+          },
+          {
+            "category": "resolved",
+            "code": "PLACEMENT_ADJUSTED",
+            "entity": "lamp-1",
+            "reason": "Bounds-aware collision and safe-area resolution",
+            "from": [
+              820.8,
+              1209.6
+            ],
+            "to": [
+              540,
+              1113.6
+            ]
+          },
+          {
+            "category": "resolved",
+            "code": "PLACEMENT_ADJUSTED",
+            "entity": "path-1",
+            "reason": "Bounds-aware collision and safe-area resolution",
+            "from": [
+              540,
+              1113.6
+            ],
+            "to": [
+              280.8,
+              1478.4
+            ]
+          },
+          {
+            "category": "resolved",
+            "code": "PLACEMENT_ADJUSTED",
+            "entity": "bulb-1",
+            "reason": "Bounds-aware collision and safe-area resolution",
+            "from": [
+              540,
+              748.8000000000001
+            ],
+            "to": [
+              799.2,
+              1478.4
+            ]
+          },
+          {
+            "category": "resolved",
+            "code": "PLACEMENT_ADJUSTED",
+            "entity": "gear-1",
+            "reason": "Bounds-aware collision and safe-area resolution",
+            "from": [
+              820.8,
+              1209.6
+            ],
+            "to": [
+              270,
+              825.6
+            ]
+          },
+          {
+            "category": "resolved",
+            "code": "PLACEMENT_ADJUSTED",
+            "entity": "node-1",
+            "reason": "Bounds-aware collision and safe-area resolution",
+            "from": [
+              540,
+              1113.6
+            ],
+            "to": [
+              810,
+              825.6
+            ]
+          },
+          {
+            "category": "editorial",
+            "code": "MATCH_WITHOUT_SHARED_FOCUS",
+            "cue": "We keep the question in view as the connections grow"
+          },
+          {
+            "category": "editorial",
+            "code": "MATCH_WITHOUT_SHARED_FOCUS",
+            "cue": "The test returns a clearer answer"
+          },
+          {
+            "category": "measured",
+            "code": "STATIC_CAMERA_MOVEMENT",
+            "at": 11.440000000000001
+          }
+        ],
+        "editorial": [
+          "Object recognisability",
+          "Metaphor clarity",
+          "Repetition justified by narration",
+          "Visual implications and causal relationships",
+          "Cinematic quality"
+        ]
+      },
+      "audioCorrelation": {
+        "correlation": 0.9999592949156533,
+        "lagMilliseconds": 0,
+        "searchWindowMilliseconds": [
+          -100,
+          100
+        ],
+        "note": "PCM correlation checks media placement, not phonetic word alignment"
+      }
+    }
+  ],
+  "gemma": {
+    "kind": "local-gemma",
+    "model": "gemma3:4b",
+    "modelDigest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "promptVersion": "2.0.1",
+    "elapsedSeconds": 88.95949250000001,
+    "resources": {
+      "samples": 44,
+      "maximumModelBytes": 3494096402,
+      "maximumVramBytes": 1608211496
+    },
+    "nodePeakRssBytes": 75943936,
+    "calls": 1,
+    "repairCalls": 0,
+    "samples": [
+      {
+        "totalDurationSeconds": 88.8229555,
+        "loadSeconds": 6.1937566,
+        "promptTokens": 1458,
+        "outputTokens": 814,
+        "doneReason": "stop"
+      }
+    ],
+    "lastOutput": {
+      "understanding": "An idea begins with a question.",
+      "metaphor": "A winding path illuminated by a lamp, representing the iterative process of discovery.",
+      "emotionalArc": "Hopeful curiosity, building to cautious optimism.",
+      "entities": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp",
+          "label": "An idea",
+          "purpose": "visual anchor",
+          "placement": "right",
+          "prominence": "hero",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "gold"
+        },
+        {
+          "id": "door-1",
+          "kind": "door",
+          "label": "An idea",
+          "purpose": "transition",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "grey"
+        },
+        {
+          "id": "path-1",
+          "kind": "path",
+          "label": "The feedback",
+          "purpose": "visual flow",
+          "placement": "center",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white"
+        },
+        {
+          "id": "bulb-1",
+          "kind": "bulb",
+          "label": "An idea",
+          "purpose": "illumination",
+          "placement": "above",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "blue"
+        },
+        {
+          "id": "gear-1",
+          "kind": "gear",
+          "label": "The test",
+          "purpose": "mechanism",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "wireframe",
+          "accent": "red"
+        },
+        {
+          "id": "phone-1",
+          "kind": "phone",
+          "label": "The test",
+          "purpose": "communication",
+          "placement": "below",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "grey"
+        },
+        {
+          "id": "chip-1",
+          "kind": "chip",
+          "label": "An idea",
+          "purpose": "processing",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "white"
+        },
+        {
+          "id": "node-1",
+          "kind": "node",
+          "label": "An idea",
+          "purpose": "information",
+          "placement": "center",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "green"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "scene-1",
+          "intent": "establish",
+          "environment": "workshop",
+          "beats": [
+            {
+              "cue": "An idea begins with a question",
+              "meaning": "introduction",
+              "focus": [
+                "lamp-1"
+              ],
+              "operations": [
+                {
+                  "verb": "introduce",
+                  "subjects": [
+                    "lamp-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "An idea begins",
+              "camera": "establish",
+              "intensity": 0.8,
+              "continuity": "continue",
+              "negativeSpaceReason": "minimal"
+            },
+            {
+              "cue": "We share the idea and listen to feedback",
+              "meaning": "connection",
+              "focus": [
+                "path-1",
+                "lamp-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "lamp-1"
+                  ],
+                  "target": "path-1"
+                }
+              ],
+              "caption": "share the idea",
+              "camera": "follow",
+              "intensity": 0.9,
+              "continuity": "match",
+              "negativeSpaceReason": "minimal"
+            },
+            {
+              "cue": "The feedback points toward a simple test",
+              "meaning": "direction",
+              "focus": [
+                "gear-1"
+              ],
+              "operations": [
+                {
+                  "verb": "introduce",
+                  "subjects": [
+                    "gear-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "feedback points",
+              "camera": "hold",
+              "intensity": 0.7,
+              "continuity": "continue",
+              "negativeSpaceReason": "minimal"
+            },
+            {
+              "cue": "We keep the question in view as the connections grow",
+              "meaning": "observation",
+              "focus": [
+                "path-1",
+                "node-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "path-1"
+                  ],
+                  "target": "node-1"
+                }
+              ],
+              "caption": "connections grow",
+              "camera": "follow",
+              "intensity": 0.9,
+              "continuity": "match",
+              "negativeSpaceReason": "minimal"
+            },
+            {
+              "cue": "The test returns a clearer answer",
+              "meaning": "result",
+              "focus": [
+                "bulb-1",
+                "gear-1"
+              ],
+              "operations": [
+                {
+                  "verb": "illuminate",
+                  "subjects": [
+                    "bulb-1"
+                  ],
+                  "target": "gear-1"
+                }
+              ],
+              "caption": "clearer answer",
+              "camera": "detail",
+              "intensity": 0.9,
+              "continuity": "match",
+              "negativeSpaceReason": "minimal"
+            },
+            {
+              "cue": "and that answer helps us refine the idea",
+              "meaning": "improvement",
+              "focus": [
+                "lamp-1",
+                "gear-1"
+              ],
+              "operations": [
+                {
+                  "verb": "refine",
+                  "subjects": [
+                    "lamp-1"
+                  ],
+                  "target": "gear-1"
+                }
+              ],
+              "caption": "refine the idea",
+              "camera": "follow",
+              "intensity": 0.8,
+              "continuity": "match",
+              "negativeSpaceReason": "minimal"
+            }
+          ]
+        }
+      ],
+      "unsupported": []
+    }
+  },
+  "rejectedDevelopmentAttempts": [
+    {
+      "id": "2f0883fc027e0e9d3c5fb3ddd12d5d1fb758b6d2df293914c803a6c80e424b36",
+      "calls": 2,
+      "repairCalls": 1,
+      "ollamaSeconds": 205.87133590000002,
+      "reasons": [
+        "connect needs a target",
+        "Label must quote narration: The Idea’s Light",
+        "Label must quote narration: The Question’s Entry",
+        "Label must quote narration: The Feedback Route",
+        "Label must quote narration: Clarity’s Glow",
+        "Label must quote narration: Refinement’s Mechanism",
+        "Label must quote narration: Information Node",
+        "chart-1: numeric/date graphics require trusted bindings",
+        "timeline-1: numeric/date graphics require trusted bindings"
+      ]
+    }
+  ],
+  "phase4ProofVideoHashPreserved": true,
+  "originalModelDirectionSha256": "263779bc2948fed8c3424c0f13fcdc8392e5cfb024dd7003269a812fcbc11a4f",
+  "deliveredDirectionSha256": "263779bc2948fed8c3424c0f13fcdc8392e5cfb024dd7003269a812fcbc11a4f",
+  "originalModelDirectionPreserved": true,
+  "resourceCaveat": "GPU samples measure the whole device; process samples combine matching names and can include other HyperFrames jobs. They are not isolated or continuous whole-system peak measurements.",
+  "publicationReady": false
+}

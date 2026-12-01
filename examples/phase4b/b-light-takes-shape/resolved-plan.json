@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "2.0.0",
+  "catalogVersion": "2.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frameCount": 435,
+  "duration": 14.5,
+  "scriptSha256": "38e158a412246c752afd016c0c90f37c713a29ec1ef47c904526f874a936b49e",
+  "directionSha256": "94a51e6e6930d9fb8f9b143d380a3a549dec500c7fd6db02abb0d938a9a1ea2c",
+  "entities": [
+    {
+      "id": "lamp",
+      "kind": "lamp",
+      "label": "",
+      "placement": "center",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "wireframe",
+      "depth": "midground",
+      "purpose": "Communicate lamp through recognisable artwork and action",
+      "x": 540,
+      "y": 1113.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 669.6,
+        "height": 549.072
+      },
+      "binding": null
+    },
+    {
+      "id": "work",
+      "kind": "chip",
+      "label": "",
+      "placement": "lower-right",
+      "prominence": "supporting",
+      "accent": "blue",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate chip through recognisable artwork and action",
+      "x": 799.2,
+      "y": 1478.4,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 283.392
+      },
+      "binding": null
+    }
+  ],
+  "beats": [
+    {
+      "cue": "Separate parts",
+      "caption": "Separate parts",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "disassemble",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "establish",
+      "intensity": 0.3,
+      "continuity": "continue",
+      "meaning": "Make the narration's separate parts development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "light-space",
+      "environment": "workshop",
+      "startFrame": 0,
+      "timingQuality": "matched",
+      "endFrame": 83
+    },
+    {
+      "cue": "First",
+      "caption": "the base gives support",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "detail",
+      "intensity": 0.45,
+      "continuity": "match",
+      "meaning": "Make the narration's first development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "light-space",
+      "environment": "workshop",
+      "startFrame": 83,
+      "timingQuality": "matched",
+      "endFrame": 145
+    },
+    {
+      "cue": "Then",
+      "caption": "come together",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "assemble",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "follow",
+      "intensity": 0.65,
+      "continuity": "match",
+      "meaning": "Make the narration's then development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "light-space",
+      "environment": "workshop",
+      "startFrame": 145,
+      "timingQuality": "matched",
+      "endFrame": 214
+    },
+    {
+      "cue": "The outline",
+      "caption": "each piece supports the next",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "detail",
+      "intensity": 0.55,
+      "continuity": "match",
+      "meaning": "Make the narration's the outline development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "light-space",
+      "environment": "workshop",
+      "startFrame": 214,
+      "timingQuality": "matched",
+      "endFrame": 310
+    },
+    {
+      "cue": "With every part",
+      "caption": "the lamp turns on",
+      "focus": [
+        "lamp",
+        "work"
+      ],
+      "operations": [
+        {
+          "verb": "assemble",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        },
+        {
+          "verb": "illuminate",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        },
+        {
+          "verb": "introduce",
+          "subjects": [
+            "work"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "reveal",
+      "intensity": 0.9,
+      "continuity": "match",
+      "meaning": "Make the narration's with every part development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "light-space",
+      "environment": "workshop",
+      "startFrame": 310,
+      "timingQuality": "matched",
+      "endFrame": 435
+    }
+  ],
+  "tracks": [
+    {
+      "entityId": "lamp",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 0.14,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "assembly": 1
+      },
+      "to": {
+        "assembly": 0
+      },
+      "at": 0.14,
+      "duration": 1.7,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's separate parts development visible"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "yaw": 0,
+        "assembly": 0
+      },
+      "to": {
+        "yaw": 28,
+        "assembly": 1
+      },
+      "at": 2.9066666666666667,
+      "duration": 1.3226666666666669,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's first development visible"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "assembly": 1
+      },
+      "to": {
+        "assembly": 0
+      },
+      "at": 4.963333333333333,
+      "duration": 0.001,
+      "ease": "power2.inOut",
+      "reason": "Separated parts"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "assembly": 0
+      },
+      "to": {
+        "assembly": 1
+      },
+      "at": 4.973333333333333,
+      "duration": 1.472,
+      "ease": "power3.out",
+      "reason": "Make the narration's then development visible"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "yaw": 28,
+        "assembly": 1
+      },
+      "to": {
+        "yaw": 56,
+        "assembly": 0.55
+      },
+      "at": 7.273333333333333,
+      "duration": 1.7,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's the outline development visible"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "assembly": 0.55
+      },
+      "to": {
+        "assembly": 0
+      },
+      "at": 10.463333333333335,
+      "duration": 0.001,
+      "ease": "power2.inOut",
+      "reason": "Separated parts"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "assembly": 0
+      },
+      "to": {
+        "assembly": 1
+      },
+      "at": 10.473333333333334,
+      "duration": 1.7,
+      "ease": "power3.out",
+      "reason": "Make the narration's with every part development visible"
+    },
+    {
+      "entityId": "lamp",
+      "from": {
+        "light": 0
+      },
+      "to": {
+        "light": 1
+      },
+      "at": 10.473333333333334,
+      "duration": 1.7,
+      "ease": "sine.inOut",
+      "reason": "Make the narration's with every part development visible"
+    },
+    {
+      "entityId": "work",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 10.473333333333334,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    }
+  ],
+  "connectors": [],
+  "cameras": [
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "to": {
+        "x": -54,
+        "y": -50.687999999999874,
+        "zoom": 1.08
+      },
+      "at": 0.14,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Make the narration's separate parts development visible"
+    },
+    {
+      "from": {
+        "x": -54,
+        "y": -50.687999999999874,
+        "zoom": 1.08
+      },
+      "to": {
+        "x": -97.89677419354848,
+        "y": -141.2129032258067,
+        "zoom": 1.1612903225806455
+      },
+      "at": 2.9066666666666667,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "Make the narration's first development visible"
+    },
+    {
+      "from": {
+        "x": -97.89677419354848,
+        "y": -141.2129032258067,
+        "zoom": 1.1612903225806455
+      },
+      "to": {
+        "x": -54,
+        "y": -50.687999999999874,
+        "zoom": 1.08
+      },
+      "at": 4.973333333333333,
+      "duration": 1.8399999999999999,
+      "mode": "follow",
+      "reason": "Make the narration's then development visible"
+    },
+    {
+      "from": {
+        "x": -54,
+        "y": -50.687999999999874,
+        "zoom": 1.08
+      },
+      "to": {
+        "x": -97.89677419354848,
+        "y": -141.2129032258067,
+        "zoom": 1.1612903225806455
+      },
+      "at": 7.273333333333333,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "Make the narration's the outline development visible"
+    },
+    {
+      "from": {
+        "x": -97.89677419354848,
+        "y": -141.2129032258067,
+        "zoom": 1.1612903225806455
+      },
+      "to": {
+        "x": -67.69014084507035,
+        "y": -94.89802816901397,
+        "zoom": 1.0140845070422535
+      },
+      "at": 10.473333333333334,
+      "duration": 1.5,
+      "mode": "reveal",
+      "reason": "Make the narration's with every part development visible"
+    }
+  ],
+  "inspection": {
+    "errors": [],
+    "warnings": [],
+    "capabilityGaps": []
+  },
+  "review": {
+    "publicationReady": false,
+    "editorialReviewRequired": true,
+    "claimsVerified": false
+  }
+}

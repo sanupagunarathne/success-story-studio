@@ -1,0 +1,19 @@
+{
+  "topic": "LEGO turnaround",
+  "narration": "In the first half of 2015, the Lego Group became the world's largest toy company by revenue, with sales amounting to US$2.1 billion, surpassing Mattel, which had US$1.9 billion in sales. The Lego company was founded in 1932 by Ole Kirk Christiansen, a carpenter whose primary business of producing household goods had suffered due to the Great Depression. That same year, he and his son obtained samples of plastic, interlocking Kiddicraft bricks, which inspired the first Lego brick created in 1936. The Lego Group was founded in the carpentry workshop of Ole Kirk Christiansen in Billund, Denmark. Lego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand. In 1978, Lego produced the first minifigures, which have since become a staple in most sets. In April 2023, Lego broke ground on its first manufacturing facility in the United States.",
+  "voice": "af_nova",
+  "speed": 0.9,
+  "narrationMode": "extractive-preview",
+  "aiReviewPassed": false,
+  "manualFactReviewRequired": true,
+  "claims": [],
+  "sources": [],
+  "audio": {
+    "jobId": "9edd748a-8e66-4629-95a7-4f4832c78e9e",
+    "durationSeconds": 61.769333
+  },
+  "status": "technical-development",
+  "warnings": [
+    "Extractive preview; manual factual review required. No supporting evidence packet was stored with this audio job."
+  ]
+}

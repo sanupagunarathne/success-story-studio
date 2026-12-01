@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "2.0.0",
+  "catalogVersion": "2.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frameCount": 418,
+  "duration": 13.933333333333334,
+  "scriptSha256": "17506d5beb28176dde69953449580d6ecfa91ab3e729f10eac5df9afe1601197",
+  "directionSha256": "263779bc2948fed8c3424c0f13fcdc8392e5cfb024dd7003269a812fcbc11a4f",
+  "entities": [
+    {
+      "id": "lamp-1",
+      "kind": "lamp",
+      "label": "An idea",
+      "purpose": "visual anchor",
+      "placement": "right",
+      "prominence": "hero",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "gold",
+      "x": 540,
+      "y": 1113.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 669.6,
+        "height": 803.52
+      },
+      "binding": null
+    },
+    {
+      "id": "door-1",
+      "kind": "door",
+      "label": "An idea",
+      "purpose": "transition",
+      "placement": "left",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "outline",
+      "accent": "grey",
+      "x": 259.2,
+      "y": 1209.6,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "label": "The feedback",
+      "purpose": "visual flow",
+      "placement": "center",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "white",
+      "x": 280.8,
+      "y": 1478.4,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 466.56000000000006,
+        "height": 76.03200000000001
+      },
+      "binding": null
+    },
+    {
+      "id": "bulb-1",
+      "kind": "bulb",
+      "label": "An idea",
+      "purpose": "illumination",
+      "placement": "above",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "blue",
+      "x": 799.2,
+      "y": 1478.4,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    },
+    {
+      "id": "gear-1",
+      "kind": "gear",
+      "label": "The test",
+      "purpose": "mechanism",
+      "placement": "right",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "wireframe",
+      "accent": "red",
+      "x": 270,
+      "y": 825.6,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    },
+    {
+      "id": "phone-1",
+      "kind": "phone",
+      "label": "The test",
+      "purpose": "communication",
+      "placement": "below",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "grey",
+      "x": 540,
+      "y": 1497.6000000000001,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    },
+    {
+      "id": "chip-1",
+      "kind": "chip",
+      "label": "An idea",
+      "purpose": "processing",
+      "placement": "left",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "outline",
+      "accent": "white",
+      "x": 259.2,
+      "y": 1209.6,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    },
+    {
+      "id": "node-1",
+      "kind": "node",
+      "label": "An idea",
+      "purpose": "information",
+      "placement": "center",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "green",
+      "x": 810,
+      "y": 825.6,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null
+    }
+  ],
+  "beats": [
+    {
+      "cue": "An idea begins with a question",
+      "meaning": "introduction",
+      "focus": [
+        "lamp-1"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "lamp-1"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "An idea begins",
+      "camera": "establish",
+      "intensity": 0.8,
+      "continuity": "continue",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 0,
+      "timingQuality": "matched",
+      "endFrame": 55
+    },
+    {
+      "cue": "We share the idea and listen to feedback",
+      "meaning": "connection",
+      "focus": [
+        "path-1",
+        "lamp-1"
+      ],
+      "operations": [
+        {
+          "verb": "connect",
+          "subjects": [
+            "lamp-1"
+          ],
+          "target": "path-1"
+        }
+      ],
+      "caption": "share the idea",
+      "camera": "follow",
+      "intensity": 0.9,
+      "continuity": "match",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 55,
+      "timingQuality": "matched",
+      "endFrame": 128
+    },
+    {
+      "cue": "The feedback points toward a simple test",
+      "meaning": "direction",
+      "focus": [
+        "gear-1"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "gear-1"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "feedback points",
+      "camera": "hold",
+      "intensity": 0.7,
+      "continuity": "continue",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 128,
+      "timingQuality": "matched",
+      "endFrame": 193
+    },
+    {
+      "cue": "We keep the question in view as the connections grow",
+      "meaning": "observation",
+      "focus": [
+        "path-1",
+        "node-1"
+      ],
+      "operations": [
+        {
+          "verb": "connect",
+          "subjects": [
+            "path-1"
+          ],
+          "target": "node-1"
+        }
+      ],
+      "caption": "connections grow",
+      "camera": "follow",
+      "intensity": 0.9,
+      "continuity": "match",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 193,
+      "timingQuality": "matched",
+      "endFrame": 279
+    },
+    {
+      "cue": "The test returns a clearer answer",
+      "meaning": "result",
+      "focus": [
+        "bulb-1",
+        "gear-1"
+      ],
+      "operations": [
+        {
+          "verb": "illuminate",
+          "subjects": [
+            "bulb-1"
+          ],
+          "target": "gear-1"
+        }
+      ],
+      "caption": "clearer answer",
+      "camera": "detail",
+      "intensity": 0.9,
+      "continuity": "match",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 279,
+      "timingQuality": "matched",
+      "endFrame": 339
+    },
+    {
+      "cue": "and that answer helps us refine the idea",
+      "meaning": "improvement",
+      "focus": [
+        "lamp-1",
+        "gear-1"
+      ],
+      "operations": [
+        {
+          "verb": "refine",
+          "subjects": [
+            "lamp-1"
+          ],
+          "target": "gear-1"
+        }
+      ],
+      "caption": "refine the idea",
+      "camera": "follow",
+      "intensity": 0.8,
+      "continuity": "match",
+      "negativeSpaceReason": "minimal",
+      "sceneId": "scene-1",
+      "environment": "workshop",
+      "startFrame": 339,
+      "timingQuality": "matched",
+      "endFrame": 418
+    }
+  ],
+  "tracks": [
+    {
+      "entityId": "lamp-1",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 0.14,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "path-1",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 2.0933333333333333,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "gear-1",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 4.406666666666666,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "node-1",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 6.693333333333333,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "bulb-1",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 9.440000000000001,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "bulb-1",
+      "from": {
+        "light": 0
+      },
+      "to": {
+        "light": 1
+      },
+      "at": 9.440000000000001,
+      "duration": 1.28,
+      "ease": "sine.inOut",
+      "reason": "result"
+    },
+    {
+      "entityId": "lamp-1",
+      "from": {
+        "refinement": 0,
+        "yaw": 0
+      },
+      "to": {
+        "refinement": 1,
+        "yaw": 12
+      },
+      "at": 11.440000000000001,
+      "duration": 1.6853333333333333,
+      "ease": "power2.inOut",
+      "reason": "improvement"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "lamp-1--path-1",
+      "from": "lamp-1",
+      "to": "path-1",
+      "accent": "gold",
+      "start": 1.9733333333333332,
+      "duration": 1.5573333333333332,
+      "transfers": [
+        {
+          "at": 2.5183999999999997,
+          "duration": 1.1
+        }
+      ]
+    },
+    {
+      "id": "path-1--node-1",
+      "from": "path-1",
+      "to": "node-1",
+      "accent": "white",
+      "start": 6.573333333333333,
+      "duration": 1.7,
+      "transfers": [
+        {
+          "at": 7.168333333333333,
+          "duration": 1.1
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 0.14,
+      "duration": 1.4666666666666668,
+      "mode": "establish",
+      "reason": "introduction"
+    },
+    {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": 95.73368146214108,
+        "y": 104.7778590078326,
+        "zoom": 0.9399477806788512
+      },
+      "at": 1.9733333333333332,
+      "duration": 1.9466666666666665,
+      "mode": "follow",
+      "reason": "connection"
+    },
+    {
+      "from": {
+        "x": 95.73368146214108,
+        "y": 104.7778590078326,
+        "zoom": 0.9399477806788512
+      },
+      "to": {
+        "x": 95.73368146214108,
+        "y": 104.7778590078326,
+        "zoom": 0.9399477806788512
+      },
+      "at": 4.406666666666666,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "direction"
+    },
+    {
+      "from": {
+        "x": 95.73368146214108,
+        "y": 104.7778590078326,
+        "zoom": 0.9399477806788512
+      },
+      "to": {
+        "x": 100.89145496535804,
+        "y": 264.6141339491917,
+        "zoom": 0.8314087759815243
+      },
+      "at": 6.573333333333333,
+      "duration": 2.2933333333333334,
+      "mode": "follow",
+      "reason": "observation"
+    },
+    {
+      "from": {
+        "x": 100.89145496535804,
+        "y": 264.6141339491917,
+        "zoom": 0.8314087759815243
+      },
+      "to": {
+        "x": 130.78489208633107,
+        "y": 261.064748201439,
+        "zoom": 0.7733812949640286
+      },
+      "at": 9.440000000000001,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "result"
+    },
+    {
+      "from": {
+        "x": 130.78489208633107,
+        "y": 261.064748201439,
+        "zoom": 0.7733812949640286
+      },
+      "to": {
+        "x": 130.78489208633107,
+        "y": 261.064748201439,
+        "zoom": 0.7733812949640286
+      },
+      "at": 11.440000000000001,
+      "duration": 2.106666666666667,
+      "mode": "follow",
+      "reason": "improvement"
+    }
+  ],
+  "inspection": {
+    "errors": [],
+    "warnings": [
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "lamp-1",
+        "label": "An idea"
+      },
+      {
+        "category": "heuristic",
+        "code": "UNUSED_ENTITY",
+        "entity": "door-1"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "door-1",
+        "label": "An idea"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "bulb-1",
+        "label": "An idea"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "gear-1",
+        "label": "The test"
+      },
+      {
+        "category": "heuristic",
+        "code": "UNUSED_ENTITY",
+        "entity": "phone-1"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "phone-1",
+        "label": "The test"
+      },
+      {
+        "category": "heuristic",
+        "code": "UNUSED_ENTITY",
+        "entity": "chip-1"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "chip-1",
+        "label": "An idea"
+      },
+      {
+        "category": "editorial",
+        "code": "AMBIGUOUS_REPEATED_LABEL",
+        "entity": "node-1",
+        "label": "An idea"
+      },
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "lamp-1",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          820.8,
+          1209.6
+        ],
+        "to": [
+          540,
+          1113.6
+        ]
+      },
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "path-1",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          540,
+          1113.6
+        ],
+        "to": [
+          280.8,
+          1478.4
+        ]
+      },
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "bulb-1",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          540,
+          748.8000000000001
+        ],
+        "to": [
+          799.2,
+          1478.4
+        ]
+      },
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "gear-1",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          820.8,
+          1209.6
+        ],
+        "to": [
+          270,
+          825.6
+        ]
+      },
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "node-1",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          540,
+          1113.6
+        ],
+        "to": [
+          810,
+          825.6
+        ]
+      },
+      {
+        "category": "editorial",
+        "code": "MATCH_WITHOUT_SHARED_FOCUS",
+        "cue": "We keep the question in view as the connections grow"
+      },
+      {
+        "category": "editorial",
+        "code": "MATCH_WITHOUT_SHARED_FOCUS",
+        "cue": "The test returns a clearer answer"
+      }
+    ],
+    "capabilityGaps": []
+  },
+  "review": {
+    "publicationReady": false,
+    "editorialReviewRequired": true,
+    "claimsVerified": false
+  }
+}

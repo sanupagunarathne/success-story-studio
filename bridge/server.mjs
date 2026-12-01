@@ -4,6 +4,8 @@ import { pathToFileURL } from 'node:url';
 import { loadConfig } from './config.mjs';
 import { checkDependencies, ttsReady } from './dependencies.mjs';
 import { createTtsJob } from './jobs.mjs';
+import { createVisualPlan } from '../visual/planner.mjs';
+import { createCinematicPlan } from '../visual/cinematic-planner.mjs';
 
 function fail(status, code, message) { return Object.assign(new Error(message), { status, code }); }
 
@@ -47,7 +49,7 @@ async function readJson(request, limit) {
   });
 }
 
-export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob } = {}) {
+export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob, plan = createVisualPlan, cinematicPlan = createCinematicPlan } = {}) {
   let busy = false;
   const hash = value => createHash('sha256').update(value).digest();
   const expectedAuth = hash(`Bearer ${config.token}`);
@@ -62,15 +64,18 @@ export function createBridge(config, { dependencies = checkDependencies, generat
         const status = await dependencies(config);
         return send(200, { service: 'success-story-studio-bridge', status: 'available', ready: ttsReady(status), busy, dependencies: status });
       }
-      if (request.method !== 'POST' || request.url !== '/tts') return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
+      if (request.method !== 'POST' || !['/tts', '/visual-plan', '/cinematic-plan'].includes(request.url)) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       if (!timingSafeEqual(hash(request.headers.authorization || ''), expectedAuth)) {
         throw fail(401, 'UNAUTHORIZED', 'Valid bearer authentication required');
       }
-      if (busy) { response.setHeader('Retry-After', '5'); throw fail(429, 'BUSY', 'A TTS request is already running; retry later'); }
+      if (busy) { response.setHeader('Retry-After', '5'); throw fail(429, 'BUSY', 'A production request is already running; retry later'); }
       // Reserve before any await, including body reading and dependency checks.
       busy = true;
       try {
-        const input = validateInput(await readJson(request, config.bodyLimit));
+        const body = await readJson(request, config.bodyLimit);
+        if (request.url === '/visual-plan') return send(200, await plan(body, config));
+        if (request.url === '/cinematic-plan') return send(200, await cinematicPlan(body, config));
+        const input = validateInput(body);
         if (!ttsReady(await dependencies(config))) throw fail(503, 'DEPENDENCY_UNAVAILABLE', 'Check /health and the local installation');
         return send(200, await generate(input, config));
       } finally { busy = false; }

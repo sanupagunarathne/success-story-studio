@@ -1,0 +1,159 @@
+{
+  "understanding": "Assembly turns separate components into a useful object.",
+  "metaphor": "A desk lamp becomes functional through connected parts.",
+  "emotionalArc": "Curiosity, construction, anticipation, illumination.",
+  "unsupported": [],
+  "entities": [
+    {
+      "id": "lamp",
+      "kind": "lamp",
+      "label": "",
+      "placement": "center",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "wireframe",
+      "depth": "midground",
+      "purpose": "Communicate lamp through recognisable artwork and action"
+    },
+    {
+      "id": "work",
+      "kind": "chip",
+      "label": "",
+      "placement": "lower-right",
+      "prominence": "supporting",
+      "accent": "blue",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate chip through recognisable artwork and action"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "light-space",
+      "environment": "workshop",
+      "intent": "Retain the same lamp while its parts and purpose are revealed.",
+      "beats": [
+        {
+          "cue": "Separate parts",
+          "caption": "Separate parts",
+          "focus": [
+            "lamp"
+          ],
+          "operations": [
+            {
+              "verb": "disassemble",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "establish",
+          "intensity": 0.3,
+          "continuity": "continue",
+          "meaning": "Make the narration's separate parts development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "First",
+          "caption": "the base gives support",
+          "focus": [
+            "lamp"
+          ],
+          "operations": [
+            {
+              "verb": "transform",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "detail",
+          "intensity": 0.45,
+          "continuity": "match",
+          "meaning": "Make the narration's first development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "Then",
+          "caption": "come together",
+          "focus": [
+            "lamp"
+          ],
+          "operations": [
+            {
+              "verb": "assemble",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "follow",
+          "intensity": 0.65,
+          "continuity": "match",
+          "meaning": "Make the narration's then development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "The outline",
+          "caption": "each piece supports the next",
+          "focus": [
+            "lamp"
+          ],
+          "operations": [
+            {
+              "verb": "transform",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "detail",
+          "intensity": 0.55,
+          "continuity": "match",
+          "meaning": "Make the narration's the outline development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "With every part",
+          "caption": "the lamp turns on",
+          "focus": [
+            "lamp",
+            "work"
+          ],
+          "operations": [
+            {
+              "verb": "assemble",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            },
+            {
+              "verb": "illuminate",
+              "subjects": [
+                "lamp"
+              ],
+              "target": ""
+            },
+            {
+              "verb": "introduce",
+              "subjects": [
+                "work"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "reveal",
+          "intensity": 0.9,
+          "continuity": "match",
+          "meaning": "Make the narration's with every part development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        }
+      ]
+    }
+  ]
+}

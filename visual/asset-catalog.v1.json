@@ -1,0 +1,292 @@
+{
+  "version": "1.0.0",
+  "identity": {
+    "foundation": [
+      "black",
+      "white",
+      "grey"
+    ],
+    "backgrounds": [
+      "black",
+      "white"
+    ],
+    "colors": {
+      "black": "#080808",
+      "white": "#FFFFFF",
+      "grey": "#A3A3A3",
+      "red": "#EF4444",
+      "green": "#22C55E",
+      "gold": "#FACC15",
+      "blue": "#3B82F6"
+    },
+    "semantics": {
+      "red": "danger, failure, conflict, loss, urgency",
+      "green": "progress, recovery, growth, positive outcome",
+      "gold": "achievement, recognition, value, major milestone",
+      "blue": "technology, information, intelligence, discovery"
+    },
+    "font": "assets/fonts/barlow-condensed-900.woff2",
+    "note": "Accents optional; no technique or character quotas."
+  },
+  "assets": [
+    {
+      "id": "primitive:circle",
+      "source": "visual/native.mjs",
+      "purpose": "Composable symbolic geometry; never documentary evidence",
+      "nativeAdapter": true
+    },
+    {
+      "id": "primitive:rect",
+      "source": "visual/native.mjs",
+      "purpose": "Composable symbolic geometry; never documentary evidence",
+      "nativeAdapter": true
+    },
+    {
+      "id": "primitive:line",
+      "source": "visual/native.mjs",
+      "purpose": "Composable symbolic geometry; never documentary evidence",
+      "nativeAdapter": true
+    },
+    {
+      "id": "primitive:text",
+      "source": "visual/native.mjs",
+      "purpose": "Composable symbolic geometry; never documentary evidence",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:bulb",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:prototype",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:trophy",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:battery",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:gear",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:door",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:chip",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:ball",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:flag",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:coin",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "object:phone",
+      "source": "src/visual-objects.js#objectArt",
+      "purpose": "Reusable SVG symbolic object",
+      "nativeAdapter": true
+    },
+    {
+      "id": "character:breathe",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:stand-up",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:type",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:jump",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:push",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:pull",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:carry",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:open-door",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:greet",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:idle",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:walk",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:run",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:sit",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:think",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:work",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:climb",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:disappointment",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:celebration",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "character:point",
+      "source": "src/motion.js#motions;src/character.js",
+      "purpose": "Optional character action",
+      "nativeAdapter": false
+    },
+    {
+      "id": "data:graph",
+      "source": "src/visual-data.js",
+      "purpose": "Directed diagram",
+      "nativeAdapter": false
+    },
+    {
+      "id": "data:chart",
+      "source": "src/visual-data.js",
+      "purpose": "Requires reviewed value/date bindings",
+      "nativeAdapter": false
+    },
+    {
+      "id": "data:counter",
+      "source": "src/visual-data.js",
+      "purpose": "Requires reviewed value/date bindings",
+      "nativeAdapter": false
+    },
+    {
+      "id": "data:timeline",
+      "source": "src/visual-data.js",
+      "purpose": "Requires reviewed value/date bindings",
+      "nativeAdapter": false
+    }
+  ],
+  "actions": [
+    "reveal",
+    "move",
+    "scale",
+    "rotate",
+    "connect",
+    "assemble",
+    "pulse",
+    "pose",
+    "transform"
+  ],
+  "adapterActions": [
+    "reveal",
+    "move",
+    "scale",
+    "rotate",
+    "connect",
+    "assemble",
+    "pulse"
+  ],
+  "transitions": [
+    "match",
+    "iris",
+    "wipe",
+    "dip"
+  ],
+  "conceptual": [
+    "arbitrary SVG morph",
+    "automatic object-hand contact",
+    "full 3D simulation"
+  ]
+}

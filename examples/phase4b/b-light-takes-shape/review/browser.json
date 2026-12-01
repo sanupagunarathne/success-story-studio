@@ -1,0 +1,275 @@
+{
+  "runtimeErrors": [],
+  "seekStable": true,
+  "automaticProvenance": null,
+  "attachmentProbe": {
+    "applicable": false
+  },
+  "samples": [
+    {
+      "time": 1.3833333333333333,
+      "camera": {
+        "x": -50.191916,
+        "y": -47.113479,
+        "zoom": 1.074358
+      },
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "bounds": {
+            "x": 304.1225280761719,
+            "y": 657.643310546875,
+            "width": 640.6026306152344,
+            "height": 1084.0111083984375
+          },
+          "state": {
+            "x": 540,
+            "y": 1113.6,
+            "scale": 1.6740000000000002,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 0.077537,
+            "light": 0,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 0
+          }
+        }
+      ],
+      "connectors": [],
+      "rig": []
+    },
+    {
+      "time": 3.8,
+      "camera": {
+        "x": -82.4387,
+        "y": -109.33492,
+        "zoom": 1.132664
+      },
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "bounds": {
+            "x": 323.0693054199219,
+            "y": 861.3117065429688,
+            "width": 537.1170959472656,
+            "height": 707.2807006835938
+          },
+          "state": {
+            "x": 540,
+            "y": 1113.6,
+            "scale": 1.6740000000000002,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 0.863198,
+            "light": 0,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 24.169541
+          }
+        }
+      ],
+      "connectors": [],
+      "rig": []
+    },
+    {
+      "time": 5.983333333333333,
+      "camera": {
+        "x": -72.588949,
+        "y": -89.022543,
+        "zoom": 1.114424
+      },
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "bounds": {
+            "x": 322.45465087890625,
+            "y": 901.2410888671875,
+            "width": 511.443359375,
+            "height": 626.117431640625
+          },
+          "state": {
+            "x": 540,
+            "y": 1113.6,
+            "scale": 1.6740000000000002,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 0.990296,
+            "light": 0,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 28
+          }
+        }
+      ],
+      "connectors": [],
+      "rig": []
+    },
+    {
+      "time": 8.733333333333333,
+      "camera": {
+        "x": -97.819798,
+        "y": -141.054161,
+        "zoom": 1.161148
+      },
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "bounds": {
+            "x": 415.5088806152344,
+            "y": 768.66845703125,
+            "width": 340.2373352050781,
+            "height": 909.7835693359375
+          },
+          "state": {
+            "x": 540,
+            "y": 1113.6,
+            "scale": 1.6740000000000002,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 0.555065,
+            "light": 0,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 55.684859
+          }
+        }
+      ],
+      "connectors": [],
+      "rig": []
+    },
+    {
+      "time": 12.416666666666666,
+      "camera": {
+        "x": -67.690141,
+        "y": -94.898028,
+        "zoom": 1.014085
+      },
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "bounds": {
+            "x": 360.3072814941406,
+            "y": 809.554443359375,
+            "width": 294.7461853027344,
+            "height": 567.9285888671875
+          },
+          "state": {
+            "x": 540,
+            "y": 1113.6,
+            "scale": 1.6740000000000002,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 1,
+            "light": 1,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 56
+          }
+        },
+        {
+          "id": "work",
+          "kind": "chip",
+          "bounds": {
+            "x": 653.3973999023438,
+            "y": 1347.374267578125,
+            "width": 178.738525390625,
+            "height": 113.902099609375
+          },
+          "state": {
+            "x": 799.2,
+            "y": 1478.4,
+            "scale": 0.8640000000000001,
+            "rotation": 0,
+            "opacity": 1,
+            "assembly": 1,
+            "light": 0,
+            "pose": 0,
+            "crouch": 0,
+            "hinge": 1,
+            "refinement": 0,
+            "yaw": 0
+          }
+        }
+      ],
+      "connectors": [],
+      "rig": []
+    }
+  ],
+  "diagnostics": [],
+  "final": {
+    "time": 13.85,
+    "camera": {
+      "x": -67.690141,
+      "y": -94.898028,
+      "zoom": 1.014085
+    },
+    "entities": [
+      {
+        "id": "lamp",
+        "kind": "lamp",
+        "bounds": {
+          "x": 360.3072814941406,
+          "y": 809.554443359375,
+          "width": 294.7461853027344,
+          "height": 567.9285888671875
+        },
+        "state": {
+          "x": 540,
+          "y": 1113.6,
+          "scale": 1.6740000000000002,
+          "rotation": 0,
+          "opacity": 1,
+          "assembly": 1,
+          "light": 1,
+          "pose": 0,
+          "crouch": 0,
+          "hinge": 1,
+          "refinement": 0,
+          "yaw": 56
+        }
+      },
+      {
+        "id": "work",
+        "kind": "chip",
+        "bounds": {
+          "x": 653.3973999023438,
+          "y": 1347.374267578125,
+          "width": 178.738525390625,
+          "height": 113.902099609375
+        },
+        "state": {
+          "x": 799.2,
+          "y": 1478.4,
+          "scale": 0.8640000000000001,
+          "rotation": 0,
+          "opacity": 1,
+          "assembly": 1,
+          "light": 0,
+          "pose": 0,
+          "crouch": 0,
+          "hinge": 1,
+          "refinement": 0,
+          "yaw": 0
+        }
+      }
+    ],
+    "connectors": [],
+    "rig": []
+  }
+}

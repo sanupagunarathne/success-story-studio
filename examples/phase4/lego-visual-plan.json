@@ -1,0 +1,1513 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogVersion": "1.0.0",
+  "source": {
+    "jobId": "9edd748a-8e66-4629-95a7-4f4832c78e9e",
+    "topic": "LEGO turnaround",
+    "scriptSha256": "2aacd031fb178b47907b83e02ccf59bab92b7f9a0a8cef18ed1dd5d150262b3d",
+    "audioSha256": "b0812363a8b4ccefda22526a5892bd47fb66ef85c520585ab055e35e72ad35d4",
+    "evidenceSha256": "eba9806f446230a0ff798ad6a4b90b7b159d726a45c1d560f2f622e6b897b1f3",
+    "inputSha256": "f4d07235140b8297081cf8f1a4c397806ee289470c90668e2d2aeac6fd09d46b",
+    "audioDurationSeconds": 61.769333333333336,
+    "language": "en"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16",
+    "totalFrames": 1854,
+    "coordinates": "normalized-canvas",
+    "actionSafeInset": 0.05,
+    "titleSafeInset": 0.1
+  },
+  "review": {
+    "narrationStatus": "requires-manual-review",
+    "visualStatus": "requires-manual-review",
+    "publicationReady": false,
+    "developmentOnly": true,
+    "upstreamNarrationMode": "extractive-preview",
+    "upstreamAiReviewPassed": false,
+    "upstreamManualFactReviewRequired": true,
+    "upstreamStatus": "technical-development",
+    "blockers": [
+      "Narration requires independent manual factual review.",
+      "Visual claims and implications require manual review.",
+      "Supporting claim/source packet is missing or incomplete."
+    ]
+  },
+  "timing": {
+    "method": "native-whisper-tiny.en",
+    "granularity": "word",
+    "transcriptSha256": "9f085da9c23a8f2ea06f0bdc62b131e800c50be9ad8e7f7cc846bcc42c025ee4",
+    "wordErrorRate": 0.06172839506172839,
+    "exactMatchRatio": 0.9444444444444444,
+    "qualityWarnings": [
+      "ASR word timing is approximate; token-fragment/zero-duration normalization may interpolate boundaries. Not forced alignment.",
+      "Some word spans are shorter than 50 ms; inspect before kinetic word synchronization."
+    ],
+    "entries": [
+      {
+        "text": "In",
+        "start": 0.04,
+        "end": 0.13
+      },
+      {
+        "text": "the",
+        "start": 0.13,
+        "end": 0.32
+      },
+      {
+        "text": "first",
+        "start": 0.32,
+        "end": 0.6
+      },
+      {
+        "text": "half",
+        "start": 0.67,
+        "end": 0.9
+      },
+      {
+        "text": "of",
+        "start": 0.9,
+        "end": 1.03
+      },
+      {
+        "text": "2015,",
+        "start": 1.03,
+        "end": 1.93
+      },
+      {
+        "text": "the",
+        "start": 1.93,
+        "end": 2.07
+      },
+      {
+        "text": "Lego",
+        "start": 2.07,
+        "end": 2.25
+      },
+      {
+        "text": "group",
+        "start": 2.26,
+        "end": 2.45
+      },
+      {
+        "text": "became",
+        "start": 2.58,
+        "end": 2.9
+      },
+      {
+        "text": "the",
+        "start": 2.9,
+        "end": 3.03
+      },
+      {
+        "text": "world's",
+        "start": 3.03,
+        "end": 3.36
+      },
+      {
+        "text": "largest",
+        "start": 3.36,
+        "end": 3.8
+      },
+      {
+        "text": "toy",
+        "start": 3.87,
+        "end": 4.06
+      },
+      {
+        "text": "company",
+        "start": 4.12,
+        "end": 4.44
+      },
+      {
+        "text": "by",
+        "start": 4.44,
+        "end": 4.6
+      },
+      {
+        "text": "revenue,",
+        "start": 4.6,
+        "end": 5.52
+      },
+      {
+        "text": "with",
+        "start": 5.56,
+        "end": 5.69
+      },
+      {
+        "text": "sales",
+        "start": 5.78,
+        "end": 6.1
+      },
+      {
+        "text": "amounting",
+        "start": 6.1,
+        "end": 6.66
+      },
+      {
+        "text": "to",
+        "start": 6.68,
+        "end": 6.77
+      },
+      {
+        "text": "US$2.1",
+        "start": 6.86,
+        "end": 7.57
+      },
+      {
+        "text": "billion,",
+        "start": 7.57,
+        "end": 8.14
+      },
+      {
+        "text": "surpassing",
+        "start": 8.27,
+        "end": 8.88
+      },
+      {
+        "text": "metal,",
+        "start": 8.88,
+        "end": 9.64
+      },
+      {
+        "text": "which",
+        "start": 9.68,
+        "end": 9.99
+      },
+      {
+        "text": "had",
+        "start": 10.04,
+        "end": 10.26
+      },
+      {
+        "text": "US$1.9",
+        "start": 10.26,
+        "end": 11.09
+      },
+      {
+        "text": "billion",
+        "start": 11.22,
+        "end": 11.66
+      },
+      {
+        "text": "in",
+        "start": 11.66,
+        "end": 11.98
+      },
+      {
+        "text": "sales.",
+        "start": 12.02,
+        "end": 13.12
+      },
+      {
+        "text": "The",
+        "start": 13.16,
+        "end": 13.29
+      },
+      {
+        "text": "Lego",
+        "start": 13.38,
+        "end": 13.64
+      },
+      {
+        "text": "company",
+        "start": 13.64,
+        "end": 14.16
+      },
+      {
+        "text": "was",
+        "start": 14.16,
+        "end": 14.37
+      },
+      {
+        "text": "founded",
+        "start": 14.46,
+        "end": 14.89
+      },
+      {
+        "text": "in",
+        "start": 15.01,
+        "end": 15.05
+      },
+      {
+        "text": "1932",
+        "start": 15.05,
+        "end": 15.95
+      },
+      {
+        "text": "by",
+        "start": 15.95,
+        "end": 16.1
+      },
+      {
+        "text": "Old",
+        "start": 16.1,
+        "end": 16.32
+      },
+      {
+        "text": "Kirk",
+        "start": 16.32,
+        "end": 16.62
+      },
+      {
+        "text": "Kristianson,",
+        "start": 16.62,
+        "end": 17.59
+      },
+      {
+        "text": "a",
+        "start": 17.64,
+        "end": 17.69
+      },
+      {
+        "text": "carpenter",
+        "start": 17.69,
+        "end": 18.2
+      },
+      {
+        "text": "whose",
+        "start": 18.2,
+        "end": 18.23
+      },
+      {
+        "text": "primary",
+        "start": 18.64,
+        "end": 18.92
+      },
+      {
+        "text": "business",
+        "start": 18.96,
+        "end": 19.38
+      },
+      {
+        "text": "of",
+        "start": 19.41,
+        "end": 19.52
+      },
+      {
+        "text": "producing",
+        "start": 19.59,
+        "end": 20.1
+      },
+      {
+        "text": "household",
+        "start": 20.1,
+        "end": 20.66
+      },
+      {
+        "text": "goods",
+        "start": 20.66,
+        "end": 20.97
+      },
+      {
+        "text": "had",
+        "start": 20.97,
+        "end": 21.15
+      },
+      {
+        "text": "suffered",
+        "start": 21.15,
+        "end": 21.6
+      },
+      {
+        "text": "due",
+        "start": 21.67,
+        "end": 21.83
+      },
+      {
+        "text": "to",
+        "start": 21.83,
+        "end": 21.95
+      },
+      {
+        "text": "the",
+        "start": 21.95,
+        "end": 22.13
+      },
+      {
+        "text": "great",
+        "start": 22.25,
+        "end": 22.44
+      },
+      {
+        "text": "depression.",
+        "start": 22.44,
+        "end": 23.32
+      },
+      {
+        "text": "That",
+        "start": 23.36,
+        "end": 23.49
+      },
+      {
+        "text": "same",
+        "start": 23.58,
+        "end": 23.86
+      },
+      {
+        "text": "year,",
+        "start": 23.86,
+        "end": 24.22
+      },
+      {
+        "text": "he",
+        "start": 24.29,
+        "end": 24.39
+      },
+      {
+        "text": "and",
+        "start": 24.39,
+        "end": 24.57
+      },
+      {
+        "text": "his",
+        "start": 24.66,
+        "end": 24.72
+      },
+      {
+        "text": "son",
+        "start": 24.85,
+        "end": 24.99
+      },
+      {
+        "text": "obtained",
+        "start": 24.99,
+        "end": 25.54
+      },
+      {
+        "text": "samples",
+        "start": 25.54,
+        "end": 26
+      },
+      {
+        "text": "of",
+        "start": 26.07,
+        "end": 26.15
+      },
+      {
+        "text": "plastic",
+        "start": 26.15,
+        "end": 26.52
+      },
+      {
+        "text": "interlocking",
+        "start": 26.65,
+        "end": 27.44
+      },
+      {
+        "text": "kidacraft",
+        "start": 27.48,
+        "end": 28.05
+      },
+      {
+        "text": "bricks,",
+        "start": 28.05,
+        "end": 28.64
+      },
+      {
+        "text": "which",
+        "start": 28.68,
+        "end": 29.05
+      },
+      {
+        "text": "inspired",
+        "start": 29.09,
+        "end": 29.73
+      },
+      {
+        "text": "the",
+        "start": 29.73,
+        "end": 29.89
+      },
+      {
+        "text": "first",
+        "start": 29.98,
+        "end": 30.4
+      },
+      {
+        "text": "Lego",
+        "start": 30.4,
+        "end": 30.73
+      },
+      {
+        "text": "brick",
+        "start": 30.73,
+        "end": 31.09
+      },
+      {
+        "text": "created",
+        "start": 31.22,
+        "end": 31.74
+      },
+      {
+        "text": "in",
+        "start": 31.74,
+        "end": 31.85
+      },
+      {
+        "text": "1936.",
+        "start": 31.97,
+        "end": 33.2
+      },
+      {
+        "text": "The",
+        "start": 33.24,
+        "end": 33.37
+      },
+      {
+        "text": "Lego",
+        "start": 33.37,
+        "end": 33.6
+      },
+      {
+        "text": "group",
+        "start": 33.6,
+        "end": 33.88
+      },
+      {
+        "text": "was",
+        "start": 33.88,
+        "end": 34.06
+      },
+      {
+        "text": "founded",
+        "start": 34.06,
+        "end": 34.45
+      },
+      {
+        "text": "in",
+        "start": 34.54,
+        "end": 34.58
+      },
+      {
+        "text": "the",
+        "start": 34.58,
+        "end": 34.75
+      },
+      {
+        "text": "carpentry",
+        "start": 34.75,
+        "end": 35.27
+      },
+      {
+        "text": "workshop",
+        "start": 35.27,
+        "end": 35.8
+      },
+      {
+        "text": "of",
+        "start": 35.8,
+        "end": 35.89
+      },
+      {
+        "text": "Old",
+        "start": 35.95,
+        "end": 36.15
+      },
+      {
+        "text": "Kirk",
+        "start": 36.15,
+        "end": 36.4
+      },
+      {
+        "text": "Kristianson",
+        "start": 36.53,
+        "end": 37.24
+      },
+      {
+        "text": "in",
+        "start": 37.24,
+        "end": 37.32
+      },
+      {
+        "text": "Billand,",
+        "start": 37.36,
+        "end": 38
+      },
+      {
+        "text": "Denmark.",
+        "start": 38.04,
+        "end": 39.25
+      },
+      {
+        "text": "Lego",
+        "start": 39.34,
+        "end": 39.47
+      },
+      {
+        "text": "maintains",
+        "start": 39.56,
+        "end": 40
+      },
+      {
+        "text": "a",
+        "start": 40.08,
+        "end": 40.15
+      },
+      {
+        "text": "large",
+        "start": 40.15,
+        "end": 40.44
+      },
+      {
+        "text": "fan",
+        "start": 40.45,
+        "end": 40.55
+      },
+      {
+        "text": "community",
+        "start": 40.64,
+        "end": 41.07
+      },
+      {
+        "text": "based",
+        "start": 41.19,
+        "end": 41.48
+      },
+      {
+        "text": "around",
+        "start": 41.48,
+        "end": 41.75
+      },
+      {
+        "text": "building",
+        "start": 41.88,
+        "end": 42.33
+      },
+      {
+        "text": "competitions",
+        "start": 42.33,
+        "end": 43.1
+      },
+      {
+        "text": "and",
+        "start": 43.17,
+        "end": 43.28
+      },
+      {
+        "text": "custom",
+        "start": 43.28,
+        "end": 43.6
+      },
+      {
+        "text": "creations,",
+        "start": 43.6,
+        "end": 44.8
+      },
+      {
+        "text": "and",
+        "start": 44.84,
+        "end": 44.95
+      },
+      {
+        "text": "a",
+        "start": 44.95,
+        "end": 44.97
+      },
+      {
+        "text": "range",
+        "start": 45.07,
+        "end": 45.21
+      },
+      {
+        "text": "of",
+        "start": 45.25,
+        "end": 45.35
+      },
+      {
+        "text": "films,",
+        "start": 45.35,
+        "end": 45.7
+      },
+      {
+        "text": "games,",
+        "start": 45.7,
+        "end": 46.05
+      },
+      {
+        "text": "and",
+        "start": 46.05,
+        "end": 46.2
+      },
+      {
+        "text": "10",
+        "start": 46.2,
+        "end": 46.5
+      },
+      {
+        "text": "Lego",
+        "start": 46.5,
+        "end": 46.7
+      },
+      {
+        "text": "and",
+        "start": 46.7,
+        "end": 46.85
+      },
+      {
+        "text": "amusement",
+        "start": 46.85,
+        "end": 47.25
+      },
+      {
+        "text": "parks",
+        "start": 47.38,
+        "end": 47.49
+      },
+      {
+        "text": "have",
+        "start": 47.55,
+        "end": 47.75
+      },
+      {
+        "text": "been",
+        "start": 47.75,
+        "end": 47.95
+      },
+      {
+        "text": "developed",
+        "start": 47.95,
+        "end": 48.39
+      },
+      {
+        "text": "under",
+        "start": 48.39,
+        "end": 48.68
+      },
+      {
+        "text": "the",
+        "start": 48.72,
+        "end": 48.85
+      },
+      {
+        "text": "brand.",
+        "start": 48.94,
+        "end": 49.68
+      },
+      {
+        "text": "In",
+        "start": 49.72,
+        "end": 49.8
+      },
+      {
+        "text": "1978,",
+        "start": 49.8,
+        "end": 50.58
+      },
+      {
+        "text": "Lego",
+        "start": 50.65,
+        "end": 50.86
+      },
+      {
+        "text": "produced",
+        "start": 50.86,
+        "end": 51.33
+      },
+      {
+        "text": "the",
+        "start": 51.33,
+        "end": 51.45
+      },
+      {
+        "text": "first",
+        "start": 51.57,
+        "end": 51.77
+      },
+      {
+        "text": "minifigures,",
+        "start": 51.82,
+        "end": 52.55
+      },
+      {
+        "text": "which",
+        "start": 52.55,
+        "end": 52.85
+      },
+      {
+        "text": "have",
+        "start": 52.85,
+        "end": 53.09
+      },
+      {
+        "text": "since",
+        "start": 53.09,
+        "end": 53.39
+      },
+      {
+        "text": "become",
+        "start": 53.39,
+        "end": 53.74
+      },
+      {
+        "text": "a",
+        "start": 53.74,
+        "end": 53.8
+      },
+      {
+        "text": "staple",
+        "start": 53.8,
+        "end": 54.15
+      },
+      {
+        "text": "in",
+        "start": 54.2,
+        "end": 54.35
+      },
+      {
+        "text": "most",
+        "start": 54.36,
+        "end": 54.76
+      },
+      {
+        "text": "sets.",
+        "start": 54.8,
+        "end": 55.76
+      },
+      {
+        "text": "In",
+        "start": 55.8,
+        "end": 55.89
+      },
+      {
+        "text": "April",
+        "start": 55.89,
+        "end": 56.17
+      },
+      {
+        "text": "2023,",
+        "start": 56.21,
+        "end": 57.12
+      },
+      {
+        "text": "Lego",
+        "start": 57.12,
+        "end": 57.38
+      },
+      {
+        "text": "broke",
+        "start": 57.38,
+        "end": 57.7
+      },
+      {
+        "text": "ground",
+        "start": 57.7,
+        "end": 58.01
+      },
+      {
+        "text": "on",
+        "start": 58.1,
+        "end": 58.21
+      },
+      {
+        "text": "its",
+        "start": 58.33,
+        "end": 58.38
+      },
+      {
+        "text": "first",
+        "start": 58.51,
+        "end": 58.73
+      },
+      {
+        "text": "manufacturing",
+        "start": 58.73,
+        "end": 59.56
+      },
+      {
+        "text": "facility",
+        "start": 59.63,
+        "end": 60.1
+      },
+      {
+        "text": "in",
+        "start": 60.1,
+        "end": 60.23
+      },
+      {
+        "text": "the",
+        "start": 60.28,
+        "end": 60.42
+      },
+      {
+        "text": "United",
+        "start": 60.42,
+        "end": 60.86
+      },
+      {
+        "text": "States.",
+        "start": 61.27,
+        "end": 61.52
+      }
+    ]
+  },
+  "evidence": {
+    "claimIds": [],
+    "sourceIds": [],
+    "packetPath": "evidence.json",
+    "status": "unreviewed-upstream-data"
+  },
+  "direction": "Establish the historical context and early foundations of the Lego Group.",
+  "beats": [
+    {
+      "id": "beat-1",
+      "text": "In the first half of 2015, the Lego Group became the world's largest toy company by revenue, with sales amounting to US$2.1 billion, surpassing Mattel, which had US$1.9 billion in sales. ",
+      "charStart": 0,
+      "charEnd": 187,
+      "startFrame": 0,
+      "endFrame": 395,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-2",
+      "text": "The Lego company was founded in 1932 by Ole Kirk Christiansen, a carpenter whose primary business of producing household goods had suffered due to the Great Depression. ",
+      "charStart": 187,
+      "charEnd": 356,
+      "startFrame": 395,
+      "endFrame": 701,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-3",
+      "text": "That same year, he and his son obtained samples of plastic, interlocking Kiddicraft bricks, which inspired the first Lego brick created in 1936. ",
+      "charStart": 356,
+      "charEnd": 501,
+      "startFrame": 701,
+      "endFrame": 997,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-4",
+      "text": "The Lego Group was founded in the carpentry workshop of Ole Kirk Christiansen in Billund, Denmark. ",
+      "charStart": 501,
+      "charEnd": 600,
+      "startFrame": 997,
+      "endFrame": 1180,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-5",
+      "text": "Lego maintains a large fan community based around building competitions and custom creations, and a range of films, games, and ten Legoland amusement parks have been developed under the brand. ",
+      "charStart": 600,
+      "charEnd": 793,
+      "startFrame": 1180,
+      "endFrame": 1492,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-6",
+      "text": "In 1978, Lego produced the first minifigures, which have since become a staple in most sets. ",
+      "charStart": 793,
+      "charEnd": 886,
+      "startFrame": 1492,
+      "endFrame": 1674,
+      "timingQuality": "matched"
+    },
+    {
+      "id": "beat-7",
+      "text": "In April 2023, Lego broke ground on its first manufacturing facility in the United States.",
+      "charStart": 886,
+      "charEnd": 976,
+      "startFrame": 1674,
+      "endFrame": 1854,
+      "timingQuality": "matched"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "beatIds": [
+        "beat-1"
+      ],
+      "purpose": "Establish Market Leadership",
+      "emotion": "Neutral",
+      "intensity": 0.7,
+      "hierarchy": "Market Data - Company Performance",
+      "spatialLogic": "Central Focus - Revenue Comparison",
+      "continuity": "Opening scene",
+      "background": "white",
+      "techniques": [
+        "reveal",
+        "move",
+        "scale"
+      ],
+      "objects": [
+        {
+          "id": "object-1",
+          "assetId": "object:bulb",
+          "purpose": "Visual Representation of Revenue",
+          "role": "metaphor",
+          "x": 0.6,
+          "y": 0.6,
+          "width": 0.15,
+          "height": 0.25,
+          "layer": 1,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "primitive:circle-12345678901234567890123"
+        },
+        {
+          "id": "primitive-12345678901234567890123",
+          "assetId": "primitive:circle",
+          "purpose": "Revenue Metric",
+          "role": "information",
+          "x": 0.3,
+          "y": 0.3,
+          "width": 0.05,
+          "height": 0.05,
+          "layer": 1,
+          "color": "green",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "object-1"
+        },
+        {
+          "id": "primitive-123456789012345678901234",
+          "assetId": "primitive:rect",
+          "purpose": "Comparison Frame",
+          "role": "information",
+          "x": 0.8,
+          "y": 0.3,
+          "width": 0.1,
+          "height": 0.1,
+          "layer": 1,
+          "color": "red",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "object-1"
+        }
+      ],
+      "capabilityGaps": [],
+      "transition": {
+        "kind": "iris",
+        "anchorOut": "Opening scene",
+        "anchorIn": "scene-1",
+        "purpose": "Market Data",
+        "frames": 13
+      },
+      "actions": [
+        {
+          "target": "primitive-12345678901234567890123",
+          "kind": "scale",
+          "x": 1,
+          "y": 1,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Revenue Metric",
+          "startFrame": 4,
+          "endFrame": 391
+        },
+        {
+          "target": "primitive-123456789012345678901234",
+          "kind": "scale",
+          "x": 1,
+          "y": 1,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Comparison Frame",
+          "startFrame": 4,
+          "endFrame": 391
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "fromZoom": 1,
+        "toZoom": 1,
+        "purpose": "Market Data",
+        "startFrame": 4,
+        "endFrame": 391
+      },
+      "startFrame": 0,
+      "endFrame": 395
+    },
+    {
+      "id": "scene-2",
+      "beatIds": [
+        "beat-2"
+      ],
+      "purpose": "Historical Origins",
+      "emotion": "Neutral",
+      "intensity": 0.6,
+      "hierarchy": "Chronological",
+      "spatialLogic": "Foreground to Background",
+      "continuity": "Opening scene",
+      "background": "white",
+      "techniques": [
+        "rotate",
+        "move",
+        "assemble"
+      ],
+      "objects": [
+        {
+          "id": "object-1",
+          "assetId": "object:bulb",
+          "purpose": "Idea",
+          "role": "metaphor",
+          "x": 0.65,
+          "y": 0.6,
+          "width": 0.15,
+          "height": 0.25,
+          "layer": 1,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "primitive:circle-1"
+        },
+        {
+          "id": "primitive-1",
+          "assetId": "primitive:circle",
+          "purpose": "Origin",
+          "role": "metaphor",
+          "x": 0.1,
+          "y": 0.3,
+          "width": 0.05,
+          "height": 0.05,
+          "layer": 1,
+          "color": "red",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": ""
+        },
+        {
+          "id": "primitive-2",
+          "assetId": "primitive:rect",
+          "purpose": "Depression",
+          "role": "metaphor",
+          "x": 0.8,
+          "y": 0.4,
+          "width": 0.2,
+          "height": 0.15,
+          "layer": 1,
+          "color": "grey",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "object:gear-1"
+        },
+        {
+          "id": "object-2",
+          "assetId": "object:gear",
+          "purpose": "Industry",
+          "role": "information",
+          "x": 0.75,
+          "y": 0.35,
+          "width": 0.1,
+          "height": 0.1,
+          "layer": 1,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "primitive-2",
+          "linkTo": "primitive:rect-1"
+        },
+        {
+          "id": "primitive-3",
+          "assetId": "primitive:line",
+          "purpose": "Connection",
+          "role": "information",
+          "x": 0.5,
+          "y": 0.55,
+          "width": 0.01,
+          "height": 0.3,
+          "layer": 1,
+          "color": "blue",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "object-1",
+          "linkTo": "primitive-1"
+        },
+        {
+          "id": "primitive-4",
+          "assetId": "primitive:text",
+          "purpose": "Narration",
+          "role": "information",
+          "x": 0.5,
+          "y": 0.8,
+          "width": 0.3,
+          "height": 0.05,
+          "layer": 1,
+          "color": "white",
+          "text": "The Lego company was founded in 1932 by Ole Kirk Christiansen, a carpenter",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": ""
+        }
+      ],
+      "capabilityGaps": [],
+      "transition": {
+        "kind": "iris",
+        "anchorOut": "scene-1",
+        "anchorIn": "scene-2",
+        "purpose": "Historical Origins",
+        "frames": 10
+      },
+      "actions": [
+        {
+          "target": "primitive-1",
+          "kind": "move",
+          "x": 0.1,
+          "y": 0.3,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Origin",
+          "startFrame": 395,
+          "endFrame": 698
+        },
+        {
+          "target": "primitive-2",
+          "kind": "move",
+          "x": 0.8,
+          "y": 0.4,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Depression",
+          "startFrame": 395,
+          "endFrame": 698
+        },
+        {
+          "target": "primitive-3",
+          "kind": "connect",
+          "x": 0.5,
+          "y": 0.55,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Connection",
+          "startFrame": 395,
+          "endFrame": 698
+        },
+        {
+          "target": "primitive-4",
+          "kind": "move",
+          "x": 0.5,
+          "y": 0.8,
+          "value": 1,
+          "ease": "none",
+          "purpose": "Narration",
+          "startFrame": 395,
+          "endFrame": 698
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0.8,
+          "y": 0.7
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "fromZoom": 1.5,
+        "toZoom": 1.2,
+        "purpose": "Historical Origins",
+        "startFrame": 395,
+        "endFrame": 698
+      },
+      "startFrame": 395,
+      "endFrame": 701
+    },
+    {
+      "id": "scene-3",
+      "beatIds": [
+        "beat-3"
+      ],
+      "purpose": "Innovation and Inspiration",
+      "emotion": "Curious",
+      "intensity": 0.8,
+      "hierarchy": "Historical Foundation",
+      "spatialLogic": "Foreground to Background",
+      "continuity": "Opening scene",
+      "background": "white",
+      "techniques": [
+        "rotate",
+        "move"
+      ],
+      "objects": [
+        {
+          "id": "brick-1",
+          "assetId": "primitive:rect",
+          "purpose": "Lego brick",
+          "role": "metaphor",
+          "x": 0.25,
+          "y": 0.6,
+          "width": 0.2,
+          "height": 0.15,
+          "layer": 1,
+          "color": "red",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "bulb-1"
+        },
+        {
+          "id": "bulb-1",
+          "assetId": "object:bulb",
+          "purpose": "Idea",
+          "role": "metaphor",
+          "x": 0.7,
+          "y": 0.3,
+          "width": 0.1,
+          "height": 0.1,
+          "layer": 2,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": ""
+        }
+      ],
+      "capabilityGaps": [],
+      "transition": {
+        "kind": "iris",
+        "anchorOut": "Opening scene",
+        "anchorIn": "scene-3",
+        "purpose": "Innovation and Inspiration",
+        "frames": 10
+      },
+      "actions": [
+        {
+          "target": "bulb-1",
+          "kind": "move",
+          "x": 1,
+          "y": 1,
+          "value": 1,
+          "ease": "sine.inOut",
+          "purpose": "Innovation and Inspiration",
+          "startFrame": 731,
+          "endFrame": 994
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0.8,
+          "y": 0.7
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.3
+        },
+        "fromZoom": 1.5,
+        "toZoom": 1.2,
+        "purpose": "Innovation and Inspiration",
+        "startFrame": 731,
+        "endFrame": 994
+      },
+      "startFrame": 701,
+      "endFrame": 997
+    },
+    {
+      "id": "scene-4",
+      "beatIds": [
+        "beat-4",
+        "beat-5",
+        "beat-6",
+        "beat-7"
+      ],
+      "purpose": "Founding Location",
+      "emotion": "Neutral",
+      "intensity": 0.5,
+      "hierarchy": "Founding - Location",
+      "spatialLogic": "Foreground - Workshop",
+      "continuity": "Opening scene",
+      "background": "white",
+      "techniques": [
+        "rotate",
+        "move",
+        "assemble"
+      ],
+      "objects": [
+        {
+          "id": "object-1",
+          "assetId": "object:bulb",
+          "purpose": "illumination",
+          "role": "decoration",
+          "x": 0.25,
+          "y": 0.6,
+          "width": 0.15,
+          "height": 0.25,
+          "layer": 1,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "primitive:rect-1"
+        },
+        {
+          "id": "object-2",
+          "assetId": "object:prototype",
+          "purpose": "representation",
+          "role": "information",
+          "x": 0.7,
+          "y": 0.4,
+          "width": 0.2,
+          "height": 0.3,
+          "layer": 2,
+          "color": "grey",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "primitive:rect-1"
+        },
+        {
+          "id": "primitive-1",
+          "assetId": "primitive:rect",
+          "purpose": "workshop floor",
+          "role": "metaphor",
+          "x": 0.5,
+          "y": 0.8,
+          "width": 0.3,
+          "height": 0.1,
+          "layer": 0,
+          "color": "grey",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": ""
+        },
+        {
+          "id": "primitive-2",
+          "assetId": "primitive:circle",
+          "purpose": "light source",
+          "role": "decoration",
+          "x": 0.1,
+          "y": 0.3,
+          "width": 0.05,
+          "height": 0.05,
+          "layer": 1,
+          "color": "gold",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": "object-1"
+        },
+        {
+          "id": "primitive-3",
+          "assetId": "primitive:line",
+          "purpose": "workshop wall",
+          "role": "metaphor",
+          "x": 0.8,
+          "y": 0.7,
+          "width": 0.02,
+          "height": 0.2,
+          "layer": 0,
+          "color": "grey",
+          "text": "",
+          "claimIds": [],
+          "linkFrom": "object-2",
+          "linkTo": "primitive-1"
+        },
+        {
+          "id": "primitive-4",
+          "assetId": "primitive:text",
+          "purpose": "narration",
+          "role": "information",
+          "x": 0.5,
+          "y": 0.1,
+          "width": 0.3,
+          "height": 0.1,
+          "layer": 3,
+          "color": "white",
+          "text": "The Lego Group was founded in the carpentry workshop of Ole Kirk Christiansen in Billund, Denmark.",
+          "claimIds": [],
+          "linkFrom": "",
+          "linkTo": ""
+        }
+      ],
+      "capabilityGaps": [],
+      "transition": {
+        "kind": "iris",
+        "anchorOut": "Opening scene",
+        "anchorIn": "scene-4",
+        "purpose": "Founding Location",
+        "frames": 28
+      },
+      "actions": [
+        {
+          "target": "primitive-1",
+          "kind": "move",
+          "x": 0.5,
+          "y": 0.8,
+          "value": 1,
+          "ease": "none",
+          "purpose": "workshop floor",
+          "startFrame": 997,
+          "endFrame": 1845
+        }
+      ],
+      "camera": {
+        "from": {
+          "x": 0.8,
+          "y": 0.7
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.1
+        },
+        "fromZoom": 1,
+        "toZoom": 1,
+        "purpose": "Founding Location",
+        "startFrame": 997,
+        "endFrame": 1845
+      },
+      "startFrame": 997,
+      "endFrame": 1854
+    }
+  ],
+  "generation": {
+    "kind": "local-gemma",
+    "model": "gemma3:4b",
+    "modelDigest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "promptVersion": "1.0.0",
+    "contextLength": 6144,
+    "elapsedSeconds": 390.25006089999994,
+    "calls": 7,
+    "repairCalls": 2,
+    "resumedScenes": 4,
+    "nodePeakRssBytes": 65536000,
+    "ollama": "[{\"totalDurationSeconds\":16.2612171,\"loadSeconds\":5.4700778,\"promptTokens\":787,\"outputTokens\":114,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":70.3897216,\"loadSeconds\":5.5259947,\"promptTokens\":1825,\"outputTokens\":591,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":92.5140334,\"loadSeconds\":5.5420642,\"promptTokens\":1793,\"outputTokens\":822,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":79.3707364,\"loadSeconds\":5.4418143,\"promptTokens\":1819,\"outputTokens\":690,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":42.7477187,\"loadSeconds\":5.5399989,\"promptTokens\":1849,\"outputTokens\":356,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":79.183246,\"loadSeconds\":6.8578403,\"promptTokens\":1899,\"outputTokens\":688,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":9.4581426,\"loadSeconds\":5.6100218,\"promptTokens\":423,\"outputTokens\":42,\"doneReason\":\"stop\"}]"
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [
+      "scene-1/object-1: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-1/primitive-12345678901234567890123: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-2/object-1: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-2/primitive-2: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-2/object-2: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-2/primitive-4: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-3/bulb-1: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/object-1: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/object-2: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/primitive-1: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/primitive-2: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/primitive-3: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "scene-4/primitive-4: low foreground/background contrast; inspect and adjust within the semantic palette",
+      "All supplied claims, narration and visual implications require human review. Structural validity is not factual verification.",
+      "Extractive preview; manual factual review required. No supporting evidence packet was stored with this audio job."
+    ],
+    "capabilityGaps": [
+      "scene-1: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+      "scene-2: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+      "scene-2: moving connector endpoints require a native attachment adapter",
+      "scene-3: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+      "scene-4: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+      "scene-4: moving connector endpoints require a native attachment adapter"
+    ],
+    "nativeAdapterReady": false
+  }
+}

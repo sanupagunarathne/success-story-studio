@@ -1,0 +1,188 @@
+{
+  "understanding": "Cooperation changes what people can do with the same obstacle.",
+  "metaphor": "A shared plank becomes a crossing.",
+  "emotionalArc": "Hesitation, recognition, coordinated effort, possibility.",
+  "unsupported": [],
+  "entities": [
+    {
+      "id": "first",
+      "kind": "actor",
+      "label": "",
+      "placement": "left",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate actor through recognisable artwork and action"
+    },
+    {
+      "id": "second",
+      "kind": "actor",
+      "label": "",
+      "placement": "right",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate actor through recognisable artwork and action"
+    },
+    {
+      "id": "crossing",
+      "kind": "plank",
+      "label": "",
+      "placement": "center",
+      "prominence": "hero",
+      "accent": "gold",
+      "treatment": "wireframe",
+      "depth": "midground",
+      "purpose": "Communicate plank through recognisable artwork and action"
+    },
+    {
+      "id": "obstacle",
+      "kind": "gap",
+      "label": "",
+      "placement": "below",
+      "prominence": "hero",
+      "accent": "grey",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate gap through recognisable artwork and action"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "crossing-space",
+      "environment": "conceptual",
+      "intent": "Keep the obstacle and actors in one continuous space.",
+      "beats": [
+        {
+          "cue": "The gap",
+          "caption": "The gap",
+          "focus": [
+            "first",
+            "obstacle"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "first",
+                "obstacle"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "establish",
+          "intensity": 0.5,
+          "continuity": "continue",
+          "meaning": "Make the narration's the gap development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "A second person",
+          "caption": "A second person",
+          "focus": [
+            "first",
+            "second",
+            "crossing"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "second",
+                "crossing"
+              ],
+              "target": ""
+            },
+            {
+              "verb": "carry",
+              "subjects": [
+                "second"
+              ],
+              "target": "crossing"
+            }
+          ],
+          "camera": "reveal",
+          "intensity": 0.5,
+          "continuity": "continue",
+          "meaning": "Make the narration's a second person development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "Together",
+          "caption": "Together",
+          "focus": [
+            "first",
+            "second",
+            "crossing",
+            "obstacle"
+          ],
+          "operations": [
+            {
+              "verb": "help",
+              "subjects": [
+                "first",
+                "second"
+              ],
+              "target": "crossing"
+            }
+          ],
+          "camera": "follow",
+          "intensity": 0.8,
+          "continuity": "match",
+          "meaning": "Make the narration's together development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "Each person",
+          "caption": "keeping the crossing steady",
+          "focus": [
+            "first",
+            "second",
+            "crossing"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "first",
+                "second",
+                "crossing"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "hold",
+          "intensity": 0.6,
+          "continuity": "match",
+          "meaning": "Make the narration's each person development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        },
+        {
+          "cue": "The obstacle stays",
+          "caption": "a way forward",
+          "focus": [
+            "crossing",
+            "first",
+            "second"
+          ],
+          "operations": [
+            {
+              "verb": "refine",
+              "subjects": [
+                "crossing"
+              ],
+              "target": ""
+            }
+          ],
+          "camera": "hold",
+          "intensity": 0.6,
+          "continuity": "match",
+          "meaning": "Make the narration's the obstacle stays development visible",
+          "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination"
+        }
+      ]
+    }
+  ]
+}

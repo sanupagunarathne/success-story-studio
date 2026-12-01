@@ -1,0 +1,231 @@
+{
+  "method": "native-whisper-tiny.en",
+  "granularity": "word",
+  "entries": [
+    {
+      "text": "Separate",
+      "start": 0.06,
+      "end": 0.56
+    },
+    {
+      "text": "parts",
+      "start": 0.56,
+      "end": 0.91
+    },
+    {
+      "text": "do",
+      "start": 0.91,
+      "end": 1.04
+    },
+    {
+      "text": "not",
+      "start": 1.1,
+      "end": 1.23
+    },
+    {
+      "text": "yet",
+      "start": 1.3,
+      "end": 1.42
+    },
+    {
+      "text": "make",
+      "start": 1.49,
+      "end": 1.75
+    },
+    {
+      "text": "a",
+      "start": 1.75,
+      "end": 1.77
+    },
+    {
+      "text": "useful",
+      "start": 1.85,
+      "end": 2.21
+    },
+    {
+      "text": "light.",
+      "start": 2.23,
+      "end": 2.7
+    },
+    {
+      "text": "First,",
+      "start": 2.76,
+      "end": 3.19
+    },
+    {
+      "text": "the",
+      "start": 3.19,
+      "end": 3.4
+    },
+    {
+      "text": "base",
+      "start": 3.4,
+      "end": 3.68
+    },
+    {
+      "text": "gives",
+      "start": 3.68,
+      "end": 4.03
+    },
+    {
+      "text": "support.",
+      "start": 4.03,
+      "end": 4.76
+    },
+    {
+      "text": "Then",
+      "start": 4.82,
+      "end": 4.97
+    },
+    {
+      "text": "the",
+      "start": 5.03,
+      "end": 5.23
+    },
+    {
+      "text": "arm",
+      "start": 5.23,
+      "end": 5.4
+    },
+    {
+      "text": "and",
+      "start": 5.46,
+      "end": 5.63
+    },
+    {
+      "text": "shade",
+      "start": 5.63,
+      "end": 5.97
+    },
+    {
+      "text": "come",
+      "start": 5.97,
+      "end": 6.18
+    },
+    {
+      "text": "together.",
+      "start": 6.25,
+      "end": 6.97
+    },
+    {
+      "text": "The",
+      "start": 7.12,
+      "end": 7.27
+    },
+    {
+      "text": "outline",
+      "start": 7.33,
+      "end": 7.8
+    },
+    {
+      "text": "shows",
+      "start": 7.87,
+      "end": 8.19
+    },
+    {
+      "text": "how",
+      "start": 8.19,
+      "end": 8.41
+    },
+    {
+      "text": "each",
+      "start": 8.41,
+      "end": 8.71
+    },
+    {
+      "text": "piece",
+      "start": 8.71,
+      "end": 9.09
+    },
+    {
+      "text": "supports",
+      "start": 9.09,
+      "end": 9.27
+    },
+    {
+      "text": "the",
+      "start": 9.85,
+      "end": 9.91
+    },
+    {
+      "text": "next.",
+      "start": 9.91,
+      "end": 10.28
+    },
+    {
+      "text": "With",
+      "start": 10.34,
+      "end": 10.48
+    },
+    {
+      "text": "every",
+      "start": 10.55,
+      "end": 10.75
+    },
+    {
+      "text": "part",
+      "start": 10.75,
+      "end": 10.92
+    },
+    {
+      "text": "connected,",
+      "start": 10.98,
+      "end": 11.51
+    },
+    {
+      "text": "the",
+      "start": 11.58,
+      "end": 11.7
+    },
+    {
+      "text": "lamp",
+      "start": 11.77,
+      "end": 11.98
+    },
+    {
+      "text": "turns",
+      "start": 11.98,
+      "end": 12.47
+    },
+    {
+      "text": "on,",
+      "start": 12.47,
+      "end": 12.72
+    },
+    {
+      "text": "revealing",
+      "start": 12.78,
+      "end": 13.19
+    },
+    {
+      "text": "the",
+      "start": 13.19,
+      "end": 13.35
+    },
+    {
+      "text": "workspace",
+      "start": 13.35,
+      "end": 13.76
+    },
+    {
+      "text": "beneath",
+      "start": 13.82,
+      "end": 14.14
+    },
+    {
+      "text": "it.",
+      "start": 14.21,
+      "end": 14.48
+    }
+  ],
+  "transcriptSha256": "628401d09e5cb8c6afdc860b1a37ae36ac72c3b1f5873c9c292c084fc2bc8103",
+  "scriptSha256": "38e158a412246c752afd016c0c90f37c713a29ec1ef47c904526f874a936b49e",
+  "audioSha256": "2c4e5730a6c0b948e8e80a0ff97e08f7f347cadd0c4b1bf64ef6940230bbecda",
+  "wordErrorRate": 0,
+  "exactMatchRatio": 1,
+  "qualityWarnings": [
+    "ASR word timing is approximate; token-fragment/zero-duration normalization may interpolate boundaries. Not forced alignment.",
+    "Some word spans are shorter than 50 ms; inspect before kinetic word synchronization."
+  ],
+  "elapsedSeconds": 2.5563307000000006
+}

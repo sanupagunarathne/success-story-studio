@@ -1,0 +1,235 @@
+{
+  "understanding": "An idea begins with a question.",
+  "metaphor": "A winding path illuminated by a lamp, representing the iterative process of discovery.",
+  "emotionalArc": "Hopeful curiosity, building to cautious optimism.",
+  "entities": [
+    {
+      "id": "lamp-1",
+      "kind": "lamp",
+      "label": "An idea",
+      "purpose": "visual anchor",
+      "placement": "right",
+      "prominence": "hero",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "gold"
+    },
+    {
+      "id": "door-1",
+      "kind": "door",
+      "label": "An idea",
+      "purpose": "transition",
+      "placement": "left",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "outline",
+      "accent": "grey"
+    },
+    {
+      "id": "path-1",
+      "kind": "path",
+      "label": "The feedback",
+      "purpose": "visual flow",
+      "placement": "center",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "white"
+    },
+    {
+      "id": "bulb-1",
+      "kind": "bulb",
+      "label": "An idea",
+      "purpose": "illumination",
+      "placement": "above",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "blue"
+    },
+    {
+      "id": "gear-1",
+      "kind": "gear",
+      "label": "The test",
+      "purpose": "mechanism",
+      "placement": "right",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "wireframe",
+      "accent": "red"
+    },
+    {
+      "id": "phone-1",
+      "kind": "phone",
+      "label": "The test",
+      "purpose": "communication",
+      "placement": "below",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "grey"
+    },
+    {
+      "id": "chip-1",
+      "kind": "chip",
+      "label": "An idea",
+      "purpose": "processing",
+      "placement": "left",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "outline",
+      "accent": "white"
+    },
+    {
+      "id": "node-1",
+      "kind": "node",
+      "label": "An idea",
+      "purpose": "information",
+      "placement": "center",
+      "prominence": "supporting",
+      "depth": "midground",
+      "treatment": "solid",
+      "accent": "green"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "intent": "establish",
+      "environment": "workshop",
+      "beats": [
+        {
+          "cue": "An idea begins with a question",
+          "meaning": "introduction",
+          "focus": [
+            "lamp-1"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "lamp-1"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "An idea begins",
+          "camera": "establish",
+          "intensity": 0.8,
+          "continuity": "continue",
+          "negativeSpaceReason": "minimal"
+        },
+        {
+          "cue": "We share the idea and listen to feedback",
+          "meaning": "connection",
+          "focus": [
+            "path-1",
+            "lamp-1"
+          ],
+          "operations": [
+            {
+              "verb": "connect",
+              "subjects": [
+                "lamp-1"
+              ],
+              "target": "path-1"
+            }
+          ],
+          "caption": "share the idea",
+          "camera": "follow",
+          "intensity": 0.9,
+          "continuity": "match",
+          "negativeSpaceReason": "minimal"
+        },
+        {
+          "cue": "The feedback points toward a simple test",
+          "meaning": "direction",
+          "focus": [
+            "gear-1"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "gear-1"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "feedback points",
+          "camera": "hold",
+          "intensity": 0.7,
+          "continuity": "continue",
+          "negativeSpaceReason": "minimal"
+        },
+        {
+          "cue": "We keep the question in view as the connections grow",
+          "meaning": "observation",
+          "focus": [
+            "path-1",
+            "node-1"
+          ],
+          "operations": [
+            {
+              "verb": "connect",
+              "subjects": [
+                "path-1"
+              ],
+              "target": "node-1"
+            }
+          ],
+          "caption": "connections grow",
+          "camera": "follow",
+          "intensity": 0.9,
+          "continuity": "match",
+          "negativeSpaceReason": "minimal"
+        },
+        {
+          "cue": "The test returns a clearer answer",
+          "meaning": "result",
+          "focus": [
+            "bulb-1",
+            "gear-1"
+          ],
+          "operations": [
+            {
+              "verb": "illuminate",
+              "subjects": [
+                "bulb-1"
+              ],
+              "target": "gear-1"
+            }
+          ],
+          "caption": "clearer answer",
+          "camera": "detail",
+          "intensity": 0.9,
+          "continuity": "match",
+          "negativeSpaceReason": "minimal"
+        },
+        {
+          "cue": "and that answer helps us refine the idea",
+          "meaning": "improvement",
+          "focus": [
+            "lamp-1",
+            "gear-1"
+          ],
+          "operations": [
+            {
+              "verb": "refine",
+              "subjects": [
+                "lamp-1"
+              ],
+              "target": "gear-1"
+            }
+          ],
+          "caption": "refine the idea",
+          "camera": "follow",
+          "intensity": 0.8,
+          "continuity": "match",
+          "negativeSpaceReason": "minimal"
+        }
+      ]
+    }
+  ],
+  "unsupported": []
+}

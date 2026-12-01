@@ -1,0 +1,569 @@
+{
+  "code": "INVALID_MODEL_OUTPUT",
+  "message": "Model failed schema validation after one repair",
+  "metrics": {
+    "calls": 2,
+    "repairCalls": 1,
+    "samples": [
+      {
+        "totalDurationSeconds": 112.2127507,
+        "loadSeconds": 5.6390535,
+        "promptTokens": 1217,
+        "outputTokens": 1298,
+        "doneReason": "stop"
+      },
+      {
+        "totalDurationSeconds": 93.6585852,
+        "loadSeconds": 0.0314057,
+        "promptTokens": 1279,
+        "outputTokens": 1134,
+        "doneReason": "stop"
+      }
+    ],
+    "lastOutput": {
+      "understanding": "The iterative process of idea development through questioning and refinement.",
+      "metaphor": "A winding path illuminated by a lamp, guiding discovery.",
+      "emotionalArc": "Hopeful curiosity transitioning to confident understanding.",
+      "entities": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp",
+          "label": "The Idea’s Light",
+          "purpose": "illumination",
+          "placement": "above",
+          "prominence": "hero",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "gold"
+        },
+        {
+          "id": "door-1",
+          "kind": "door",
+          "label": "The Question’s Entry",
+          "purpose": "access",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "grey"
+        },
+        {
+          "id": "path-1",
+          "kind": "path",
+          "label": "The Feedback Route",
+          "purpose": "direction",
+          "placement": "below",
+          "prominence": "small",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "white"
+        },
+        {
+          "id": "bulb-1",
+          "kind": "bulb",
+          "label": "Clarity’s Glow",
+          "purpose": "illumination",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "wireframe",
+          "accent": "blue"
+        },
+        {
+          "id": "gear-1",
+          "kind": "gear",
+          "label": "Refinement’s Mechanism",
+          "purpose": "adjustment",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "red"
+        },
+        {
+          "id": "phone-1",
+          "kind": "phone",
+          "label": "Simple Test",
+          "purpose": "communication",
+          "placement": "center",
+          "prominence": "small",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "grey"
+        },
+        {
+          "id": "chip-1",
+          "kind": "chip",
+          "label": "Clearer Answer",
+          "purpose": "information",
+          "placement": "below",
+          "prominence": "supporting",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "green"
+        },
+        {
+          "id": "node-1",
+          "kind": "node",
+          "label": "Information Node",
+          "purpose": "connection",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "wireframe",
+          "accent": "blue"
+        },
+        {
+          "id": "chart-1",
+          "kind": "chart",
+          "label": "Connections Grow",
+          "purpose": "visualization",
+          "placement": "above",
+          "prominence": "small",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "grey"
+        },
+        {
+          "id": "timeline-1",
+          "kind": "timeline",
+          "label": "Test Returns",
+          "purpose": "measurement",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "red"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "scene-1",
+          "intent": "Establish the initial idea.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "An idea begins with a question.",
+              "meaning": "Introduction of the core concept.",
+              "focus": [
+                "lamp-1"
+              ],
+              "operations": [
+                {
+                  "verb": "introduce",
+                  "subjects": [
+                    "lamp-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "An idea begins with a question.",
+              "camera": "establish",
+              "intensity": 0.8,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "We share the idea and listen to feedback.",
+              "meaning": "Sharing and receiving input.",
+              "focus": [
+                "door-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "door-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "We share the idea and listen to feedback.",
+              "camera": "hold",
+              "intensity": 0.9,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        },
+        {
+          "id": "scene-2",
+          "intent": "Visualize the feedback process.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "The feedback points toward a simple test.",
+              "meaning": "Shaping the idea through feedback.",
+              "focus": [
+                "phone-1"
+              ],
+              "operations": [
+                {
+                  "verb": "hold",
+                  "subjects": [
+                    "phone-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "The feedback points toward a simple test.",
+              "camera": "detail",
+              "intensity": 0.7,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "We keep the question in view as the connections grow.",
+              "meaning": "Maintaining focus on the core question.",
+              "focus": [
+                "chart-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "chart-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "We keep the question in view as the connections grow.",
+              "camera": "follow",
+              "intensity": 0.6,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        },
+        {
+          "id": "scene-3",
+          "intent": "Show the refinement of the idea.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "The test returns a clearer answer.",
+              "meaning": "The test provides a more defined response.",
+              "focus": [
+                "chip-1"
+              ],
+              "operations": [
+                {
+                  "verb": "transform",
+                  "subjects": [
+                    "chip-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "The test returns a clearer answer.",
+              "camera": "detail",
+              "intensity": 0.9,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "and that answer helps us refine the idea.",
+              "meaning": "The final stage of improvement.",
+              "focus": [
+                "gear-1"
+              ],
+              "operations": [
+                {
+                  "verb": "refine",
+                  "subjects": [
+                    "gear-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "and that answer helps us refine the idea.",
+              "camera": "hold",
+              "intensity": 1,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        }
+      ],
+      "unsupported": []
+    },
+    "lastInvalidOutput": {
+      "understanding": "The iterative process of idea development through questioning and refinement.",
+      "metaphor": "A winding path illuminated by a lamp, guiding discovery.",
+      "emotionalArc": "Hopeful curiosity transitioning to confident understanding.",
+      "entities": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp",
+          "label": "The Idea’s Light",
+          "purpose": "illumination",
+          "placement": "above",
+          "prominence": "hero",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "gold"
+        },
+        {
+          "id": "door-1",
+          "kind": "door",
+          "label": "The Question’s Entry",
+          "purpose": "access",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "grey"
+        },
+        {
+          "id": "path-1",
+          "kind": "path",
+          "label": "The Feedback Route",
+          "purpose": "direction",
+          "placement": "below",
+          "prominence": "small",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "white"
+        },
+        {
+          "id": "bulb-1",
+          "kind": "bulb",
+          "label": "Clarity’s Glow",
+          "purpose": "illumination",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "wireframe",
+          "accent": "blue"
+        },
+        {
+          "id": "gear-1",
+          "kind": "gear",
+          "label": "Refinement’s Mechanism",
+          "purpose": "adjustment",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "red"
+        },
+        {
+          "id": "phone-1",
+          "kind": "phone",
+          "label": "Simple Test",
+          "purpose": "communication",
+          "placement": "center",
+          "prominence": "small",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "grey"
+        },
+        {
+          "id": "chip-1",
+          "kind": "chip",
+          "label": "Clearer Answer",
+          "purpose": "information",
+          "placement": "below",
+          "prominence": "supporting",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "green"
+        },
+        {
+          "id": "node-1",
+          "kind": "node",
+          "label": "Information Node",
+          "purpose": "connection",
+          "placement": "left",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "wireframe",
+          "accent": "blue"
+        },
+        {
+          "id": "chart-1",
+          "kind": "chart",
+          "label": "Connections Grow",
+          "purpose": "visualization",
+          "placement": "above",
+          "prominence": "small",
+          "depth": "foreground",
+          "treatment": "solid",
+          "accent": "grey"
+        },
+        {
+          "id": "timeline-1",
+          "kind": "timeline",
+          "label": "Test Returns",
+          "purpose": "measurement",
+          "placement": "right",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "outline",
+          "accent": "red"
+        }
+      ],
+      "scenes": [
+        {
+          "id": "scene-1",
+          "intent": "Establish the initial idea.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "An idea begins with a question.",
+              "meaning": "Introduction of the core concept.",
+              "focus": [
+                "lamp-1"
+              ],
+              "operations": [
+                {
+                  "verb": "introduce",
+                  "subjects": [
+                    "lamp-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "An idea begins with a question.",
+              "camera": "establish",
+              "intensity": 0.8,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "We share the idea and listen to feedback.",
+              "meaning": "Sharing and receiving input.",
+              "focus": [
+                "door-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "door-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "We share the idea and listen to feedback.",
+              "camera": "hold",
+              "intensity": 0.9,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        },
+        {
+          "id": "scene-2",
+          "intent": "Visualize the feedback process.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "The feedback points toward a simple test.",
+              "meaning": "Shaping the idea through feedback.",
+              "focus": [
+                "phone-1"
+              ],
+              "operations": [
+                {
+                  "verb": "hold",
+                  "subjects": [
+                    "phone-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "The feedback points toward a simple test.",
+              "camera": "detail",
+              "intensity": 0.7,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "We keep the question in view as the connections grow.",
+              "meaning": "Maintaining focus on the core question.",
+              "focus": [
+                "chart-1"
+              ],
+              "operations": [
+                {
+                  "verb": "connect",
+                  "subjects": [
+                    "chart-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "We keep the question in view as the connections grow.",
+              "camera": "follow",
+              "intensity": 0.6,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        },
+        {
+          "id": "scene-3",
+          "intent": "Show the refinement of the idea.",
+          "environment": "conceptual",
+          "beats": [
+            {
+              "cue": "The test returns a clearer answer.",
+              "meaning": "The test provides a more defined response.",
+              "focus": [
+                "chip-1"
+              ],
+              "operations": [
+                {
+                  "verb": "transform",
+                  "subjects": [
+                    "chip-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "The test returns a clearer answer.",
+              "camera": "detail",
+              "intensity": 0.9,
+              "continuity": "continue",
+              "negativeSpaceReason": "Minimal"
+            },
+            {
+              "cue": "and that answer helps us refine the idea.",
+              "meaning": "The final stage of improvement.",
+              "focus": [
+                "gear-1"
+              ],
+              "operations": [
+                {
+                  "verb": "refine",
+                  "subjects": [
+                    "gear-1"
+                  ],
+                  "target": ""
+                }
+              ],
+              "caption": "and that answer helps us refine the idea.",
+              "camera": "hold",
+              "intensity": 1,
+              "continuity": "match",
+              "negativeSpaceReason": "Minimal"
+            }
+          ]
+        }
+      ],
+      "unsupported": []
+    },
+    "lastErrors": [
+      "connect needs a target",
+      "Label must quote narration: The Idea’s Light",
+      "Label must quote narration: The Question’s Entry",
+      "Label must quote narration: The Feedback Route",
+      "Label must quote narration: Clarity’s Glow",
+      "Label must quote narration: Refinement’s Mechanism",
+      "Label must quote narration: Information Node",
+      "chart-1: numeric/date graphics require trusted bindings",
+      "timeline-1: numeric/date graphics require trusted bindings"
+    ]
+  }
+}

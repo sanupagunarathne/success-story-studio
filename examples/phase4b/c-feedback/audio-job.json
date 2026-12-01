@@ -1,0 +1,11 @@
+{
+  "jobId": "3c9eb53d-a291-40a2-9186-01bec3a8b943",
+  "status": "completed",
+  "topic": "C — An idea through feedback",
+  "voice": "af_nova",
+  "speed": 0.95,
+  "audioPath": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\3c9eb53d-a291-40a2-9186-01bec3a8b943\\narration.wav",
+  "durationSeconds": 13.930667,
+  "scriptSha256": "17506d5beb28176dde69953449580d6ecfa91ab3e729f10eac5df9afe1601197",
+  "ttsWallSeconds": 25.9237733
+}

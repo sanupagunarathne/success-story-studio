@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="original storyboard retains its stage, motions, and timing" time="0.006882" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\adaptive.test.js"/>
+	<testcase name="all available planners retain supplied fact text and attach provenance in narration" time="0.007334" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\adaptive.test.js"/>
+	<testcase name="v2 checks sources, local audio, cue order, and registered props" time="0.004763" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\adaptive.test.js"/>
+	<testcase name="all eight environments have distinct reproducible seed variation" time="0.000659" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\adaptive.test.js"/>
+	<testcase name="health exposes readiness and busy state without paths or secrets" time="0.041404" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="health stays available when TTS dependencies are unavailable; TTS returns 503" time="0.017770" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="missing, wrong, or differently cased bearer tokens are rejected before generation" time="0.022258" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="strict input rejects malformed shapes, extra fields, missing or excessive text and controls" time="0.029901" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="only approved voices and finite numeric speeds in range are accepted" time="0.048189" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="malformed JSON, content type, unknown routes and body overflow have distinct errors" time="0.013590" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="accepted jobs create isolated directories, text and completed metadata; args contain no narration" time="0.024635" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="subprocess failures and timeouts persist failed jobs, sanitize errors and release slot" time="0.015395" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="invalid FFprobe output fails rather than reporting a successful job" time="0.022565" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="only one request runs at once; health remains responsive and slot recovers" time="0.010315" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="native process runner handles failure, missing executable, timeout and literal arguments" time="0.314402" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="configuration refuses missing/placeholder secrets, public binding and invalid bounds" time="0.000912" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\bridge.test.mjs"/>
+	<testcase name="cinematic contract and catalogue snapshots match authoritative modules" time="0.006182" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="semantic direction compiles meaning and actual cue anchors without model coordinates" time="0.006581" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="both hand-directed studies compile without conflicting motion" time="0.001757" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="semantic validation rejects invented copy, reversed cues and unlabelled nodes" time="0.000678" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="unsupported assembly, contact, self-links and unbound quantities fail explicitly" time="0.002917" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="measured motion quality catches no-ops, static camera claims and conflicts" time="0.001296" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="legacy Gemma proposal now reports its measured no-ops and static camera" time="0.004418" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="quantitative primitives accept only complete fictional fixture bindings" time="0.002108" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="camera framing responds to target bounds and intentional holds remain valid" time="0.000777" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="unaligned cue fails instead of inventing Whisper precision" time="0.000502" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="placed crossing contact anchors stay within the existing character rig reach" time="0.001263" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="cinematic planner preserves model direction, rejects stale audio jobs and reuses exact cache" time="0.054339" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="cinematic endpoint preserves authentication and shares the TTS production slot" time="0.042515" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\cinematic.test.mjs"/>
+	<testcase name="production format supports both ratios and both duration bounds" time="0.000952" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\release.test.js"/>
+	<testcase name="release blocks missing rights, unreviewed facts, and repeated media" time="0.001718" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\release.test.js"/>
+	<testcase name="published schema and catalog exactly match their authoritative module definitions" time="0.006855" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="schema rejects prototype-shaped extra fields and path-like scene IDs" time="0.001261" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="V4.2 fields are accepted as untrusted data and malformed fields are refused" time="0.001074" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="word alignment measures insertions, substitutions and script anchors" time="0.012429" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="WAV duration is read from PCM bytes; malformed or truncated audio fails" time="0.000986" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="timings reject overlap, reversed ranges, nonfinite and out-of-audio times" time="0.000303" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="timestamp imports require exact script/audio fingerprints; estimates are explicit" time="0.010507" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="native timing fails closed without cached runtime/model and never invokes download" time="0.005174" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="planning covers narration, preserves approval blockers and caches exact inputs" time="0.040194" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="a failed later scene can reuse validated stages for the exact same input" time="0.038751" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="invalid cross-scene match references receive an explicit bounded transition repair" time="0.027204" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="only empty-field sentinels are normalized; substantive proposals remain for validation" time="0.000652" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="job mismatches and path traversal fail before model generation" time="0.012552" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="validator rejects invented labels, bad evidence references and timing conflicts" time="0.018887" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="novel concepts and unsupported character/3D actions remain explicit capability gaps" time="0.017986" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="native adapter emits timed portrait/landscape compositions and keeps the audio source" time="0.032449" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="grouping cannot reorder/omit/duplicate narration and actions cannot reverse time" time="0.000387" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="model invalid JSON/schema uses at most one repair and bounded settings" time="0.002906" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="missing local Ollama is a dependency error, not an installation or remote fallback" time="0.000940" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="oversized model responses stop after one request with a distinct output-limit error" time="0.000927" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="visual-plan endpoint requires authentication, shares the production slot, and does not require TTS readiness" time="0.038913" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visual-plan.test.mjs"/>
+	<testcase name="all visual storyboards validate and the 30-second demo spends most time off-character" time="0.015850" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visuals.test.js"/>
+	<testcase name="mismatched anchors and invalid data or registry parameters fail early" time="0.004087" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visuals.test.js"/>
+	<testcase name="out-of-order sampling is stable and bar lengths use the real zero baseline" time="0.001684" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visuals.test.js"/>
+	<testcase name="every pose keeps fixed limb lengths and supports cold seeks" time="0.003883" classname="test" file="C:\SuccessStoryStudio\success-story-studio\test\visuals.test.js"/>
+	<!-- tests 56 -->
+	<!-- suites 0 -->
+	<!-- pass 56 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 784.1819 -->
+</testsuites>

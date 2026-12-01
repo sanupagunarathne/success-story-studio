@@ -1,0 +1,1495 @@
+{
+  "command": "render",
+  "elapsedSeconds": 99.60008380000001,
+  "stdout": "",
+  "stderr": "[hyperframes] .env: ignoring BRIDGE_TOKEN, BRIDGE_HOST, BRIDGE_PORT, BRIDGE_BODY_LIMIT_BYTES, BRIDGE_TTS_TIMEOUT_MS, HYPERFRAMES_PYTHON, FFPROBE_PATH, FFMPEG_PATH (a project .env only sets the CLI's own settings)\n[INFO] [Compiler] Fetched 11 font face(s) for \"Inter\" from Google Fonts (cached to C:\\Users\\Sanupa\\.cache\\hyperframes\\fonts\\inter)\n[INFO] [Compiler] font_resolution mode=open families=1 resolved=1 unresolved_required=0 unresolved_optional=0 bundled_faces_only=0 css_lookups=1 css_cache_hit=0 css_failed=0 files=11 files_cache_hit=11 files_fetched=0 files_failed=0 files_errored=0\n[INFO] [Compiler] Injected deterministic @font-face rules for 1 requested font families\n[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor=\"Google Inc. (NVIDIA)\" renderer=\"ANGLE (NVIDIA, NVIDIA GeForce RTX 2050 (0x000025AD) Direct3D11 vs_5_0 ps_5_0, D3D11)\")\n",
+  "resources": {
+    "gpuSamples": [
+      {
+        "seconds": 0.07423270000000776,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 586,
+        "utilisationPercent": 1
+      },
+      {
+        "seconds": 3.444239100000006,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 586,
+        "utilisationPercent": 2
+      },
+      {
+        "seconds": 6.472159700000004,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 586,
+        "utilisationPercent": 0
+      },
+      {
+        "seconds": 9.581636900000012,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 664,
+        "utilisationPercent": 0
+      },
+      {
+        "seconds": 12.543751300000004,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 943,
+        "utilisationPercent": 4
+      },
+      {
+        "seconds": 15.559610700000004,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 990,
+        "utilisationPercent": 0
+      },
+      {
+        "seconds": 18.618502000000007,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 996,
+        "utilisationPercent": 10
+      },
+      {
+        "seconds": 21.63535500000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 996,
+        "utilisationPercent": 1
+      },
+      {
+        "seconds": 24.63372170000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 996,
+        "utilisationPercent": 12
+      },
+      {
+        "seconds": 27.6365876,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 996,
+        "utilisationPercent": 9
+      },
+      {
+        "seconds": 30.69015000000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 1
+      },
+      {
+        "seconds": 33.741939000000016,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 3
+      },
+      {
+        "seconds": 36.766424400000005,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 15
+      },
+      {
+        "seconds": 39.76427690000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 77
+      },
+      {
+        "seconds": 42.76569480000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 12
+      },
+      {
+        "seconds": 45.7712411,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 6
+      },
+      {
+        "seconds": 48.76621080000002,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 9
+      },
+      {
+        "seconds": 51.84977500000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 3
+      },
+      {
+        "seconds": 54.87969960000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 22
+      },
+      {
+        "seconds": 57.93220090000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 3
+      },
+      {
+        "seconds": 60.92751979999999,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 20
+      },
+      {
+        "seconds": 63.935445500000014,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 10
+      },
+      {
+        "seconds": 66.94676520000002,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 12
+      },
+      {
+        "seconds": 69.97754910000002,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 9
+      },
+      {
+        "seconds": 73.0412787,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 998,
+        "utilisationPercent": 7
+      },
+      {
+        "seconds": 76.0287417,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 1
+      },
+      {
+        "seconds": 79.04765370000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 11
+      },
+      {
+        "seconds": 82.02892609999999,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 9
+      },
+      {
+        "seconds": 85.0561328,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 16
+      },
+      {
+        "seconds": 88.0836996,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 11
+      },
+      {
+        "seconds": 91.0972947,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 10
+      },
+      {
+        "seconds": 94.1352246,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 1015,
+        "utilisationPercent": 17
+      },
+      {
+        "seconds": 97.13742590000001,
+        "name": "NVIDIA GeForce RTX 2050",
+        "totalMiB": 4096,
+        "usedMiB": 586,
+        "utilisationPercent": 8
+      }
+    ],
+    "processSamples": [
+      {
+        "seconds": 10.198933499999999,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 94998528,
+            "PeakWorkingSet64": 94998528
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 2620,
+            "WorkingSet64": 115949568,
+            "PeakWorkingSet64": 117092352
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 4644,
+            "WorkingSet64": 77803520,
+            "PeakWorkingSet64": 77803520
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 6244,
+            "WorkingSet64": 94007296,
+            "PeakWorkingSet64": 112603136
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 8988,
+            "WorkingSet64": 101130240,
+            "PeakWorkingSet64": 101130240
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 35205120,
+            "PeakWorkingSet64": 37117952
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43311104,
+            "PeakWorkingSet64": 43319296
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13444,
+            "WorkingSet64": 76685312,
+            "PeakWorkingSet64": 76685312
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 17700,
+            "WorkingSet64": 112951296,
+            "PeakWorkingSet64": 114073600
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 20532,
+            "WorkingSet64": 146997248,
+            "PeakWorkingSet64": 169324544
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 61157376,
+            "PeakWorkingSet64": 62185472
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 76939264,
+            "PeakWorkingSet64": 86740992
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 30172,
+            "WorkingSet64": 107704320,
+            "PeakWorkingSet64": 107704320
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 30396,
+            "WorkingSet64": 109547520,
+            "PeakWorkingSet64": 111407104
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 22523904,
+            "PeakWorkingSet64": 22523904
+          }
+        ]
+      },
+      {
+        "seconds": 12.885723000000013,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 95010816,
+            "PeakWorkingSet64": 95010816
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34865152,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43315200,
+            "PeakWorkingSet64": 43319296
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 67399680,
+            "PeakWorkingSet64": 79966208
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23560,
+            "WorkingSet64": 122052608,
+            "PeakWorkingSet64": 122052608
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 185991168,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 22523904,
+            "PeakWorkingSet64": 22523904
+          }
+        ]
+      },
+      {
+        "seconds": 15.934434300000008,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 192466944,
+            "PeakWorkingSet64": 241225728
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43360256,
+            "PeakWorkingSet64": 43360256
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 75722752,
+            "PeakWorkingSet64": 79982592
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 202768384,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 117633024,
+            "PeakWorkingSet64": 117633024
+          }
+        ]
+      },
+      {
+        "seconds": 18.985638000000005,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 258011136,
+            "PeakWorkingSet64": 272564224
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43368448,
+            "PeakWorkingSet64": 43368448
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 89645056,
+            "PeakWorkingSet64": 92585984
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172621824,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 242999296,
+            "PeakWorkingSet64": 242999296
+          }
+        ]
+      },
+      {
+        "seconds": 22.056214000000008,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 200294400,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43372544,
+            "PeakWorkingSet64": 43372544
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65294336,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172961792,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 343912448,
+            "PeakWorkingSet64": 343912448
+          }
+        ]
+      },
+      {
+        "seconds": 25.011391400000008,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 207704064,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43376640,
+            "PeakWorkingSet64": 43376640
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 72421376,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173174784,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 616333312,
+            "PeakWorkingSet64": 616333312
+          }
+        ]
+      },
+      {
+        "seconds": 28.001149900000005,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 179527680,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43384832,
+            "PeakWorkingSet64": 43384832
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70504448,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172974080,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645820416,
+            "PeakWorkingSet64": 648691712
+          }
+        ]
+      },
+      {
+        "seconds": 31.028520300000004,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 247427072,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43384832,
+            "PeakWorkingSet64": 43384832
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65273856,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173043712,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645881856,
+            "PeakWorkingSet64": 648691712
+          }
+        ]
+      },
+      {
+        "seconds": 34.12671530000001,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 238112768,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43384832,
+            "PeakWorkingSet64": 43384832
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 66084864,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173051904,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645177344,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 37.16874840000001,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 235618304,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34881536,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43384832,
+            "PeakWorkingSet64": 43384832
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65101824,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173019136,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 646705152,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 40.20155750000001,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 253603840,
+            "PeakWorkingSet64": 311676928
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43397120,
+            "PeakWorkingSet64": 43397120
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65110016,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173010944,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645246976,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 43.105048800000006,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 321097728,
+            "PeakWorkingSet64": 321097728
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43397120,
+            "PeakWorkingSet64": 43397120
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 73351168,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173187072,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645996544,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 46.104578800000006,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 289587200,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43401216,
+            "PeakWorkingSet64": 43401216
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65126400,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173191168,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 646033408,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 49.120655500000005,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 276209664,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43401216,
+            "PeakWorkingSet64": 43401216
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65089536,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173199360,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 646049792,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 52.219865300000016,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 237494272,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65126400,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173203456,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 646144000,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 55.296599,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 242421760,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65323008,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173281280,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645513216,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 58.43650350000001,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 237821952,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65126400,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173281280,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648507392,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 61.2877528,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 234524672,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70520832,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173264896,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 647741440,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 64.36428320000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 230162432,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65298432,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173293568,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 645492736,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 67.31346320000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 214863872,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34840576,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43409408,
+            "PeakWorkingSet64": 43409408
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 72474624,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 173297664,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 647692288,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 70.4475187,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 221888512,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34574336,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43016192,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 72052736,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172560384,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648441856,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 73.4801241,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 204496896,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43016192,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 65765376,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 171954176,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 647716864,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 76.4196842,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 227532800,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43016192,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 64577536,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172019712,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 647725056,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 79.42646640000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 235032576,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43016192,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70004736,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172023808,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 647757824,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 82.42625050000001,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 261939200,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43020288,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70066176,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172027904,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648622080,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 85.47255210000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 258416640,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43020288,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70066176,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172007424,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648933376,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 88.48865570000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 265973760,
+            "PeakWorkingSet64": 325320704
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43020288,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 71110656,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 171982848,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648814592,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 91.48676230000002,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 226328576,
+            "PeakWorkingSet64": 335155200
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43020288,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70078464,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 171982848,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648024064,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      },
+      {
+        "seconds": 94.5744323,
+        "processes": [
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 1680,
+            "WorkingSet64": 266997760,
+            "PeakWorkingSet64": 335155200
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 9004,
+            "WorkingSet64": 34566144,
+            "PeakWorkingSet64": 37208064
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 13372,
+            "WorkingSet64": 43020288,
+            "PeakWorkingSet64": 43425792
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 23224,
+            "WorkingSet64": 70078464,
+            "PeakWorkingSet64": 99917824
+          },
+          {
+            "ProcessName": "chrome-headless-shell",
+            "Id": 28576,
+            "WorkingSet64": 172015616,
+            "PeakWorkingSet64": 211714048
+          },
+          {
+            "ProcessName": "ffmpeg",
+            "Id": 21204,
+            "WorkingSet64": 648785920,
+            "PeakWorkingSet64": 650969088
+          }
+        ]
+      }
+    ],
+    "peakWholeDeviceUsedMiB": 1015,
+    "note": "Sampled whole-device VRAM and matching headless-Chrome/FFmpeg working sets; may include existing desktop applications or other HyperFrames processes, not isolated renderer allocation",
+    "nodePeakRssBytes": 62427136
+  }
+}

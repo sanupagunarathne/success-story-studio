@@ -1,0 +1,20 @@
+{
+  "id": "a-shared-path",
+  "title": "A — A shared path",
+  "directionKind": "hand-directed",
+  "generation": {
+    "kind": "hand-directed",
+    "model": null
+  },
+  "audioSha256": "ede3dd8c3607dcf12dbfff6d02d8db5ef3e4322713357de7f855d2088c7c7724",
+  "scriptSha256": "8fb69a62b16ae4f16a69e66d7991b74a0fb18ca3a9014ac910fbd13dc9ad51b8",
+  "editorialStatus": "technical study; review required",
+  "factualContext": "Original conceptual test, no historical claims",
+  "compiler": "semantic-v2-native",
+  "hyperframes": "0.10.2",
+  "directionSha256": "4c5b7999538b5292ccf46c91140accd83ac3d2bd9b8625e58cb9aa1655e50862",
+  "audioStorage": "hard-link",
+  "compositionSha256": "e0129c6af58c50b46da850a63bae9b7eb90142ea7cccdfd1e8875d52f8749962",
+  "publicationReady": false,
+  "runtimeBundleSha256": "a760eef73c3d4d8760dcc60a1156144bccbb1ac8d7769af5d31d977cc504c7ac"
+}

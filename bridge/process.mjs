@@ -1,7 +1,7 @@
 import { spawn, execFile } from 'node:child_process';
 
 // Kill the whole CLI/Python tree before releasing the TTS slot.
-export function runProcess(command, args, { timeoutMs = 10000, env = process.env } = {}) {
+export function runProcess(command, args, { timeoutMs = 10000, env = process.env, captureFailureOutput = false } = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { shell: false, windowsHide: true, env,
       detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -34,7 +34,8 @@ export function runProcess(command, args, { timeoutMs = 10000, env = process.env
     child.on('close', code => {
       clearTimeout(timer);
       if (failure) return reject(failure);
-      if (code !== 0) return reject(Object.assign(new Error('Subprocess failed'), { code: 'PROCESS_FAILED' }));
+      if (code !== 0) return reject(Object.assign(new Error('Subprocess failed'), { code: 'PROCESS_FAILED',
+        ...(captureFailureOutput ? { stdout, stderr } : {}) }));
       resolve({ stdout, stderr });
     });
   });

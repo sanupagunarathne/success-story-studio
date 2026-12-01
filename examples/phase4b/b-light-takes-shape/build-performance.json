@@ -1,0 +1,6 @@
+{
+  "compileWallSeconds": 0.0385176,
+  "directionSha256": "94a51e6e6930d9fb8f9b143d380a3a549dec500c7fd6db02abb0d938a9a1ea2c",
+  "modelCalledDuringThisBuild": false,
+  "note": "HTML/SVG emission, local asset links/copies and existing esbuild bundle; excludes rendering and model generation"
+}

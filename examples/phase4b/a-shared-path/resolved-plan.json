@@ -1,0 +1,509 @@
+{
+  "schemaVersion": "2.0.0",
+  "catalogVersion": "2.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frameCount": 393,
+  "duration": 13.1,
+  "scriptSha256": "8fb69a62b16ae4f16a69e66d7991b74a0fb18ca3a9014ac910fbd13dc9ad51b8",
+  "directionSha256": "4c5b7999538b5292ccf46c91140accd83ac3d2bd9b8625e58cb9aa1655e50862",
+  "entities": [
+    {
+      "id": "first",
+      "kind": "actor",
+      "label": "",
+      "placement": "left",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate actor through recognisable artwork and action",
+      "x": 259.2,
+      "y": 1209.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 361.58400000000006,
+        "height": 669.6
+      },
+      "binding": null,
+      "contact": {
+        "target": "crossing",
+        "side": -1,
+        "at": 5.386666666666667,
+        "until": 13.1
+      },
+      "contacts": [
+        {
+          "target": "crossing",
+          "side": -1,
+          "at": 5.386666666666667,
+          "until": 13.1
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "kind": "actor",
+      "label": "",
+      "placement": "right",
+      "prominence": "hero",
+      "accent": "white",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate actor through recognisable artwork and action",
+      "x": 820.8,
+      "y": 1209.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 361.58400000000006,
+        "height": 669.6
+      },
+      "binding": null,
+      "contacts": [
+        {
+          "target": "crossing",
+          "side": 1,
+          "at": 3.518666666666667,
+          "until": 4.1066666666666665
+        },
+        {
+          "target": "crossing",
+          "side": 1,
+          "at": 5.386666666666667,
+          "until": 13.1
+        }
+      ],
+      "contact": {
+        "target": "crossing",
+        "side": 1,
+        "at": 5.386666666666667,
+        "until": 13.1
+      }
+    },
+    {
+      "id": "crossing",
+      "kind": "plank",
+      "label": "",
+      "placement": "center",
+      "prominence": "hero",
+      "accent": "gold",
+      "treatment": "wireframe",
+      "depth": "midground",
+      "purpose": "Communicate plank through recognisable artwork and action",
+      "x": 540,
+      "y": 1113.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 903.96,
+        "height": 147.312
+      },
+      "binding": null
+    },
+    {
+      "id": "obstacle",
+      "kind": "gap",
+      "label": "",
+      "placement": "below",
+      "prominence": "hero",
+      "accent": "grey",
+      "treatment": "outline",
+      "depth": "midground",
+      "purpose": "Communicate gap through recognisable artwork and action",
+      "x": 540,
+      "y": 1497.6000000000001,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 903.96,
+        "height": 147.312
+      },
+      "binding": null
+    }
+  ],
+  "beats": [
+    {
+      "cue": "The gap",
+      "caption": "The gap",
+      "focus": [
+        "first",
+        "obstacle"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "first",
+            "obstacle"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "establish",
+      "intensity": 0.5,
+      "continuity": "continue",
+      "meaning": "Make the narration's the gap development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "crossing-space",
+      "environment": "conceptual",
+      "startFrame": 0,
+      "timingQuality": "matched",
+      "endFrame": 70
+    },
+    {
+      "cue": "A second person",
+      "caption": "A second person",
+      "focus": [
+        "first",
+        "second",
+        "crossing"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "second",
+            "crossing"
+          ],
+          "target": ""
+        },
+        {
+          "verb": "carry",
+          "subjects": [
+            "second"
+          ],
+          "target": "crossing"
+        }
+      ],
+      "camera": "reveal",
+      "intensity": 0.5,
+      "continuity": "continue",
+      "meaning": "Make the narration's a second person development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "crossing-space",
+      "environment": "conceptual",
+      "startFrame": 70,
+      "timingQuality": "matched",
+      "endFrame": 119
+    },
+    {
+      "cue": "Together",
+      "caption": "Together",
+      "focus": [
+        "first",
+        "second",
+        "crossing",
+        "obstacle"
+      ],
+      "operations": [
+        {
+          "verb": "help",
+          "subjects": [
+            "first",
+            "second"
+          ],
+          "target": "crossing"
+        }
+      ],
+      "camera": "follow",
+      "intensity": 0.8,
+      "continuity": "match",
+      "meaning": "Make the narration's together development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "crossing-space",
+      "environment": "conceptual",
+      "startFrame": 119,
+      "timingQuality": "matched",
+      "endFrame": 179
+    },
+    {
+      "cue": "Each person",
+      "caption": "keeping the crossing steady",
+      "focus": [
+        "first",
+        "second",
+        "crossing"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "first",
+            "second",
+            "crossing"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "hold",
+      "intensity": 0.6,
+      "continuity": "match",
+      "meaning": "Make the narration's each person development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "crossing-space",
+      "environment": "conceptual",
+      "startFrame": 179,
+      "timingQuality": "matched",
+      "endFrame": 275
+    },
+    {
+      "cue": "The obstacle stays",
+      "caption": "a way forward",
+      "focus": [
+        "crossing",
+        "first",
+        "second"
+      ],
+      "operations": [
+        {
+          "verb": "refine",
+          "subjects": [
+            "crossing"
+          ],
+          "target": ""
+        }
+      ],
+      "camera": "hold",
+      "intensity": 0.6,
+      "continuity": "match",
+      "meaning": "Make the narration's the obstacle stays development visible",
+      "negativeSpaceReason": "Reserve the upper reading region and the next interaction destination",
+      "sceneId": "crossing-space",
+      "environment": "conceptual",
+      "startFrame": 275,
+      "timingQuality": "matched",
+      "endFrame": 393
+    }
+  ],
+  "tracks": [
+    {
+      "entityId": "first",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 0.14,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "obstacle",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 0.14,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "second",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 2.4733333333333336,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "crossing",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 2.4733333333333336,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "second",
+      "from": {
+        "x": 820.8,
+        "pose": 0
+      },
+      "to": {
+        "x": 793.8,
+        "pose": 1
+      },
+      "at": 2.4733333333333336,
+      "duration": 1.0453333333333332,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's a second person development visible"
+    },
+    {
+      "entityId": "first",
+      "from": {
+        "x": 259.2,
+        "y": 1209.6,
+        "pose": 0,
+        "crouch": 0
+      },
+      "to": {
+        "x": 286.20000000000005,
+        "y": 1179.5400000000002,
+        "pose": 2,
+        "crouch": 1
+      },
+      "at": 4.1066666666666665,
+      "duration": 1.28,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's together development visible"
+    },
+    {
+      "entityId": "crossing",
+      "from": {
+        "y": 1113.6
+      },
+      "to": {
+        "y": 1497.6000000000001
+      },
+      "at": 4.1066666666666665,
+      "duration": 1.28,
+      "ease": "power2.inOut",
+      "reason": "Place a shared crossing"
+    },
+    {
+      "entityId": "second",
+      "from": {
+        "x": 793.8,
+        "y": 1209.6,
+        "pose": 1,
+        "crouch": 0
+      },
+      "to": {
+        "x": 793.8,
+        "y": 1179.5400000000002,
+        "pose": 2,
+        "crouch": 1
+      },
+      "at": 4.1066666666666665,
+      "duration": 1.28,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's together development visible"
+    },
+    {
+      "entityId": "crossing",
+      "from": {
+        "refinement": 0,
+        "yaw": 0
+      },
+      "to": {
+        "refinement": 1,
+        "yaw": 12
+      },
+      "at": 9.306666666666667,
+      "duration": 1.7,
+      "ease": "power2.inOut",
+      "reason": "Make the narration's the obstacle stays development visible"
+    }
+  ],
+  "connectors": [],
+  "cameras": [
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "to": {
+        "x": 73.66189856957095,
+        "y": 111.00205698073069,
+        "zoom": 0.8511644402411632
+      },
+      "at": 0.14,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Make the narration's the gap development visible"
+    },
+    {
+      "from": {
+        "x": 73.66189856957095,
+        "y": 111.00205698073069,
+        "zoom": 0.8511644402411632
+      },
+      "to": {
+        "x": 73.66189856957095,
+        "y": 122.43149308428906,
+        "zoom": 0.8511644402411632
+      },
+      "at": 2.4733333333333336,
+      "duration": 1.3066666666666666,
+      "mode": "reveal",
+      "reason": "Make the narration's a second person development visible"
+    },
+    {
+      "from": {
+        "x": 73.66189856957095,
+        "y": 122.43149308428906,
+        "zoom": 0.8511644402411632
+      },
+      "to": {
+        "x": 64.683870967742,
+        "y": 112.86193548387087,
+        "zoom": 0.8602150537634409
+      },
+      "at": 4.1066666666666665,
+      "duration": 1.6,
+      "mode": "follow",
+      "reason": "Make the narration's together development visible"
+    },
+    {
+      "from": {
+        "x": 64.683870967742,
+        "y": 112.86193548387087,
+        "zoom": 0.8602150537634409
+      },
+      "to": {
+        "x": 64.683870967742,
+        "y": 112.86193548387087,
+        "zoom": 0.8602150537634409
+      },
+      "at": 6.1066666666666665,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "Make the narration's each person development visible"
+    },
+    {
+      "from": {
+        "x": 64.683870967742,
+        "y": 112.86193548387087,
+        "zoom": 0.8602150537634409
+      },
+      "to": {
+        "x": 64.683870967742,
+        "y": 112.86193548387087,
+        "zoom": 0.8602150537634409
+      },
+      "at": 9.306666666666667,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "Make the narration's the obstacle stays development visible"
+    }
+  ],
+  "inspection": {
+    "errors": [],
+    "warnings": [],
+    "capabilityGaps": []
+  },
+  "review": {
+    "publicationReady": false,
+    "editorialReviewRequired": true,
+    "claimsVerified": false
+  }
+}

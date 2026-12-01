@@ -1,0 +1,11 @@
+{
+  "jobId": "5152b33d-0c7d-4095-9774-d72c1cf00c01",
+  "status": "completed",
+  "topic": "B — Light takes shape",
+  "voice": "am_adam",
+  "speed": 0.95,
+  "audioPath": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\5152b33d-0c7d-4095-9774-d72c1cf00c01\\narration.wav",
+  "durationSeconds": 14.485333,
+  "scriptSha256": "38e158a412246c752afd016c0c90f37c713a29ec1ef47c904526f874a936b49e",
+  "ttsWallSeconds": 27.785713599999998
+}

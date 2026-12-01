@@ -1,0 +1,20 @@
+{
+  "id": "b-light-takes-shape",
+  "title": "B — Light takes shape",
+  "directionKind": "hand-directed",
+  "generation": {
+    "kind": "hand-directed",
+    "model": null
+  },
+  "audioSha256": "2c4e5730a6c0b948e8e80a0ff97e08f7f347cadd0c4b1bf64ef6940230bbecda",
+  "scriptSha256": "38e158a412246c752afd016c0c90f37c713a29ec1ef47c904526f874a936b49e",
+  "editorialStatus": "technical study; review required",
+  "factualContext": "Original conceptual test, no historical claims",
+  "compiler": "semantic-v2-native",
+  "hyperframes": "0.10.2",
+  "directionSha256": "94a51e6e6930d9fb8f9b143d380a3a549dec500c7fd6db02abb0d938a9a1ea2c",
+  "audioStorage": "hard-link",
+  "compositionSha256": "7da5158a9f49805d71b8604b0c6078cf9ce6927554a7580d0e07ce8d14f80c70",
+  "publicationReady": false,
+  "runtimeBundleSha256": "a760eef73c3d4d8760dcc60a1156144bccbb1ac8d7769af5d31d977cc504c7ac"
+}

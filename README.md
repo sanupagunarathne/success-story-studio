@@ -10,6 +10,14 @@ legacy references. The old `serve`/`generate` pipeline is separate from the new
 `bridge` command; do not import the old workflow to replace the existing
 **Success Story Studio - Production** workflow.
 
+Phase 4 adds local visual planning through `POST /visual-plan`: see
+[the input contract, timing, review gates and n8n integration](docs/phase-4-visual-planning.md)
+and [implementation/performance results](docs/phase-4-report.md).
+The [versioned schema](schemas/visual-plan.v1.schema.json),
+[asset catalogue](visual/asset-catalog.v1.json), and
+[development examples](examples/phase4/) distinguish planning from native adapter support.
+All LEGO narration and visual examples are technical previews requiring manual factual review.
+
 A local HyperFrames engine for 9:16 motion graphics. The 15-second demonstration follows a black stickman through rejection, persistence, and achievement. It is fictional and silent.
 
 ## Run locally
@@ -116,3 +124,14 @@ JSON. See [Cinematic storyboards](docs/visual-storytelling.md) for the visual
 registry, timing, layout, landscape examples, and the production contract.
 
 For PowerShell transfer, setup, and render commands, see [Windows setup and transfer](docs/windows-setup.md).
+
+## Phase 4B cinematic studies
+
+Native HyperFrames 0.10.2 studies and their source live under `examples/phase4b/`.
+A (shared path) and B (lamp assembly) are hand-directed; C (feedback) uses a real
+local Gemma semantic direction without manual scene rewriting. Original narration
+uses the existing Kokoro/Whisper installation. See the [architecture and commands](docs/phase-4b-architecture.md),
+[reference analysis](docs/phase-4b-reference-analysis.md), and [implementation report](docs/phase-4b-report.md).
+The authenticated `POST /cinematic-plan` route shares the existing production
+slot. `/tts` and `/visual-plan` retain their contracts. These are technical
+studies with editorial review required, not an automatic publishing workflow.

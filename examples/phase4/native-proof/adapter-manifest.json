@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "planId": "ce4fb98bf8b7632c3a8fcd3d05d1d7474fc8ccf5adfeb426e040698fc3e3d447",
+  "startFrame": 997,
+  "endFrame": 1492,
+  "durationSeconds": 16.5,
+  "sourceAudioSha256": "b0812363a8b4ccefda22526a5892bd47fb66ef85c520585ab055e35e72ad35d4",
+  "audioStorage": "hard-link to existing narration; no duplicate audio allocation",
+  "publicationReady": false,
+  "technicalDevelopmentOnly": true,
+  "capability": "native HTML/SVG/GSAP; no custom rendering engine"
+}

@@ -1,0 +1,29 @@
+{
+  "task": "Create cinematic semantic direction for this narration. Choose a clear metaphor, necessary objects, purposeful actions, and several narration-anchored visual developments. Environments may persist across many beats. No fixed scene or beat count. No facts, numbers or causal claims beyond the narration. Never output coordinates or keyframes.",
+  "narration": "An idea begins with a question. We share the idea and listen to feedback. The feedback points toward a simple test. We keep the question in view as the connections grow. The test returns a clearer answer, and that answer helps us refine the idea.",
+  "durationSeconds": 13.930666666666667,
+  "vocabulary": {
+    "entities": [
+      "lamp",
+      "door",
+      "path",
+      "bulb",
+      "gear",
+      "phone",
+      "chip",
+      "node"
+    ],
+    "operations": [
+      "introduce",
+      "connect",
+      "transfer",
+      "refine",
+      "transform",
+      "illuminate",
+      "hold"
+    ],
+    "semantics": "connect and transfer: subjects send to target. refine: subject visibly improves. transform: articulated/faceted change, not arbitrary morph. illuminate: lamp/bulb only. Every information node needs a short narration-quoted label. Use a small set of meaningful objects, reuse their IDs for continuity."
+  },
+  "identity": "Black, white and grey with selective blue, gold, green or red. Depth and restrained lighting. Hero object and supporting relationships; spread information through upper/lower and left/right placements. Large readable short captions.",
+  "rules": "Each cue is a unique exact narration phrase, in narration order; choose sentence starts where possible. Each caption quotes narration exactly and is a SHORT phrase. Entity labels select narration words from the enum or remain empty. connect/transfer MUST have a nonempty target naming ANOTHER entity ID; subjects name the sending entities. Other operations use empty target. Focus IDs control camera framing. Use hold for intentional stillness. Match continuity keeps a shared focused entity. Choose only objects needed for this story, not the whole catalogue. Keep output compact; no redundant prose. Empty unsupported array unless truly needed. Do not invent data."
+}

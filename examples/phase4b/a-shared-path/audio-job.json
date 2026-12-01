@@ -1,0 +1,11 @@
+{
+  "jobId": "4e2b83d8-c0f5-4df5-b544-640a3311f11b",
+  "status": "completed",
+  "topic": "A — A shared path",
+  "voice": "af_nova",
+  "speed": 0.95,
+  "audioPath": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\4e2b83d8-c0f5-4df5-b544-640a3311f11b\\narration.wav",
+  "durationSeconds": 13.077333,
+  "scriptSha256": "8fb69a62b16ae4f16a69e66d7991b74a0fb18ca3a9014ac910fbd13dc9ad51b8",
+  "ttsWallSeconds": 21.882118199999997
+}

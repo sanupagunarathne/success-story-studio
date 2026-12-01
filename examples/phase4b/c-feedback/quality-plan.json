@@ -1,0 +1,154 @@
+{
+  "errors": [],
+  "warnings": [
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "lamp-1",
+      "label": "An idea"
+    },
+    {
+      "category": "heuristic",
+      "code": "UNUSED_ENTITY",
+      "entity": "door-1"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "door-1",
+      "label": "An idea"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "bulb-1",
+      "label": "An idea"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "gear-1",
+      "label": "The test"
+    },
+    {
+      "category": "heuristic",
+      "code": "UNUSED_ENTITY",
+      "entity": "phone-1"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "phone-1",
+      "label": "The test"
+    },
+    {
+      "category": "heuristic",
+      "code": "UNUSED_ENTITY",
+      "entity": "chip-1"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "chip-1",
+      "label": "An idea"
+    },
+    {
+      "category": "editorial",
+      "code": "AMBIGUOUS_REPEATED_LABEL",
+      "entity": "node-1",
+      "label": "An idea"
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "lamp-1",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        820.8,
+        1209.6
+      ],
+      "to": [
+        540,
+        1113.6
+      ]
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "path-1",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        540,
+        1113.6
+      ],
+      "to": [
+        280.8,
+        1478.4
+      ]
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "bulb-1",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        540,
+        748.8000000000001
+      ],
+      "to": [
+        799.2,
+        1478.4
+      ]
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "gear-1",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        820.8,
+        1209.6
+      ],
+      "to": [
+        270,
+        825.6
+      ]
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "node-1",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        540,
+        1113.6
+      ],
+      "to": [
+        810,
+        825.6
+      ]
+    },
+    {
+      "category": "editorial",
+      "code": "MATCH_WITHOUT_SHARED_FOCUS",
+      "cue": "We keep the question in view as the connections grow"
+    },
+    {
+      "category": "editorial",
+      "code": "MATCH_WITHOUT_SHARED_FOCUS",
+      "cue": "The test returns a clearer answer"
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 11.440000000000001
+    }
+  ],
+  "editorial": [
+    "Object recognisability",
+    "Metaphor clarity",
+    "Repetition justified by narration",
+    "Visual implications and causal relationships",
+    "Cinematic quality"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "testsPassed": 43,
+  "transcription": {
+    "elapsedSeconds": 5.228369699999999,
+    "wordErrorRate": 0.06172839506172839,
+    "exactMatchRatio": 0.9444444444444444
+  },
+  "planning": {
+    "kind": "local-gemma",
+    "model": "gemma3:4b",
+    "modelDigest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "promptVersion": "1.0.0",
+    "contextLength": 6144,
+    "elapsedSeconds": 390.25006089999994,
+    "calls": 7,
+    "repairCalls": 2,
+    "resumedScenes": 4,
+    "nodePeakRssBytes": 65536000,
+    "ollama": "[{\"totalDurationSeconds\":16.2612171,\"loadSeconds\":5.4700778,\"promptTokens\":787,\"outputTokens\":114,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":70.3897216,\"loadSeconds\":5.5259947,\"promptTokens\":1825,\"outputTokens\":591,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":92.5140334,\"loadSeconds\":5.5420642,\"promptTokens\":1793,\"outputTokens\":822,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":79.3707364,\"loadSeconds\":5.4418143,\"promptTokens\":1819,\"outputTokens\":690,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":42.7477187,\"loadSeconds\":5.5399989,\"promptTokens\":1849,\"outputTokens\":356,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":79.183246,\"loadSeconds\":6.8578403,\"promptTokens\":1899,\"outputTokens\":688,\"doneReason\":\"stop\"},{\"totalDurationSeconds\":9.4581426,\"loadSeconds\":5.6100218,\"promptTokens\":423,\"outputTokens\":42,\"doneReason\":\"stop\"}]"
+  },
+  "planCapabilityGaps": [
+    "scene-1: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+    "scene-2: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+    "scene-2: moving connector endpoints require a native attachment adapter",
+    "scene-3: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+    "scene-4: iris anchorOut is not an object ID; resolve its focal point before native adaptation",
+    "scene-4: moving connector endpoints require a native attachment adapter"
+  ],
+  "nativeProof": {
+    "renderElapsedSeconds": 85.2996124,
+    "videoBytes": 3764222,
+    "frames": 495,
+    "durationSeconds": 16.5,
+    "audioCorrelation": {
+      "correlation": 0.9999788879541545,
+      "lagMilliseconds": 0,
+      "searchWindowMilliseconds": [
+        -100,
+        100
+      ],
+      "sampleStepMilliseconds": 1,
+      "method": "Normalized PCM correlation after native resampling, compared to source at frame 997; not a listening or factual test."
+    },
+    "fullDecodePassed": true
+  },
+  "whisperDisk": {
+    "allocatedBytes": 89427968,
+    "logicalBytes": 89395112
+  },
+  "httpSmoke": {
+    "httpStatus": 200,
+    "unauthenticatedStatus": 401,
+    "cached": true,
+    "publicationReady": false,
+    "planId": "f4d07235140b8297081cf8f1a4c397806ee289470c90668e2d2aeac6fd09d46b",
+    "elapsedSeconds": 0.1246555
+  },
+  "resources": {
+    "sampleCount": 153,
+    "peakReportedModelBytes": 3494096402,
+    "peakReportedVramBytes": 1608211496,
+    "peakLlamaServerWorkingSetBytes": 2708725760,
+    "peakFfmpegWorkingSetBytes": 664309760,
+    "nodeReportedPeakRssBytes": 65536000,
+    "scope": "Observed samples; not an isolated system peak. Chromium and Whisper peak RAM were not reliably measured."
+  },
+  "audioHardLinkCount": 2,
+  "freeDiskGiB": 21.83974838256836
+}

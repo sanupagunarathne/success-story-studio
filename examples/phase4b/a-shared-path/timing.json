@@ -1,0 +1,226 @@
+{
+  "method": "native-whisper-tiny.en",
+  "granularity": "word",
+  "entries": [
+    {
+      "text": "The",
+      "start": 0.04,
+      "end": 0.2
+    },
+    {
+      "text": "gap",
+      "start": 0.2,
+      "end": 0.4
+    },
+    {
+      "text": "looks",
+      "start": 0.4,
+      "end": 0.72
+    },
+    {
+      "text": "too",
+      "start": 0.75,
+      "end": 0.94
+    },
+    {
+      "text": "wide",
+      "start": 0.94,
+      "end": 1.11
+    },
+    {
+      "text": "for",
+      "start": 1.24,
+      "end": 1.41
+    },
+    {
+      "text": "one",
+      "start": 1.41,
+      "end": 1.61
+    },
+    {
+      "text": "person.",
+      "start": 1.61,
+      "end": 2.03
+    },
+    {
+      "text": "A",
+      "start": 2.32,
+      "end": 2.34
+    },
+    {
+      "text": "second",
+      "start": 2.34,
+      "end": 2.73
+    },
+    {
+      "text": "person",
+      "start": 2.73,
+      "end": 3.12
+    },
+    {
+      "text": "brings",
+      "start": 3.12,
+      "end": 3.39
+    },
+    {
+      "text": "a",
+      "start": 3.52,
+      "end": 3.57
+    },
+    {
+      "text": "plank.",
+      "start": 3.57,
+      "end": 3.92
+    },
+    {
+      "text": "Together",
+      "start": 3.96,
+      "end": 4.39
+    },
+    {
+      "text": "they",
+      "start": 4.39,
+      "end": 4.62
+    },
+    {
+      "text": "place",
+      "start": 4.66,
+      "end": 4.91
+    },
+    {
+      "text": "it",
+      "start": 4.91,
+      "end": 5.02
+    },
+    {
+      "text": "across",
+      "start": 5.02,
+      "end": 5.37
+    },
+    {
+      "text": "the",
+      "start": 5.37,
+      "end": 5.53
+    },
+    {
+      "text": "gap.",
+      "start": 5.56,
+      "end": 5.92
+    },
+    {
+      "text": "Each",
+      "start": 5.96,
+      "end": 6.18
+    },
+    {
+      "text": "person",
+      "start": 6.18,
+      "end": 6.5
+    },
+    {
+      "text": "supports",
+      "start": 6.58,
+      "end": 7.03
+    },
+    {
+      "text": "one",
+      "start": 7.16,
+      "end": 7.3
+    },
+    {
+      "text": "end,",
+      "start": 7.3,
+      "end": 7.63
+    },
+    {
+      "text": "keeping",
+      "start": 7.63,
+      "end": 7.95
+    },
+    {
+      "text": "the",
+      "start": 7.95,
+      "end": 8.21
+    },
+    {
+      "text": "crossing",
+      "start": 8.21,
+      "end": 8.61
+    },
+    {
+      "text": "steady.",
+      "start": 8.61,
+      "end": 9.12
+    },
+    {
+      "text": "The",
+      "start": 9.16,
+      "end": 9.32
+    },
+    {
+      "text": "obstacle",
+      "start": 9.32,
+      "end": 9.81
+    },
+    {
+      "text": "stays",
+      "start": 9.86,
+      "end": 10.19
+    },
+    {
+      "text": "the",
+      "start": 10.19,
+      "end": 10.39
+    },
+    {
+      "text": "same,",
+      "start": 10.39,
+      "end": 10.68
+    },
+    {
+      "text": "but",
+      "start": 10.73,
+      "end": 10.84
+    },
+    {
+      "text": "working",
+      "start": 10.84,
+      "end": 11.15
+    },
+    {
+      "text": "together",
+      "start": 11.23,
+      "end": 11.68
+    },
+    {
+      "text": "creates",
+      "start": 11.68,
+      "end": 12.07
+    },
+    {
+      "text": "a",
+      "start": 12.07,
+      "end": 12.12
+    },
+    {
+      "text": "way",
+      "start": 12.12,
+      "end": 12.27
+    },
+    {
+      "text": "forward.",
+      "start": 12.27,
+      "end": 12.72
+    }
+  ],
+  "transcriptSha256": "dd23144b622b92b9c566806baa7c7d4439a6a03d3d3bb19fceacbb4d0deb1519",
+  "scriptSha256": "8fb69a62b16ae4f16a69e66d7991b74a0fb18ca3a9014ac910fbd13dc9ad51b8",
+  "audioSha256": "ede3dd8c3607dcf12dbfff6d02d8db5ef3e4322713357de7f855d2088c7c7724",
+  "wordErrorRate": 0,
+  "exactMatchRatio": 1,
+  "qualityWarnings": [
+    "ASR word timing is approximate; token-fragment/zero-duration normalization may interpolate boundaries. Not forced alignment.",
+    "Some word spans are shorter than 50 ms; inspect before kinetic word synchronization."
+  ],
+  "elapsedSeconds": 2.4995596
+}
