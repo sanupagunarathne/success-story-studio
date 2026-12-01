@@ -1,5 +1,15 @@
 # Success Story Studio
 
+Active development is on `hyperframes-engine`. Phase 1 of the HyperFrames-first
+migration adds the local native Kokoro TTS bridge. Start with the
+[bridge setup and n8n instructions](docs/bridge.md),
+[migration inventory and plan](docs/hyperframes-migration.md), and
+[Phase 1 verification report](docs/phase-1-report.md).
+The existing source, demos, commands and workflow export below are preserved
+legacy references. The old `serve`/`generate` pipeline is separate from the new
+`bridge` command; do not import the old workflow to replace the existing
+**Success Story Studio - Production** workflow.
+
 A local HyperFrames engine for 9:16 motion graphics. The 15-second demonstration follows a black stickman through rejection, persistence, and achievement. It is fictional and silent.
 
 ## Run locally

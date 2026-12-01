@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "bridge": "node --env-file-if-exists=.env bridge/server.mjs",
+    "test:bridge": "node --test test/bridge.test.mjs",
+    "test:tts": "node --env-file-if-exists=.env bridge/smoke.mjs",
     "build": "node src/build.js",
     "dev": "hyperframes preview",
     "check": "hyperframes check",

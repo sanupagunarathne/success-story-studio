@@ -23,3 +23,9 @@ id_rsa
 id_ed25519
 
 voice-tests/
+
+# Local production scripts, narration, metadata, and model caches
+/production/
+*.wav
+__pycache__/
+.venv/

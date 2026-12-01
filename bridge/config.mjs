@@ -1,0 +1,37 @@
+import { homedir } from 'node:os';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+
+function integer(value, fallback, min, max, name) {
+  const number = value === undefined ? fallback : Number(value);
+  if (!Number.isInteger(number) || number < min || number > max) throw new Error(`Invalid ${name}`);
+  return number;
+}
+
+export function loadConfig(env = process.env) {
+  const token = env.BRIDGE_TOKEN;
+  if (!token || token.startsWith('REPLACE_') || token.length < 32 || token.length > 256 || /\s/.test(token)) {
+    throw new Error('BRIDGE_TOKEN must contain 32–256 characters without whitespace');
+  }
+  const host = env.BRIDGE_HOST || '127.0.0.1';
+  if (!['127.0.0.1', '0.0.0.0'].includes(host) && !/^10\.(\d{1,3}\.){2}\d{1,3}$/.test(host)
+      && !/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) && !/^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(host)) {
+    throw new Error('BRIDGE_HOST must be loopback, 0.0.0.0, or a private IPv4 address');
+  }
+  if (host.split('.').some(part => Number(part) > 255)) throw new Error('Invalid BRIDGE_HOST');
+  return {
+    token, host,
+    port: integer(env.BRIDGE_PORT, 3847, 1, 65535, 'BRIDGE_PORT'),
+    bodyLimit: integer(env.BRIDGE_BODY_LIMIT_BYTES, 65536, 1024, 1048576, 'BRIDGE_BODY_LIMIT_BYTES'),
+    timeoutMs: integer(env.BRIDGE_TTS_TIMEOUT_MS, 360000, 1000, 900000, 'BRIDGE_TTS_TIMEOUT_MS'),
+    jobsRoot: resolve(projectRoot, 'production/jobs'),
+    cli: resolve(projectRoot, 'node_modules/hyperframes/bin/hyperframes.mjs'),
+    python: env.HYPERFRAMES_PYTHON || 'python',
+    ffprobe: env.FFPROBE_PATH || 'ffprobe',
+    ffmpeg: env.FFMPEG_PATH || 'ffmpeg',
+    cacheRoot: env.HYPERFRAMES_CACHE_DIR || resolve(homedir(), '.cache/hyperframes'),
+    env: { ...env, ORT_DISABLE_TELEMETRY: '1' },
+  };
+}
