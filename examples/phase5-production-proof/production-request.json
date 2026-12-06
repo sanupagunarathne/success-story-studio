@@ -1,0 +1,48 @@
+{
+  "apiVersion": "1",
+  "reviewPackage": {
+    "topic": "The prototype that learned to listen — original fictional development story",
+    "narration": "The first prototype looked ready. Then the water stopped. In a small community greenhouse, two friends had built a device to carry water to young plants. They had spent their evenings adding parts, certain that one more improvement would make it work. But the plants were still waiting. Instead of hiding the failure, they opened the machine and watched what happened. One friend turned the handle slowly. The other followed the water along the tube. Together, they found a connection that slipped whenever the mechanism moved. Their next version was simpler. They removed the extra parts, held the connection steady, and tried again. This time, water reached the roots. They kept testing, listening, and changing one thing at a time. Soon, a neighbour joined them, bringing a different question and another pair of hands. The little device was still imperfect, but now the team understood it. What began as a machine they wanted to finish became a process they could share. The most useful thing they built was a way to learn together.",
+    "voice": "am_adam",
+    "speed": 0.85,
+    "narrationMode": "original-fictional-development",
+    "status": "development-review-required",
+    "aiReviewPassed": false,
+    "manualFactReviewRequired": true,
+    "claims": [
+      {
+        "id": "fictional-premise",
+        "text": "All people, events, device behaviour and outcomes in this narration are invented for software acceptance testing.",
+        "sourceIds": [
+          "author-premise"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "author-premise",
+        "type": "original-fiction",
+        "text": "Original development narration authored for Success Story Studio Phase 5. No external historical, scientific performance or commercial claims are made."
+      }
+    ],
+    "warnings": [
+      "Fictional development story, not a verified real success story.",
+      "Visual metaphors and procedural objects require editorial review.",
+      "Technical completion does not grant publication approval."
+    ],
+    "audio": {
+      "jobId": "5f9f0842-8234-4199-9802-d93e65f72ac7",
+      "durationSeconds": 60.638667
+    },
+    "timingMode": "native",
+    "aspectRatio": "9:16",
+    "developmentDirection": {
+      "kind": "reviewed-hand-directed",
+      "directionSha256": "499339e9f1f2509d84cb87a0fc3a4da68ed1b8d1d3fcccac8f0de67219569b3f",
+      "assetsSha256": "b72e34e815e59f5da001724b3e3c7817824722004c12b9157dea56f247d0c787",
+      "publicationReady": false
+    }
+  },
+  "aspectRatio": "9:16",
+  "runUntil": "composed"
+}

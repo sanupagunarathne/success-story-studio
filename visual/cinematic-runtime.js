@@ -1,6 +1,7 @@
 import { bindCharacter, createPose, blendPose } from '../src/character.js';
 import { motions } from '../src/motion.js';
 import { bindData } from '../src/visual-data.js';
+import { sampleLocomotion } from './locomotion.mjs';
 
 // GSAP owns all time and interpolation. This callback only applies its resolved
 // state to SVG joints, object parts and dependent attachment geometry.
@@ -16,14 +17,16 @@ export function mountCinematic(plan) {
       shadow: document.getElementById(`${entity.id}-shadow`), parts: [...element.querySelectorAll('[data-part]')],
       drawActor: rig ? bindCharacter(rig) : null, drawData: ['chart', 'timeline'].includes(entity.kind) ? bindData(element, entity.binding) : null });
     state.set(entity.id, { x: entity.x, y: entity.y, scale: entity.scale, rotation: 0, opacity: 0,
-      assembly: 1, light: 0, pose: 0, crouch: 0, hinge: 1, refinement: 0, yaw: 0 });
+      assembly: 1, light: 0, pose: 0, crouch: 0, hinge: 1, refinement: 0, yaw: 0, ...(plan.schemaVersion==='3.0.0' ? {partTurn:0} : {}) });
   }
   for (const edge of plan.connectors) edges.set(edge.id, { reveal: 0, progress: 0, particle: 0 });
   let tl;
   function positionFor(id) {
     const entity = plan.entities.find(e => e.id === id), s = state.get(id);
+    const move = (plan.locomotion || []).filter(m => m.entityId === id && m.at <= (tl?.time() ?? 0)).at(-1);
+    const sample = move ? sampleLocomotion(move, tl?.time() ?? 0) : null;
     const factor = entity.depth === 'background' ? .7 : entity.depth === 'foreground' ? 1.04 : 1;
-    return { ...s, x: s.x + camera.x * (factor - 1) / camera.zoom, y: s.y + camera.y * (factor - 1) / camera.zoom };
+    return { ...s, x: (sample?.x ?? s.x) + camera.x * (factor - 1) / camera.zoom, y: (sample?.y ?? s.y) + camera.y * (factor - 1) / camera.zoom };
   }
   function draw() {
     const time = tl ? tl.time() : 0;
@@ -34,7 +37,8 @@ export function mountCinematic(plan) {
       const s = state.get(entity.id), n = nodes.get(entity.id);
       const depthFactor = entity.depth === 'background' ? .7 : entity.depth === 'foreground' ? 1.04 : 1;
       const depthX = camera.x * (depthFactor - 1) / camera.zoom, depthY = camera.y * (depthFactor - 1) / camera.zoom;
-      const transform = `translate(${s.x + depthX} ${s.y + depthY}) rotate(${s.rotation}) scale(${s.scale})`;
+      const point = positionFor(entity.id);
+      const transform = `translate(${point.x} ${point.y}) rotate(${s.rotation}) scale(${s.scale})`;
       n.element.setAttribute('transform', transform);
       n.element.style.opacity = String(s.opacity);
       if (n.label) {
@@ -68,7 +72,8 @@ export function mountCinematic(plan) {
           labelBoxes.push({ x, y, width: labelWidth });
         }
         n.label.setAttribute('x', x); n.label.setAttribute('y', y);
-        n.labelGroup.setAttribute('opacity', s.opacity);
+        const activeBeat = plan.beats.find(b => time * 30 >= b.startFrame && time * 30 < b.endFrame);
+        n.labelGroup.setAttribute('opacity', plan.schemaVersion === '3.0.0' && !activeBeat?.focus.includes(entity.id) ? 0 : s.opacity);
         n.labelGroup.querySelector('path').setAttribute('d', Math.hypot(anchorX - x, anchorY - y) > 45 ? `M${anchorX} ${anchorY - 20}L${x} ${y - 28}` : '');
       }
       n.art.setAttribute('transform', `skewY(${s.yaw * .16}) scale(${Math.cos(s.yaw * Math.PI / 180)} 1)`);
@@ -76,7 +81,7 @@ export function mountCinematic(plan) {
       n.shadow.style.opacity = String(s.opacity * .75);
       n.reflection.setAttribute('transform', `translate(${s.x + depthX} ${s.y + depthY + entity.bounds.height * .9}) scale(${s.scale} ${-s.scale * .64}) rotate(${s.rotation})`);
       n.reflection.style.opacity = String(s.opacity * .42);
-      for (const [index, part] of n.parts.entries()) part.setAttribute('transform', `translate(${(1 - s.assembly) * (index % 2 ? -70 : 50)} ${(1 - s.assembly) * (1 - index) * 150})`);
+      for (const [index, part] of n.parts.entries()) part.setAttribute('transform', `translate(${(1 - s.assembly) * (index % 2 ? -70 : 50)} ${(1 - s.assembly) * (1 - index) * 150 / Math.max(1, n.parts.length / 3)})${part.dataset.partId===entity.operatedPart ? ` rotate(${s.partTurn || 0})` : ''}`);
       n.element.querySelector('[data-object-light]')?.setAttribute('opacity', s.light);
       n.element.querySelector('[data-bulb]')?.setAttribute('opacity', s.light);
       n.element.querySelector('[data-glow]')?.setAttribute('opacity', String(.06 + s.light * .16));
@@ -89,10 +94,18 @@ export function mountCinematic(plan) {
         const crouch = createPose({ hipY: -30, lean: 13, hands: [{ x: 25, y: -20 }, { x: 33, y: -24 }], feet: [{ x: -35, y: -6 }, { x: 35, y: -6 }] });
         const carry = createPose({ hands: [{ x: 30, y: -150 }, { x: 38, y: -158 }] });
         let pose = blendPose(blendPose(idle, carry, Math.min(1, s.pose)), crouch, s.crouch);
+        const move = (plan.locomotion || []).filter(m => m.entityId === entity.id && m.at <= time).at(-1);
+        if (move) {
+          const sample = sampleLocomotion(move, time);
+          pose = sample.pose; actor.facing = sample.facing;
+        }
         const contact = (entity.contacts || []).find(c => time >= c.at && time <= c.until);
         if (contact && time >= contact.at && time <= contact.until) {
-          const target = state.get(contact.target), localX = (target.x + contact.side * 105 * target.scale - s.x) / (s.scale * 1.6 * actor.facing);
-          const localY = (target.y - 25 * target.scale - s.y) / (s.scale * 1.6) - 118.75;
+          const target = state.get(contact.target), angle=(target.partTurn || 0)*Math.PI/180;
+          const ax=contact.kind==='procedural' ? contact.anchor.x*Math.cos(angle)-contact.anchor.y*Math.sin(angle) : contact.side*105;
+          const ay=contact.kind==='procedural' ? contact.anchor.x*Math.sin(angle)+contact.anchor.y*Math.cos(angle) : -25;
+          const localX = (target.x + ax * target.scale - s.x) / (s.scale * 1.6 * actor.facing);
+          const localY = (target.y + ay * target.scale - s.y) / (s.scale * 1.6) - 118.75;
           pose = createPose({ ...pose, lean: 13, hands: [{ x: localX, y: localY }, { x: localX + 8, y: localY - 8 }] });
         }
         n.drawActor({ x: 0, y: 190, scale: 1.6, facing: actor.facing }, pose);
@@ -106,7 +119,7 @@ export function mountCinematic(plan) {
       const bx = b.x - dx / distance * br, by = b.y - dy / distance * br;
       const cx = (ax + bx) / 2 - dy * .14, cy = (ay + by) / 2 + dx * .14;
       const group = document.getElementById(edge.id), wire = group.querySelector('path');
-      group.style.opacity = String(e.reveal);
+      group.style.opacity = String(e.reveal * Math.min(a.opacity, b.opacity));
       wire.setAttribute('d', `M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`);
       wire.setAttribute('stroke-dashoffset', 1 - e.reveal);
       const p = e.progress, dot = group.querySelector('circle');
@@ -118,7 +131,7 @@ export function mountCinematic(plan) {
   }
   tl = gsap.timeline({ paused: true, onUpdate: draw });
   for (const track of plan.tracks) tl.fromTo(state.get(track.entityId), track.from, { ...track.to, duration: track.duration, ease: track.ease, immediateRender: false }, track.at);
-  for (const move of plan.cameras) if (move.mode !== 'hold') tl.fromTo(camera, move.from, { ...move.to, duration: move.duration, ease: 'sine.inOut', immediateRender: false }, move.at);
+  for (const move of plan.cameras) if (move.mode !== 'hold') tl.fromTo(camera, move.from, { ...move.to, duration: move.duration, ease: move.ease || 'sine.inOut', immediateRender: false }, move.at);
   for (const edge of plan.connectors) {
     const e = edges.get(edge.id);
     tl.fromTo(e, { reveal: 0 }, { reveal: 1, duration: edge.duration, ease: 'power3.out', immediateRender: false }, edge.start);
@@ -132,6 +145,10 @@ export function mountCinematic(plan) {
     tl.from(`#caption-${i}`, { opacity: 0, y: 24, duration: .5, ease: i % 2 ? 'expo.out' : 'power3.out' }, beat.startFrame / 30 + .15);
     tl.from(`#rule-${i}`, { scaleX: 0, transformOrigin: '0 50%', duration: .9, ease: 'power2.out' }, beat.startFrame / 30 + .2);
     if (!i || beat.intensity !== plan.beats[i - 1].intensity) tl.to('#intensity-light', { opacity: .35 + .65 * beat.intensity, duration: Math.min(1.4, (beat.endFrame - beat.startFrame) / 60), ease: 'sine.inOut' }, beat.startFrame / 30 + .14);
+  }
+  for (const [i, environment] of (plan.environments || []).entries()) {
+    tl.fromTo(`#environment-${i}`, { opacity: 0 }, { opacity: 1, duration: environment.duration, ease: 'sine.inOut', immediateRender: false }, environment.at);
+    if (i) tl.to(`#environment-${i - 1}`, { opacity: 0, duration: environment.duration, ease: 'sine.inOut' }, environment.at);
   }
   tl.from('#atmosphere', { opacity: 0, duration: 1.2, ease: 'sine.out' }, .1);
   tl.from('#floor-grid', { opacity: 0, duration: .9, ease: 'power2.out' }, .2);

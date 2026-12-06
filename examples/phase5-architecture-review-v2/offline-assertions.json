@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "six original cases/order and unchanged inference settings",
+      "passed": true
+    },
+    {
+      "name": "physical: exact source quotation and provenance",
+      "passed": true
+    },
+    {
+      "name": "physical: correct and disjoint subject/unit/environment identifiers",
+      "passed": true
+    },
+    {
+      "name": "physical: no shared-reference mutations",
+      "passed": true
+    },
+    {
+      "name": "physical: valid fixture references before lowering",
+      "passed": true
+    },
+    {
+      "name": "physical: every invalid reference is blocked before lowering",
+      "passed": true
+    },
+    {
+      "name": "collaboration: exact source quotation and provenance",
+      "passed": true
+    },
+    {
+      "name": "collaboration: correct and disjoint subject/unit/environment identifiers",
+      "passed": true
+    },
+    {
+      "name": "collaboration: no shared-reference mutations",
+      "passed": true
+    },
+    {
+      "name": "collaboration: valid fixture references before lowering",
+      "passed": true
+    },
+    {
+      "name": "collaboration: every invalid reference is blocked before lowering",
+      "passed": true
+    },
+    {
+      "name": "door: exact source quotation and provenance",
+      "passed": true
+    },
+    {
+      "name": "door: correct and disjoint subject/unit/environment identifiers",
+      "passed": true
+    },
+    {
+      "name": "door: no shared-reference mutations",
+      "passed": true
+    },
+    {
+      "name": "door: valid fixture references before lowering",
+      "passed": true
+    },
+    {
+      "name": "door: every invalid reference is blocked before lowering",
+      "passed": true
+    },
+    {
+      "name": "correct subject-specific operation constraints",
+      "passed": true
+    },
+    {
+      "name": "all original source schemas remain unchanged after every fixture",
+      "passed": true
+    }
+  ],
+  "checksCount": 18,
+  "negativeReferenceProbes": 39,
+  "loweringCallsForValidSyntheticFixtures": 3,
+  "modelRequests": 0
+}

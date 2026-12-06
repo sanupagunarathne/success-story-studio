@@ -147,7 +147,7 @@ test('cinematic planner preserves model direction, rejects stale audio jobs and 
 });
 test('cinematic endpoint preserves authentication and shares the TTS production slot', async () => {
   let release;
-  const server = createBridge({ token: 'x'.repeat(40), bodyLimit: 65536 }, { cinematicPlan: async () => { await new Promise(resolve => { release = resolve; }); return { publicationReady: false }; } });
+  const server = createBridge({ token: 'x'.repeat(40), bodyLimit: 65536 }, { lease: async () => async () => {}, cinematicPlan: async () => { await new Promise(resolve => { release = resolve; }); return { publicationReady: false }; } });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${server.address().port}`;
   try {

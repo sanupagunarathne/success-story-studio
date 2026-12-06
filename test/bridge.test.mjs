@@ -15,7 +15,7 @@ const ready = { hyperframes: true, pythonKokoro: true, cachedModels: true, ffpro
 const input = { topic: 'A small beginning', narration: 'She kept trying.\nThen she found a better way.', voice: 'af_nova', speed: 1.05 };
 
 async function endpoint(t, overrides = {}, options = {}) {
-  const server = createBridge({ ...config, ...options }, { dependencies: async () => ready, ...overrides });
+  const server = createBridge({ ...config, ...options }, { lease: async () => async () => {}, dependencies: async () => ready, ...overrides });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => new Promise(resolve => { server.close(resolve); server.closeAllConnections(); }));

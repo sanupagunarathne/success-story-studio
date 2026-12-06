@@ -1,0 +1,130 @@
+{
+  "status": "completed",
+  "stage": "verified",
+  "error": null,
+  "jobId": "cd883d7b-9500-4b57-bb7c-850c6f176426",
+  "finalMp4": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\video\\cd883d7b-9500-4b57-bb7c-850c6f176426\\project\\acceptance.mp4",
+  "nativeRenderSeconds": 255.1868384,
+  "resourcesFile": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\video\\cd883d7b-9500-4b57-bb7c-850c6f176426\\resources-attempt-1.json",
+  "remainingDiskBytes": 16939716608,
+  "videoBytes": 12925336,
+  "videoSha256": "fd6fc8c96b9ad9c197fdaa66fd406590fd14413ef50e4ed873cc4f808444c0db",
+  "codecs": {
+    "video": "h264",
+    "audio": "aac"
+  },
+  "output": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "r_frame_rate": "30/1",
+        "nb_frames": "1820"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "nb_frames": "2845"
+      }
+    ],
+    "format": {
+      "duration": "60.666667",
+      "size": "12925336"
+    }
+  },
+  "narrationWindows": [
+    {
+      "startSeconds": 0,
+      "correlation": 0.9999665402032257,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 10,
+      "correlation": 0.9999795553250099,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 20,
+      "correlation": 0.99994368489693,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 30,
+      "correlation": 0.9999106542959044,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 40,
+      "correlation": 0.9999834879569695,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 50,
+      "correlation": 0.9998642060781958,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 60,
+      "correlation": 0.9999882065211426,
+      "lagMilliseconds": 0
+    }
+  ],
+  "fullDecodePassed": true,
+  "audioPlacementPassed": true,
+  "blankIntervals": [],
+  "persistedJobStatus": "completed",
+  "persistedJobStage": "verified",
+  "preservedFiles": 790,
+  "unchangedCompositionInputs": 15,
+  "frames": [
+    {
+      "time": 3,
+      "path": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-production-completion\\decoded-frames\\at-3s.png",
+      "sha256": "33a947e4fd38423e9e756c71c2d824474497f6236580605f8f0eb215d6167727"
+    },
+    {
+      "time": 18,
+      "path": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-production-completion\\decoded-frames\\at-18s.png",
+      "sha256": "1fb42a297fba6826e0af05cfad012a1544689f9fbcbdca64ab3b0e173a6b290b"
+    },
+    {
+      "time": 35,
+      "path": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-production-completion\\decoded-frames\\at-35s.png",
+      "sha256": "8fdbc9521d7ef079482269755f83cadfe7b89af4b59f43e97f4e096c30bd577e"
+    },
+    {
+      "time": 56,
+      "path": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-production-completion\\decoded-frames\\at-56s.png",
+      "sha256": "20cb0557f0d03013a2ee434b94570781d242b1dbfd44564133bdd10210a99729"
+    },
+    {
+      "time": 60.417,
+      "path": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-production-completion\\decoded-frames\\at-60.417s.png",
+      "sha256": "9a573af9eece01af7cc3b8c9cab4926b9aba8ef25beeca429b84f882d249c14b"
+    }
+  ],
+  "resources": {
+    "samples": 54,
+    "elapsedSeconds": 262.86845569999997,
+    "cpuModel": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "initialDiskFreeBytes": 20773937152,
+    "logicalArtifactBytes": 29853608,
+    "hostTotalRamBytes": 25459081216,
+    "minimumFreeRamBytes": 6425145344,
+    "peakParentRssBytes": 106000384,
+    "parentCpuMicroseconds": {
+      "user": 1860000,
+      "system": 1281000
+    },
+    "peakWholeGpuMemoryMiB": 1248,
+    "peakWholeGpuUtilization": 39,
+    "measuredProcessRows": 0,
+    "peakNamedProcessRssBytes": null,
+    "caveat": "GPU values are whole-device samples; named process CPU/RAM may include unrelated work. CPU is cumulative process seconds, not isolated whole-system utilization. Logical disk bytes count hard links separately. Peaks between samples may be missed."
+  }
+}

@@ -62,6 +62,7 @@ export const planSchema = {
 export function schemaErrors(value, schema, path = '$') {
   const errors = [];
   const error = message => errors.push(`${path}: ${message}`);
+  if (schema.oneOf && schema.oneOf.filter(option => schemaErrors(value, option, path).length === 0).length !== 1) error('expected exactly one supported variant');
   if ('const' in schema && value !== schema.const) error('incorrect constant');
   if (schema.enum && !schema.enum.includes(value)) error('not an allowed value');
   if (schema.type) {
@@ -75,6 +76,7 @@ export function schemaErrors(value, schema, path = '$') {
     if (schema.maximum !== undefined && value > schema.maximum) error('above maximum');
   }
   if (typeof value === 'string') {
+    if (schema.minLength !== undefined && value.length < schema.minLength) error('text too short');
     if (schema.maxLength !== undefined && value.length > schema.maxLength) error('text too long');
     if (schema.pattern && !new RegExp(schema.pattern).test(value)) error('invalid identifier');
   }

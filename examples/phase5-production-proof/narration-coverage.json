@@ -1,0 +1,155 @@
+[
+  {
+    "index": 1,
+    "cue": "The first prototype looked ready",
+    "firstFrame": 0,
+    "endFrame": 68,
+    "narration": "The first prototype looked ready. ",
+    "charStart": 0,
+    "charEnd": 34
+  },
+  {
+    "index": 2,
+    "cue": "Then the water stopped",
+    "firstFrame": 68,
+    "endFrame": 122,
+    "narration": "Then the water stopped. ",
+    "charStart": 34,
+    "charEnd": 58
+  },
+  {
+    "index": 3,
+    "cue": "In a small community greenhouse",
+    "firstFrame": 122,
+    "endFrame": 293,
+    "narration": "In a small community greenhouse, two friends had built a device to carry water to young plants. ",
+    "charStart": 58,
+    "charEnd": 154
+  },
+  {
+    "index": 4,
+    "cue": "They had spent their evenings",
+    "firstFrame": 293,
+    "endFrame": 454,
+    "narration": "They had spent their evenings adding parts, certain that one more improvement would make it work. ",
+    "charStart": 154,
+    "charEnd": 252
+  },
+  {
+    "index": 5,
+    "cue": "But the plants were still waiting",
+    "firstFrame": 454,
+    "endFrame": 514,
+    "narration": "But the plants were still waiting. ",
+    "charStart": 252,
+    "charEnd": 287
+  },
+  {
+    "index": 6,
+    "cue": "Instead of hiding the failure",
+    "firstFrame": 514,
+    "endFrame": 638,
+    "narration": "Instead of hiding the failure, they opened the machine and watched what happened. ",
+    "charStart": 287,
+    "charEnd": 369
+  },
+  {
+    "index": 7,
+    "cue": "One friend turned the handle slowly",
+    "firstFrame": 638,
+    "endFrame": 712,
+    "narration": "One friend turned the handle slowly. ",
+    "charStart": 369,
+    "charEnd": 406
+  },
+  {
+    "index": 8,
+    "cue": "The other followed the water",
+    "firstFrame": 712,
+    "endFrame": 785,
+    "narration": "The other followed the water along the tube. ",
+    "charStart": 406,
+    "charEnd": 451
+  },
+  {
+    "index": 9,
+    "cue": "Together, they found a connection",
+    "firstFrame": 785,
+    "endFrame": 911,
+    "narration": "Together, they found a connection that slipped whenever the mechanism moved. ",
+    "charStart": 451,
+    "charEnd": 528
+  },
+  {
+    "index": 10,
+    "cue": "Their next version was simpler",
+    "firstFrame": 911,
+    "endFrame": 968,
+    "narration": "Their next version was simpler. ",
+    "charStart": 528,
+    "charEnd": 560
+  },
+  {
+    "index": 11,
+    "cue": "They removed the extra parts",
+    "firstFrame": 968,
+    "endFrame": 1099,
+    "narration": "They removed the extra parts, held the connection steady, and tried again. ",
+    "charStart": 560,
+    "charEnd": 635
+  },
+  {
+    "index": 12,
+    "cue": "This time, water reached the roots",
+    "firstFrame": 1099,
+    "endFrame": 1174,
+    "narration": "This time, water reached the roots. ",
+    "charStart": 635,
+    "charEnd": 671
+  },
+  {
+    "index": 13,
+    "cue": "They kept testing, listening",
+    "firstFrame": 1174,
+    "endFrame": 1286,
+    "narration": "They kept testing, listening, and changing one thing at a time. ",
+    "charStart": 671,
+    "charEnd": 735
+  },
+  {
+    "index": 14,
+    "cue": "Soon, a neighbour joined them",
+    "firstFrame": 1286,
+    "endFrame": 1439,
+    "narration": "Soon, a neighbour joined them, bringing a different question and another pair of hands. ",
+    "charStart": 735,
+    "charEnd": 823
+  },
+  {
+    "index": 15,
+    "cue": "The little device was still imperfect",
+    "firstFrame": 1439,
+    "endFrame": 1582,
+    "narration": "The little device was still imperfect, but now the team understood it. ",
+    "charStart": 823,
+    "charEnd": 894
+  },
+  {
+    "index": 16,
+    "cue": "What began as a machine",
+    "firstFrame": 1582,
+    "endFrame": 1729,
+    "narration": "What began as a machine they wanted to finish became a process they could share. ",
+    "charStart": 894,
+    "charEnd": 975
+  },
+  {
+    "index": 17,
+    "cue": "The most useful thing they built",
+    "firstFrame": 1729,
+    "endFrame": 1820,
+    "narration": "The most useful thing they built was a way to learn together.",
+    "charStart": 975,
+    "charEnd": 1036
+  }
+]

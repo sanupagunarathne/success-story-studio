@@ -1,0 +1,92 @@
+{
+  "result": "blocked-before-render",
+  "diagnosticAttempts": [
+    {
+      "attempt": 1,
+      "elapsedSeconds": 31.017084899999997
+    },
+    {
+      "attempt": 2,
+      "elapsedSeconds": 1.6116367
+    },
+    {
+      "attempt": 3,
+      "elapsedSeconds": 1.8346964
+    }
+  ],
+  "totalDiagnosticSeconds": 34.463418,
+  "maximumDiagnosticAttempts": 3,
+  "maximumDiagnosticSeconds": 300,
+  "narrationAndCompositionInputsUnchanged": true,
+  "integrity": [
+    {
+      "name": "assets/cinematic.js",
+      "sha256": "a3bba7791f9a49f7645ff6aab4664b3b9755f01e02372e8a819a97dcf5c8498b"
+    },
+    {
+      "name": "assets/fonts/barlow-condensed-900.woff2",
+      "sha256": "aa01966de3f608a765a172237a3ffc6161fe4c7e3870b1a904dc6437e54c4e24"
+    },
+    {
+      "name": "assets/fonts/OFL-Barlow.txt",
+      "sha256": "d0ae3d490dbfad0a7e1704a6199e0b9ccd44baae2cf0ecbd7d1b32331fe5813a"
+    },
+    {
+      "name": "assets/gsap.min.js",
+      "sha256": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    {
+      "name": "assets/narration.wav",
+      "sha256": "0c390a7f13ea84268195485c5e9d32f07d92cfa155f7b458637c87356acef7d7"
+    },
+    {
+      "name": "creative-direction.json",
+      "sha256": "4bc1791bd88f5241ddd068b02e497b0892433ffaf380eeaadd14cb6ea2a4a1f8"
+    },
+    {
+      "name": "DESIGN.md",
+      "sha256": "a0795d5092850341cdb8783db6057d1a7770e195d45aad41430912638dc66ade"
+    },
+    {
+      "name": "evidence.json",
+      "sha256": "9002590c1cbe92dc911a28be65be6d6a2729279aa1fa31d5a75494b04f0a600f"
+    },
+    {
+      "name": "hyperframes.json",
+      "sha256": "e75baf9acec85dd4f201be797c88de5b67f387b6794693f86f52df9aa1cd0c8b"
+    },
+    {
+      "name": "index.html",
+      "sha256": "4329390c5b3c6a353e19a5e9029f36299de021d074ccd669f145ce08bc7015ee"
+    },
+    {
+      "name": "meta.json",
+      "sha256": "506b1ed944c1765036f49e96aff5cf290c77c581a5133683a10602854a504004"
+    },
+    {
+      "name": "narration.txt",
+      "sha256": "3f71364eaf7a7b487995e96a4959c5faccf35695246ca35bdb0b0ef2dccc0c92"
+    },
+    {
+      "name": "provenance.json",
+      "sha256": "9cf9c47190ffac8d34afd518c461228dc1928754f71a1e84dbf77c8df39afb27"
+    },
+    {
+      "name": "quality-plan.json",
+      "sha256": "044fdb937bb00cb8ea9122b11d7e6a954d07c0eb913eab73b8b8901f4a04f5d8"
+    },
+    {
+      "name": "resolved-plan.json",
+      "sha256": "fe68faf4931f34eb51a8c2ec77f049e10f921761058cada7620fe8ccba687921"
+    }
+  ],
+  "preservedFiles": 749,
+  "preservedChanged": [],
+  "newProductionJobs": 0,
+  "fullLengthRenderAttempts": 0,
+  "finalMp4": null,
+  "browserVerificationPassed": false,
+  "remainingBlocker": "Undefined sample returned by the existing browser evaluation path; Cannot read properties of undefined (reading 'captions')",
+  "finalFingerprint": "ec638f733eb139af1e88b8a7ebd6e658d4da63ba7970e5e57dae9e49b781c7e1",
+  "newAiRequests": 0
+}

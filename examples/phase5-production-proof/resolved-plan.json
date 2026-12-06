@@ -1,0 +1,1443 @@
+{
+  "schemaVersion": "3.0.0",
+  "catalogVersion": "2.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frameCount": 1820,
+  "duration": 60.666666666666664,
+  "scriptSha256": "3f71364eaf7a7b487995e96a4959c5faccf35695246ca35bdb0b0ef2dccc0c92",
+  "directionSha256": "499339e9f1f2509d84cb87a0fc3a4da68ed1b8d1d3fcccac8f0de67219569b3f",
+  "entities": [
+    {
+      "id": "pump",
+      "kind": "procedural",
+      "purpose": "The persistent prototype water device",
+      "placement": "center",
+      "prominence": "hero",
+      "label": "device",
+      "accent": "blue",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "pump",
+      "x": 540,
+      "y": 1113.6,
+      "scale": 1.6740000000000002,
+      "rotation": 0,
+      "bounds": {
+        "width": 669.6,
+        "height": 803.52
+      },
+      "binding": null,
+      "geometry": {
+        "id": "pump",
+        "meaning": "A small hand-operated prototype water device with separate housing, outlet and crank",
+        "parts": [
+          {
+            "id": "housing",
+            "purpose": "Openable reservoir housing"
+          },
+          {
+            "id": "outlet",
+            "purpose": "Tube carrying water away from the housing"
+          },
+          {
+            "id": "handle",
+            "purpose": "Crank turned by the first friend"
+          }
+        ],
+        "shapes": [
+          {
+            "id": "tank",
+            "part": "housing",
+            "kind": "rect",
+            "values": [
+              -78,
+              -110,
+              156,
+              205
+            ],
+            "commands": [],
+            "fill": "surface",
+            "stroke": "ink",
+            "width": 4
+          },
+          {
+            "id": "lid",
+            "part": "housing",
+            "kind": "rect",
+            "values": [
+              -92,
+              -126,
+              184,
+              20
+            ],
+            "commands": [],
+            "fill": "surface",
+            "stroke": "ink",
+            "width": 4
+          },
+          {
+            "id": "base",
+            "part": "housing",
+            "kind": "rect",
+            "values": [
+              -100,
+              100,
+              200,
+              20
+            ],
+            "commands": [],
+            "fill": "surface",
+            "stroke": "ink",
+            "width": 4
+          },
+          {
+            "id": "shaft",
+            "part": "housing",
+            "kind": "ellipse",
+            "values": [
+              0,
+              0,
+              24,
+              24
+            ],
+            "commands": [],
+            "fill": "surface",
+            "stroke": "ink",
+            "width": 4
+          },
+          {
+            "id": "tube-a",
+            "part": "outlet",
+            "kind": "line",
+            "values": [
+              78,
+              -60,
+              145,
+              -60
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 7
+          },
+          {
+            "id": "tube-b",
+            "part": "outlet",
+            "kind": "line",
+            "values": [
+              145,
+              -60,
+              145,
+              60
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 7
+          },
+          {
+            "id": "tube-c",
+            "part": "outlet",
+            "kind": "line",
+            "values": [
+              145,
+              60,
+              190,
+              60
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 7
+          },
+          {
+            "id": "crank",
+            "part": "handle",
+            "kind": "line",
+            "values": [
+              0,
+              0,
+              -110,
+              110
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "ink",
+            "width": 9
+          },
+          {
+            "id": "grip-mark",
+            "part": "handle",
+            "kind": "ellipse",
+            "values": [
+              -110,
+              110,
+              15,
+              15
+            ],
+            "commands": [],
+            "fill": "accent",
+            "stroke": "ink",
+            "width": 4
+          }
+        ],
+        "anchors": [
+          {
+            "id": "grip",
+            "part": "handle",
+            "x": -110,
+            "y": 110
+          },
+          {
+            "id": "outlet-anchor",
+            "part": "outlet",
+            "x": 190,
+            "y": 60
+          }
+        ]
+      },
+      "operatedPart": "handle"
+    },
+    {
+      "id": "seedlings",
+      "kind": "procedural",
+      "purpose": "The narrated young plants and roots waiting for water",
+      "placement": "lower-right",
+      "prominence": "supporting",
+      "label": "young plants",
+      "accent": "green",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "seedlings",
+      "x": 799.2,
+      "y": 1478.4,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 345.6,
+        "height": 414.72
+      },
+      "binding": null,
+      "geometry": {
+        "id": "seedlings",
+        "meaning": "Two young plants rooted in a shared planter",
+        "parts": [
+          {
+            "id": "planter",
+            "purpose": "Soil and visible roots"
+          },
+          {
+            "id": "leaves",
+            "purpose": "Young stems and leaves"
+          }
+        ],
+        "shapes": [
+          {
+            "id": "pot",
+            "part": "planter",
+            "kind": "polygon",
+            "values": [
+              -145,
+              35,
+              145,
+              35,
+              120,
+              145,
+              -120,
+              145
+            ],
+            "commands": [],
+            "fill": "surface",
+            "stroke": "ink",
+            "width": 4
+          },
+          {
+            "id": "soil",
+            "part": "planter",
+            "kind": "line",
+            "values": [
+              -140,
+              48,
+              140,
+              48
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "ink",
+            "width": 5
+          },
+          {
+            "id": "root-a",
+            "part": "planter",
+            "kind": "line",
+            "values": [
+              -55,
+              42,
+              -80,
+              105
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 4
+          },
+          {
+            "id": "root-b",
+            "part": "planter",
+            "kind": "line",
+            "values": [
+              45,
+              42,
+              70,
+              112
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 4
+          },
+          {
+            "id": "stem-a",
+            "part": "leaves",
+            "kind": "line",
+            "values": [
+              -55,
+              40,
+              -55,
+              -110
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 6
+          },
+          {
+            "id": "stem-b",
+            "part": "leaves",
+            "kind": "line",
+            "values": [
+              45,
+              40,
+              45,
+              -135
+            ],
+            "commands": [],
+            "fill": "none",
+            "stroke": "accent",
+            "width": 6
+          },
+          {
+            "id": "leaf-a",
+            "part": "leaves",
+            "kind": "ellipse",
+            "values": [
+              -85,
+              -70,
+              32,
+              16
+            ],
+            "commands": [],
+            "fill": "accent",
+            "stroke": "accent",
+            "width": 4
+          },
+          {
+            "id": "leaf-b",
+            "part": "leaves",
+            "kind": "ellipse",
+            "values": [
+              -25,
+              -95,
+              32,
+              16
+            ],
+            "commands": [],
+            "fill": "accent",
+            "stroke": "accent",
+            "width": 4
+          },
+          {
+            "id": "leaf-c",
+            "part": "leaves",
+            "kind": "ellipse",
+            "values": [
+              12,
+              -105,
+              32,
+              16
+            ],
+            "commands": [],
+            "fill": "accent",
+            "stroke": "accent",
+            "width": 4
+          },
+          {
+            "id": "leaf-d",
+            "part": "leaves",
+            "kind": "ellipse",
+            "values": [
+              78,
+              -65,
+              32,
+              16
+            ],
+            "commands": [],
+            "fill": "accent",
+            "stroke": "accent",
+            "width": 4
+          }
+        ],
+        "anchors": []
+      }
+    },
+    {
+      "id": "friend-one",
+      "kind": "actor",
+      "purpose": "The first friend who turns the handle",
+      "placement": "left",
+      "prominence": "supporting",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "",
+      "x": 259.2,
+      "y": 1341.7344,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 186.62400000000002,
+        "height": 345.6
+      },
+      "binding": null,
+      "contacts": [
+        {
+          "target": "pump",
+          "kind": "procedural",
+          "anchor": {
+            "id": "grip",
+            "part": "handle",
+            "x": -110,
+            "y": 110
+          },
+          "at": 21.406666666666666,
+          "until": 22.985333333333333
+        }
+      ]
+    },
+    {
+      "id": "friend-two",
+      "kind": "actor",
+      "purpose": "The other friend who observes the water route",
+      "placement": "right",
+      "prominence": "supporting",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "",
+      "x": 820.8,
+      "y": 1341.7344,
+      "scale": 0.8640000000000001,
+      "rotation": 0,
+      "bounds": {
+        "width": 186.62400000000002,
+        "height": 345.6
+      },
+      "binding": null
+    },
+    {
+      "id": "neighbour",
+      "kind": "actor",
+      "purpose": "The neighbour who joins the existing team",
+      "placement": "right",
+      "prominence": "small",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "",
+      "x": 820.8,
+      "y": 1395.3132,
+      "scale": 0.567,
+      "rotation": 0,
+      "bounds": {
+        "width": 122.472,
+        "height": 226.79999999999998
+      },
+      "binding": null
+    }
+  ],
+  "beats": [
+    {
+      "cue": "The first prototype looked ready",
+      "meaning": "Establish the complete prototype before the interruption",
+      "focus": [
+        "pump"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "looked ready",
+      "camera": "detail",
+      "intensity": 0.62,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 0,
+      "timingQuality": "matched",
+      "endFrame": 68
+    },
+    {
+      "cue": "Then the water stopped",
+      "meaning": "Let the motionless outlet register the failure; do not depict flowing water",
+      "focus": [
+        "pump"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "the water stopped",
+      "camera": "hold",
+      "intensity": 0.25,
+      "negativeSpaceReason": "The story explicitly stops the water; stillness is the failure signal.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 68,
+      "timingQuality": "matched",
+      "endFrame": 122
+    },
+    {
+      "cue": "In a small community greenhouse",
+      "meaning": "Reveal the two friends and the plants their device is intended to water",
+      "focus": [
+        "pump",
+        "seedlings",
+        "friend-one",
+        "friend-two"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "seedlings",
+            "friend-one",
+            "friend-two"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "two friends",
+      "camera": "establish",
+      "intensity": 0.5,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 122,
+      "timingQuality": "matched",
+      "endFrame": 293
+    },
+    {
+      "cue": "They had spent their evenings",
+      "meaning": "Stay with the completed device while narration recalls their previous effort; do not reenact invented extra mechanisms",
+      "focus": [
+        "pump",
+        "friend-one",
+        "friend-two"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "hold",
+      "intensity": 0.47,
+      "negativeSpaceReason": "Retrospective effort is narrated over the persistent existing prototype.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 293,
+      "timingQuality": "matched",
+      "endFrame": 454
+    },
+    {
+      "cue": "But the plants were still waiting",
+      "meaning": "Focus on the unchanged young plants and absent supply",
+      "focus": [
+        "seedlings"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "seedlings"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "still waiting",
+      "camera": "detail",
+      "intensity": 0.24,
+      "negativeSpaceReason": "The plants are explicitly still waiting; no growth or rescue is invented.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 454,
+      "timingQuality": "matched",
+      "endFrame": 514
+    },
+    {
+      "cue": "Instead of hiding the failure",
+      "meaning": "Use an illustrative exploded inspection view for opening and watching the mechanism",
+      "focus": [
+        "pump"
+      ],
+      "operations": [
+        {
+          "verb": "disassemble",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "watched what happened",
+      "camera": "reveal",
+      "intensity": 0.5,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 514,
+      "timingQuality": "matched",
+      "endFrame": 638
+    },
+    {
+      "cue": "One friend turned the handle slowly",
+      "meaning": "Return the inspection parts to their common assembly and turn the existing crank with anchored hands",
+      "focus": [
+        "pump",
+        "friend-one"
+      ],
+      "operations": [
+        {
+          "verb": "assemble",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        },
+        {
+          "verb": "operate",
+          "subjects": [
+            "friend-one"
+          ],
+          "target": "pump"
+        }
+      ],
+      "caption": "",
+      "camera": "establish",
+      "intensity": 0.55,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 638,
+      "timingQuality": "matched",
+      "endFrame": 712
+    },
+    {
+      "cue": "The other followed the water",
+      "meaning": "Trace the narrated tube route with a clearly illustrative flow connector",
+      "focus": [
+        "pump",
+        "seedlings",
+        "friend-two"
+      ],
+      "operations": [
+        {
+          "verb": "connect",
+          "subjects": [
+            "pump"
+          ],
+          "target": "seedlings"
+        }
+      ],
+      "caption": "along the tube",
+      "camera": "reveal",
+      "intensity": 0.5,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 712,
+      "timingQuality": "matched",
+      "endFrame": 785
+    },
+    {
+      "cue": "Together, they found a connection",
+      "meaning": "Hold the discovered physical relationship without inventing the exact slipping geometry",
+      "focus": [
+        "pump",
+        "friend-one",
+        "friend-two"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "a connection that slipped",
+      "camera": "establish",
+      "intensity": 0.38,
+      "negativeSpaceReason": "The supported diagram identifies the connection; no arbitrary joint failure is animated.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 785,
+      "timingQuality": "matched",
+      "endFrame": 911
+    },
+    {
+      "cue": "Their next version was simpler",
+      "meaning": "Emphasise the same prototype while narration describes simplification; no unrelated transformation",
+      "focus": [
+        "pump"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "simpler",
+      "camera": "detail",
+      "intensity": 0.48,
+      "negativeSpaceReason": "Exact part removal is not supported; retain the device without inventing a new design.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 911,
+      "timingQuality": "matched",
+      "endFrame": 968
+    },
+    {
+      "cue": "They removed the extra parts",
+      "meaning": "Stay with the friend and the same device during the narrated next trial",
+      "focus": [
+        "pump",
+        "friend-one"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "tried again",
+      "camera": "establish",
+      "intensity": 0.6,
+      "negativeSpaceReason": "A further crank rotation exceeds the supported reach; the next trial is narrated over the same device.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 968,
+      "timingQuality": "matched",
+      "endFrame": 1099
+    },
+    {
+      "cue": "This time, water reached the roots",
+      "meaning": "Send a second tracer along the established route to the existing rooted plants",
+      "focus": [
+        "pump",
+        "seedlings"
+      ],
+      "operations": [
+        {
+          "verb": "transfer",
+          "subjects": [
+            "pump"
+          ],
+          "target": "seedlings"
+        }
+      ],
+      "caption": "water reached the roots",
+      "camera": "reveal",
+      "intensity": 0.78,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1099,
+      "timingQuality": "matched",
+      "endFrame": 1174
+    },
+    {
+      "cue": "They kept testing, listening",
+      "meaning": "Keep the device and both friends visible during their continued patient testing",
+      "focus": [
+        "pump",
+        "friend-one",
+        "friend-two"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "establish",
+      "intensity": 0.56,
+      "negativeSpaceReason": "Continued observation is intentional; no additional successful outcome is asserted.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1174,
+      "timingQuality": "matched",
+      "endFrame": 1286
+    },
+    {
+      "cue": "Soon, a neighbour joined them",
+      "meaning": "Introduce the explicitly narrated neighbour and walk toward the already established device",
+      "focus": [
+        "pump",
+        "friend-one",
+        "friend-two",
+        "neighbour"
+      ],
+      "operations": [
+        {
+          "verb": "introduce",
+          "subjects": [
+            "neighbour"
+          ],
+          "target": ""
+        },
+        {
+          "verb": "approach",
+          "subjects": [
+            "neighbour"
+          ],
+          "target": "pump"
+        }
+      ],
+      "caption": "a neighbour joined them",
+      "camera": "follow",
+      "intensity": 0.65,
+      "negativeSpaceReason": "",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1286,
+      "timingQuality": "matched",
+      "endFrame": 1439
+    },
+    {
+      "cue": "The little device was still imperfect",
+      "meaning": "Return attention to the imperfect device within the group",
+      "focus": [
+        "pump",
+        "friend-one",
+        "friend-two",
+        "neighbour"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "still imperfect",
+      "camera": "hold",
+      "intensity": 0.45,
+      "negativeSpaceReason": "The device remains imperfect; do not add a victory glow or imply a commercial product.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1439,
+      "timingQuality": "matched",
+      "endFrame": 1582
+    },
+    {
+      "cue": "What began as a machine",
+      "meaning": "Hold the shared arrangement while the narration reframes the goal as a process",
+      "focus": [
+        "pump",
+        "seedlings",
+        "friend-one",
+        "friend-two",
+        "neighbour"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "a process they could share",
+      "camera": "reveal",
+      "intensity": 0.56,
+      "negativeSpaceReason": "The ending concerns understanding and sharing, not another machine modification.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1582,
+      "timingQuality": "matched",
+      "endFrame": 1729
+    },
+    {
+      "cue": "The most useful thing they built",
+      "meaning": "End with the original team, neighbour, device and plants still present",
+      "focus": [
+        "pump",
+        "seedlings",
+        "friend-one",
+        "friend-two",
+        "neighbour"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "pump"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "a way to learn together",
+      "camera": "hold",
+      "intensity": 0.52,
+      "negativeSpaceReason": "Final reflection deliberately preserves the shared scene.",
+      "continuity": "continue",
+      "sceneId": "greenhouse",
+      "environment": "studio",
+      "anchor": "",
+      "startFrame": 1729,
+      "timingQuality": "matched",
+      "endFrame": 1820
+    }
+  ],
+  "tracks": [
+    {
+      "entityId": "pump",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 0.14,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "seedlings",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 4.206666666666666,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "friend-one",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 4.206666666666666,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "friend-two",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 4.206666666666666,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "pump",
+      "from": {
+        "assembly": 1
+      },
+      "to": {
+        "assembly": 0
+      },
+      "at": 17.273333333333333,
+      "duration": 1.7,
+      "ease": "power2.inOut",
+      "reason": "Use an illustrative exploded inspection view for opening and watching the mechanism"
+    },
+    {
+      "entityId": "pump",
+      "from": {
+        "assembly": 0
+      },
+      "to": {
+        "assembly": 1
+      },
+      "at": 21.406666666666666,
+      "duration": 1.5786666666666669,
+      "ease": "power3.out",
+      "reason": "Return the inspection parts to their common assembly and turn the existing crank with anchored hands"
+    },
+    {
+      "entityId": "pump",
+      "from": {
+        "partTurn": 0
+      },
+      "to": {
+        "partTurn": 30
+      },
+      "at": 21.406666666666666,
+      "duration": 1.5786666666666669,
+      "ease": "sine.inOut",
+      "reason": "Return the inspection parts to their common assembly and turn the existing crank with anchored hands"
+    },
+    {
+      "entityId": "neighbour",
+      "from": {
+        "opacity": 0
+      },
+      "to": {
+        "opacity": 1
+      },
+      "at": 43.00666666666667,
+      "duration": 0.65,
+      "ease": "sine.out",
+      "reason": "Introduce a meaningful entity"
+    },
+    {
+      "entityId": "neighbour",
+      "from": {
+        "x": 820.8
+      },
+      "to": {
+        "x": 756
+      },
+      "at": 43.00666666666667,
+      "duration": 1.4,
+      "ease": "none",
+      "reason": "Introduce the explicitly narrated neighbour and walk toward the already established device"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "pump--seedlings",
+      "from": "pump",
+      "to": "seedlings",
+      "accent": "blue",
+      "start": 23.873333333333335,
+      "duration": 1.5573333333333332,
+      "transfers": [
+        {
+          "at": 24.418400000000002,
+          "duration": 1.1
+        },
+        {
+          "at": 36.973333333333336,
+          "duration": 1.6
+        }
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 0.14,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "Establish the complete prototype before the interruption"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 2.4066666666666667,
+      "duration": 1.4400000000000002,
+      "mode": "hold",
+      "reason": "Let the motionless outlet register the failure; do not depict flowing water"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 4.206666666666666,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Reveal the two friends and the plants their device is intended to water"
+    },
+    {
+      "from": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "to": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 9.906666666666668,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "Stay with the completed device while narration recalls their previous effort; do not reenact invented extra mechanisms"
+    },
+    {
+      "from": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "to": {
+        "x": -902.9999999999993,
+        "y": -1498.133333333332,
+        "zoom": 1.8055555555555547
+      },
+      "at": 15.273333333333333,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "Focus on the unchanged young plants and absent supply"
+    },
+    {
+      "from": {
+        "x": -902.9999999999993,
+        "y": -1498.133333333332,
+        "zoom": 1.8055555555555547
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 17.273333333333333,
+      "duration": 1.5,
+      "mode": "reveal",
+      "reason": "Use an illustrative exploded inspection view for opening and watching the mechanism"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 55.09161290322578,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 21.406666666666666,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Return the inspection parts to their common assembly and turn the existing crank with anchored hands"
+    },
+    {
+      "from": {
+        "x": 55.09161290322578,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 87.45391818629872,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 23.873333333333335,
+      "duration": 1.5,
+      "mode": "reveal",
+      "reason": "Trace the narrated tube route with a clearly illustrative flow connector"
+    },
+    {
+      "from": {
+        "x": 87.45391818629872,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 26.30666666666667,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Hold the discovered physical relationship without inventing the exact slipping geometry"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 30.506666666666668,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "Emphasise the same prototype while narration describes simplification; no unrelated transformation"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 55.09161290322578,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 32.406666666666666,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Stay with the friend and the same device during the narrated next trial"
+    },
+    {
+      "from": {
+        "x": 55.09161290322578,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 87.45391818629872,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 36.77333333333333,
+      "duration": 1.5,
+      "mode": "reveal",
+      "reason": "Send a second tracer along the established route to the existing rooted plants"
+    },
+    {
+      "from": {
+        "x": 87.45391818629872,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 39.27333333333333,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "Keep the device and both friends visible during their continued patient testing"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 43.00666666666667,
+      "duration": 1.4,
+      "mode": "hold",
+      "reason": "Introduce the explicitly narrated neighbour and walk toward the already established device",
+      "ease": "none"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "at": 48.10666666666667,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "Return attention to the imperfect device within the group"
+    },
+    {
+      "from": {
+        "x": 36.77419354838702,
+        "y": 133.436559139785,
+        "zoom": 0.9318996415770611
+      },
+      "to": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 52.873333333333335,
+      "duration": 1.5,
+      "mode": "reveal",
+      "reason": "Hold the shared arrangement while the narration reframes the goal as a process"
+    },
+    {
+      "from": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "to": {
+        "x": 102.56646623952696,
+        "y": 249.50064070970927,
+        "zoom": 0.7688516510596352
+      },
+      "at": 57.77333333333333,
+      "duration": 1.5,
+      "mode": "hold",
+      "reason": "End with the original team, neighbour, device and plants still present"
+    }
+  ],
+  "inspection": {
+    "errors": [],
+    "warnings": [
+      {
+        "category": "resolved",
+        "code": "CAMERA_ALREADY_FRAMED",
+        "cue": "Their next version was simpler",
+        "requested": "detail",
+        "resolved": "hold"
+      },
+      {
+        "category": "resolved",
+        "code": "CAMERA_ALREADY_FRAMED",
+        "cue": "Soon, a neighbour joined them",
+        "requested": "follow",
+        "resolved": "hold"
+      }
+    ],
+    "capabilityGaps": []
+  },
+  "locomotion": [
+    {
+      "entityId": "neighbour",
+      "kind": "walk",
+      "at": 43.00666666666667,
+      "duration": 1.4,
+      "from": {
+        "x": 820.8,
+        "y": 1395.3132
+      },
+      "to": {
+        "x": 756,
+        "y": 1395.3132
+      },
+      "scale": 0.567
+    }
+  ],
+  "environments": [
+    {
+      "at": 0,
+      "duration": 1.2,
+      "kind": "studio",
+      "anchor": "",
+      "intensity": 0.62
+    }
+  ],
+  "review": {
+    "publicationReady": false,
+    "editorialReviewRequired": true,
+    "claimsVerified": false
+  }
+}

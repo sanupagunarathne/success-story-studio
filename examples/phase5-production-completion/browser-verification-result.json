@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "samples": 99,
+  "expectedSamples": 99,
+  "seekStable": true,
+  "transitions": [],
+  "errors": []
+}

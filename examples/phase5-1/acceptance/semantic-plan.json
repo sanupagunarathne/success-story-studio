@@ -1,0 +1,441 @@
+{
+  "schemaVersion": "2.1.0",
+  "global": {
+    "concept": "Problem-solving through observation and iterative design",
+    "approach": "Visual storytelling focusing on subtle shifts in perspective and emotional arc",
+    "emotionalProgression": "Initial frustration and confusion, transitioning to focused curiosity and eventual collaborative discovery",
+    "visualIdentity": "Minimalist, slightly desaturated color palette with emphasis on grey and white, highlighting the workshop's industrial aesthetic",
+    "colourUsage": [
+      {
+        "colour": "grey",
+        "meaning": "Neutrality, the workshop environment"
+      },
+      {
+        "colour": "white",
+        "meaning": "Light, representing the lamp's function"
+      },
+      {
+        "colour": "blue",
+        "meaning": "Focus, the direction of the light"
+      },
+      {
+        "colour": "red",
+        "meaning": "Urgency, the initial problem"
+      },
+      {
+        "colour": "green",
+        "meaning": "Growth, the iterative design process"
+      },
+      {
+        "colour": "gold",
+        "meaning": "Insight, the moment of realization"
+      }
+    ],
+    "entities": [
+      {
+        "id": "team",
+        "kind": "actor",
+        "label": "The",
+        "purpose": "To represent the designers",
+        "placement": "center",
+        "prominence": "supporting",
+        "depth": "midground",
+        "treatment": "solid",
+        "accent": "grey",
+        "representation": "literal",
+        "claimIds": [
+          "fiction"
+        ]
+      },
+      {
+        "id": "lamp",
+        "kind": "lamp",
+        "label": "lamp",
+        "purpose": "The central object of the narrative",
+        "placement": "right",
+        "prominence": "hero",
+        "depth": "foreground",
+        "treatment": "solid",
+        "accent": "white",
+        "representation": "literal",
+        "claimIds": [
+          "fiction"
+        ]
+      }
+    ],
+    "environments": [
+      {
+        "id": "workshop",
+        "kind": "workshop",
+        "purpose": "The setting for the story"
+      },
+      {
+        "id": "stage",
+        "kind": "conceptual",
+        "purpose": "To represent the design process"
+      }
+    ],
+    "metaphors": [],
+    "continuityRequirements": [
+      "Focus on the lamp's movement and the team's interaction",
+      "Maintain a sense of quiet contemplation and gradual discovery",
+      "Emphasize the shift in perspective through camera angles"
+    ],
+    "opening": "The lamp was bright, but the work beneath it was still hard to see.",
+    "closing": "Its light fell on another unfinished idea.",
+    "unsupported": []
+  },
+  "beats": [
+    {
+      "meaning": "The lamp was bright, but the work beneath it was still hard to see.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "illuminate",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "The lamp was bright",
+      "camera": "detail",
+      "intensity": 0.7,
+      "continuity": "continue",
+      "negativeSpaceReason": "Emphasis on the obscured workspace.",
+      "firstUnit": "beat-1",
+      "lastUnit": "beat-3",
+      "environmentId": "workshop",
+      "supporting": [
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "continue",
+        "anchor": "lamp",
+        "purpose": "Establish the initial problem visually."
+      }
+    },
+    {
+      "meaning": "The lamp became awkward, and its light fell across an empty corner.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "Instead, the lamp became",
+      "camera": "detail",
+      "intensity": 0.7,
+      "continuity": "match",
+      "negativeSpaceReason": "Highlighting the lamp's misplacement.",
+      "firstUnit": "beat-4",
+      "lastUnit": "beat-6",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "match",
+        "anchor": "lamp",
+        "purpose": "Establish the lamp's initial problem."
+      }
+    },
+    {
+      "meaning": "The person moved the unfinished lamp closer to the work and turned its head.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "assemble",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "The person moved the",
+      "camera": "detail",
+      "intensity": 0.7,
+      "continuity": "continue",
+      "negativeSpaceReason": "Empty",
+      "firstUnit": "beat-7",
+      "lastUnit": "beat-8",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "continue",
+        "anchor": "lamp",
+        "purpose": "To establish the lamp's deliberate positioning."
+      }
+    },
+    {
+      "meaning": "The team took the lamp apart and rebuilt it around that simple observation.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "disassemble",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "detail",
+      "intensity": 0.7,
+      "continuity": "match",
+      "negativeSpaceReason": "Emphasis on the meticulous process.",
+      "firstUnit": "beat-9",
+      "lastUnit": "beat-9",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp",
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "match",
+        "anchor": "lamp",
+        "purpose": "To visually represent the iterative process of rebuilding the lamp."
+      }
+    },
+    {
+      "meaning": "They tested the new shape, adjusted it, and asked someone else to try.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "detail",
+      "intensity": 0.7,
+      "continuity": "match",
+      "negativeSpaceReason": "Focus on the lamp's adjustment.",
+      "firstUnit": "beat-10",
+      "lastUnit": "beat-11",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp",
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "match",
+        "anchor": "lamp",
+        "purpose": "To capture the team's iterative process."
+      }
+    },
+    {
+      "meaning": "Their neighbours began sharing suggestions, and the design kept changing.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "follow",
+      "intensity": 0.7,
+      "continuity": "match",
+      "negativeSpaceReason": "Allowing the visual to respond to the shifting design.",
+      "firstUnit": "beat-12",
+      "lastUnit": "beat-12",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp",
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "match",
+        "anchor": "lamp",
+        "purpose": "Visually represent the evolving design based on external input."
+      }
+    },
+    {
+      "meaning": "The lamp was still a work in progress, but it had become useful.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "transform",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "detail",
+      "intensity": 0.6,
+      "continuity": "continue",
+      "negativeSpaceReason": "Emphasis on the lamp's form and function.",
+      "firstUnit": "beat-13",
+      "lastUnit": "beat-13",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "continue",
+        "anchor": "lamp",
+        "purpose": "To highlight the lamp's evolving utility."
+      }
+    },
+    {
+      "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "hold",
+          "subjects": [
+            "lamp"
+          ],
+          "target": ""
+        }
+      ],
+      "caption": "",
+      "camera": "hold",
+      "intensity": 0.7,
+      "continuity": "match",
+      "negativeSpaceReason": "minimal",
+      "firstUnit": "beat-14",
+      "lastUnit": "beat-14",
+      "environmentId": "workshop",
+      "supporting": [
+        "lamp",
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [],
+      "sourceIds": [],
+      "transition": {
+        "kind": "match",
+        "anchor": "lamp",
+        "purpose": "emphasize the lamp's central role"
+      }
+    },
+    {
+      "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+      "focus": [
+        "lamp"
+      ],
+      "operations": [
+        {
+          "verb": "connect",
+          "subjects": [
+            "lamp"
+          ],
+          "target": "team"
+        }
+      ],
+      "caption": "",
+      "camera": "establish",
+      "intensity": 0.7,
+      "continuity": "continue",
+      "negativeSpaceReason": "",
+      "firstUnit": "beat-15",
+      "lastUnit": "beat-15",
+      "environmentId": "workshop",
+      "supporting": [
+        "team"
+      ],
+      "lighting": "white",
+      "representation": "narration-literal",
+      "claimIds": [
+        "fiction"
+      ],
+      "sourceIds": [
+        "author"
+      ],
+      "transition": {
+        "kind": "continue",
+        "anchor": "lamp",
+        "purpose": "Establish the lamp's central role and the team's focused observation."
+      }
+    }
+  ]
+}

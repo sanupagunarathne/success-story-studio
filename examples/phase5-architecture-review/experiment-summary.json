@@ -1,0 +1,34 @@
+{
+  "startUtc": "2026-12-06T08:35:36.808Z",
+  "endUtc": "2026-12-06T08:36:07.755Z",
+  "elapsedSeconds": 30.947264300000004,
+  "deadlineSeconds": 300,
+  "requests": 1,
+  "maximumRequests": 6,
+  "repairs": 0,
+  "failure": "Cannot read properties of undefined (reading 'text')",
+  "results": [
+    {
+      "id": "1-physical-current",
+      "caseId": "physical",
+      "approach": "current",
+      "status": "failed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 30.7594603,
+        "loadSeconds": 8.8474172,
+        "promptTokens": 1910,
+        "outputTokens": 224,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "error": "Cannot read properties of undefined (reading 'text')",
+      "wallSeconds": 30.7876849
+    }
+  ],
+  "totals": {
+    "modelSeconds": 30.7594603,
+    "promptTokens": 1910,
+    "outputTokens": 224
+  }
+}

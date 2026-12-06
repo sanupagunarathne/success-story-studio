@@ -1,0 +1,342 @@
+{
+  "pump": {
+    "id": "pump",
+    "meaning": "A small hand-operated prototype water device with separate housing, outlet and crank",
+    "parts": [
+      {
+        "id": "housing",
+        "purpose": "Openable reservoir housing"
+      },
+      {
+        "id": "outlet",
+        "purpose": "Tube carrying water away from the housing"
+      },
+      {
+        "id": "handle",
+        "purpose": "Crank turned by the first friend"
+      }
+    ],
+    "shapes": [
+      {
+        "id": "tank",
+        "part": "housing",
+        "kind": "rect",
+        "values": [
+          -78,
+          -110,
+          156,
+          205
+        ],
+        "commands": [],
+        "fill": "surface",
+        "stroke": "ink",
+        "width": 4
+      },
+      {
+        "id": "lid",
+        "part": "housing",
+        "kind": "rect",
+        "values": [
+          -92,
+          -126,
+          184,
+          20
+        ],
+        "commands": [],
+        "fill": "surface",
+        "stroke": "ink",
+        "width": 4
+      },
+      {
+        "id": "base",
+        "part": "housing",
+        "kind": "rect",
+        "values": [
+          -100,
+          100,
+          200,
+          20
+        ],
+        "commands": [],
+        "fill": "surface",
+        "stroke": "ink",
+        "width": 4
+      },
+      {
+        "id": "shaft",
+        "part": "housing",
+        "kind": "ellipse",
+        "values": [
+          0,
+          0,
+          24,
+          24
+        ],
+        "commands": [],
+        "fill": "surface",
+        "stroke": "ink",
+        "width": 4
+      },
+      {
+        "id": "tube-a",
+        "part": "outlet",
+        "kind": "line",
+        "values": [
+          78,
+          -60,
+          145,
+          -60
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 7
+      },
+      {
+        "id": "tube-b",
+        "part": "outlet",
+        "kind": "line",
+        "values": [
+          145,
+          -60,
+          145,
+          60
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 7
+      },
+      {
+        "id": "tube-c",
+        "part": "outlet",
+        "kind": "line",
+        "values": [
+          145,
+          60,
+          190,
+          60
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 7
+      },
+      {
+        "id": "crank",
+        "part": "handle",
+        "kind": "line",
+        "values": [
+          0,
+          0,
+          -110,
+          110
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "ink",
+        "width": 9
+      },
+      {
+        "id": "grip-mark",
+        "part": "handle",
+        "kind": "ellipse",
+        "values": [
+          -110,
+          110,
+          15,
+          15
+        ],
+        "commands": [],
+        "fill": "accent",
+        "stroke": "ink",
+        "width": 4
+      }
+    ],
+    "anchors": [
+      {
+        "id": "grip",
+        "part": "handle",
+        "x": -110,
+        "y": 110
+      },
+      {
+        "id": "outlet-anchor",
+        "part": "outlet",
+        "x": 190,
+        "y": 60
+      }
+    ]
+  },
+  "seedlings": {
+    "id": "seedlings",
+    "meaning": "Two young plants rooted in a shared planter",
+    "parts": [
+      {
+        "id": "planter",
+        "purpose": "Soil and visible roots"
+      },
+      {
+        "id": "leaves",
+        "purpose": "Young stems and leaves"
+      }
+    ],
+    "shapes": [
+      {
+        "id": "pot",
+        "part": "planter",
+        "kind": "polygon",
+        "values": [
+          -145,
+          35,
+          145,
+          35,
+          120,
+          145,
+          -120,
+          145
+        ],
+        "commands": [],
+        "fill": "surface",
+        "stroke": "ink",
+        "width": 4
+      },
+      {
+        "id": "soil",
+        "part": "planter",
+        "kind": "line",
+        "values": [
+          -140,
+          48,
+          140,
+          48
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "ink",
+        "width": 5
+      },
+      {
+        "id": "root-a",
+        "part": "planter",
+        "kind": "line",
+        "values": [
+          -55,
+          42,
+          -80,
+          105
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 4
+      },
+      {
+        "id": "root-b",
+        "part": "planter",
+        "kind": "line",
+        "values": [
+          45,
+          42,
+          70,
+          112
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 4
+      },
+      {
+        "id": "stem-a",
+        "part": "leaves",
+        "kind": "line",
+        "values": [
+          -55,
+          40,
+          -55,
+          -110
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 6
+      },
+      {
+        "id": "stem-b",
+        "part": "leaves",
+        "kind": "line",
+        "values": [
+          45,
+          40,
+          45,
+          -135
+        ],
+        "commands": [],
+        "fill": "none",
+        "stroke": "accent",
+        "width": 6
+      },
+      {
+        "id": "leaf-a",
+        "part": "leaves",
+        "kind": "ellipse",
+        "values": [
+          -85,
+          -70,
+          32,
+          16
+        ],
+        "commands": [],
+        "fill": "accent",
+        "stroke": "accent",
+        "width": 4
+      },
+      {
+        "id": "leaf-b",
+        "part": "leaves",
+        "kind": "ellipse",
+        "values": [
+          -25,
+          -95,
+          32,
+          16
+        ],
+        "commands": [],
+        "fill": "accent",
+        "stroke": "accent",
+        "width": 4
+      },
+      {
+        "id": "leaf-c",
+        "part": "leaves",
+        "kind": "ellipse",
+        "values": [
+          12,
+          -105,
+          32,
+          16
+        ],
+        "commands": [],
+        "fill": "accent",
+        "stroke": "accent",
+        "width": 4
+      },
+      {
+        "id": "leaf-d",
+        "part": "leaves",
+        "kind": "ellipse",
+        "values": [
+          78,
+          -65,
+          32,
+          16
+        ],
+        "commands": [],
+        "fill": "accent",
+        "stroke": "accent",
+        "width": 4
+      }
+    ],
+    "anchors": []
+  }
+}

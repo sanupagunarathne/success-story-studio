@@ -1,0 +1,195 @@
+{
+  "endUtc": "2026-12-06T09:55:50.825Z",
+  "inferenceElapsedSeconds": 92.9451083,
+  "elapsedIncludingUnloadSeconds": 92.9949715,
+  "deadlineSeconds": 300,
+  "requests": 6,
+  "plannedRequests": 6,
+  "repairs": 0,
+  "harnessFailure": null,
+  "results": [
+    {
+      "id": "1-physical-current",
+      "caseId": "physical",
+      "approach": "current",
+      "requestSha256": "98401c2e953fe6df1290be60e137b1ad7056907e1ffdf80f26d3ccc12ac90576",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 31.5786122,
+        "loadSeconds": 12.7836586,
+        "promptEvalSeconds": 2.173575,
+        "outputEvalSeconds": 16.579192,
+        "promptTokens": 1908,
+        "outputTokens": 224,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "referenceErrors": [],
+      "staticInspection": {
+        "errors": [],
+        "warnings": [],
+        "capabilityGaps": []
+      },
+      "loweredAfterReferenceValidation": true,
+      "wallSeconds": 31.6227646
+    },
+    {
+      "id": "2-physical-concept",
+      "caseId": "physical",
+      "approach": "concept",
+      "requestSha256": "801fa467efbc4a2bb41c8d0da443d5158ebfa7815e47d664c7a03220b5b00c8b",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 9.3273912,
+        "loadSeconds": 0.0193228,
+        "promptEvalSeconds": 0.588953,
+        "outputEvalSeconds": 8.645686,
+        "promptTokens": 390,
+        "outputTokens": 137,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "subjectQuoteChecks": [
+        {
+          "name": "the person",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "the unfinished lamp",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "its head",
+          "quoteIsSupplied": true
+        }
+      ],
+      "wallSeconds": 9.447713099999998
+    },
+    {
+      "id": "3-collaboration-concept",
+      "caseId": "collaboration",
+      "approach": "concept",
+      "requestSha256": "67bb058932cdf2728b7748d1178dd06e3627db05147e75f71f2cff9ca1646d00",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 9.6612105,
+        "loadSeconds": 0.0556312,
+        "promptEvalSeconds": 0.652102,
+        "outputEvalSeconds": 8.91618,
+        "promptTokens": 406,
+        "outputTokens": 134,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "subjectQuoteChecks": [
+        {
+          "name": "Their neighbours",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "the design",
+          "quoteIsSupplied": true
+        }
+      ],
+      "wallSeconds": 9.711758800000004
+    },
+    {
+      "id": "4-collaboration-current",
+      "caseId": "collaboration",
+      "approach": "current",
+      "requestSha256": "59bb9a01bc855f42d7210e167553a9a2117a93a937aa5cd6c93b742697b34d9d",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 18.9384376,
+        "loadSeconds": 0.0130916,
+        "promptEvalSeconds": 2.019408,
+        "outputEvalSeconds": 16.819387999,
+        "promptTokens": 1926,
+        "outputTokens": 228,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "referenceErrors": [],
+      "staticInspection": {
+        "errors": [],
+        "warnings": [],
+        "capabilityGaps": []
+      },
+      "loweredAfterReferenceValidation": true,
+      "wallSeconds": 18.958138699999996
+    },
+    {
+      "id": "5-door-current",
+      "caseId": "door",
+      "approach": "current",
+      "requestSha256": "60e4f0b2cd49675cf6f818c6724ec331b20f330db591985222aa299a61c8f1cb",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 10.584485,
+        "loadSeconds": 0.0147723,
+        "promptEvalSeconds": 1.518105,
+        "outputEvalSeconds": 8.94838,
+        "promptTokens": 1484,
+        "outputTokens": 116,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "referenceErrors": [],
+      "staticInspection": {
+        "errors": [],
+        "warnings": [],
+        "capabilityGaps": []
+      },
+      "loweredAfterReferenceValidation": true,
+      "wallSeconds": 10.606945800000002
+    },
+    {
+      "id": "6-door-concept",
+      "caseId": "door",
+      "approach": "concept",
+      "requestSha256": "748db59ccba6ef55b6d511f35c384bde61f83bd668ac3cbc0c4556e6fead086e",
+      "status": "completed",
+      "httpStatus": 200,
+      "metrics": {
+        "modelSeconds": 12.0848533,
+        "loadSeconds": 0.009862,
+        "promptEvalSeconds": 0.636632,
+        "outputEvalSeconds": 11.334063,
+        "promptTokens": 387,
+        "outputTokens": 160,
+        "doneReason": "stop"
+      },
+      "schemaErrors": [],
+      "subjectQuoteChecks": [
+        {
+          "name": "workshop",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "door",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "nobody",
+          "quoteIsSupplied": true
+        },
+        {
+          "name": "inside",
+          "quoteIsSupplied": true
+        }
+      ],
+      "wallSeconds": 12.156941399999996
+    }
+  ],
+  "totals": {
+    "modelSeconds": 92.1749898,
+    "promptTokens": 6501,
+    "outputTokens": 999,
+    "unmeasuredRequests": 0
+  }
+}

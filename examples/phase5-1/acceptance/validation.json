@@ -1,0 +1,1128 @@
+{
+  "errors": [],
+  "warnings": [
+    {
+      "code": "UNINFORMATIVE_LABEL",
+      "entity": "team",
+      "label": "The"
+    },
+    {
+      "category": "resolved",
+      "code": "REQUESTED_ENTITY_INTRODUCTION",
+      "beat": 1,
+      "entity": "team"
+    },
+    {
+      "code": "PROLONGED_DEVELOPMENT",
+      "beat": 1
+    },
+    {
+      "code": "PROLONGED_DEVELOPMENT",
+      "beat": 2
+    },
+    {
+      "code": "MISSING_FACTUAL_BINDING",
+      "beat": 8
+    },
+    {
+      "code": "PURPOSE_FROM_OTHER_NARRATION_SPAN",
+      "beat": 8
+    },
+    {
+      "code": "LITERAL_RELATIONSHIP_REVIEW",
+      "beat": 9,
+      "message": "Verify this is a supported literal connection; symbolic relationships must be identified as illustrative metaphors."
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "lamp",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        820.8,
+        1209.6
+      ],
+      "to": [
+        540,
+        1113.6
+      ]
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 13.806666666666667
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 25.073333333333334
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 34.406666666666666
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 39.04
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 47.60666666666667
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 52.14
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 60.27333333333333
+    },
+    {
+      "code": "EDITORIAL_FACTUAL_REVIEW_REQUIRED",
+      "message": "Structured references do not verify semantic truth, motivations or causation; illustrative metaphors are not factual evidence."
+    },
+    {
+      "code": "LIGHTING_INTENT_ONLY",
+      "message": "Detailed lighting intent is retained for review; current compiler resolves lighting through existing intensity and illuminate operations."
+    }
+  ],
+  "capabilityGaps": [],
+  "coverage": [
+    {
+      "id": "visual-1",
+      "firstUnit": "beat-1",
+      "lastUnit": "beat-3",
+      "charStart": 0,
+      "charEnd": 241,
+      "startFrame": 0,
+      "endFrame": 410,
+      "narration": "The lamp was bright, but the work beneath it was still hard to see. In a shared workshop, a small team wanted to make a useful light for their neighbours. They kept adding parts, hoping that a more impressive design would solve the problem. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-2",
+      "firstUnit": "beat-4",
+      "lastUnit": "beat-6",
+      "charStart": 241,
+      "charEnd": 425,
+      "startFrame": 410,
+      "endFrame": 748,
+      "narration": "Instead, the lamp became awkward, and its light fell across an empty corner. For a while, the team argued about what to add next. Then they stopped talking and watched someone use it. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-3",
+      "firstUnit": "beat-7",
+      "lastUnit": "beat-8",
+      "charStart": 425,
+      "charEnd": 586,
+      "startFrame": 748,
+      "endFrame": 1028,
+      "narration": "The person moved the unfinished lamp closer to the work and turned its head. Suddenly, the problem looked different: the light needed direction, not more parts. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-4",
+      "firstUnit": "beat-9",
+      "lastUnit": "beat-9",
+      "charStart": 586,
+      "charEnd": 662,
+      "startFrame": 1028,
+      "endFrame": 1167,
+      "narration": "The team took the lamp apart and rebuilt it around that simple observation. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-5",
+      "firstUnit": "beat-10",
+      "lastUnit": "beat-11",
+      "charStart": 662,
+      "charEnd": 806,
+      "startFrame": 1167,
+      "endFrame": 1424,
+      "narration": "They tested the new shape, adjusted it, and asked someone else to try. The light now reached the work, while the rest of the room stayed quiet. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-6",
+      "firstUnit": "beat-12",
+      "lastUnit": "beat-12",
+      "charStart": 806,
+      "charEnd": 880,
+      "startFrame": 1424,
+      "endFrame": 1560,
+      "narration": "Their neighbours began sharing suggestions, and the design kept changing. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-7",
+      "firstUnit": "beat-13",
+      "lastUnit": "beat-13",
+      "charStart": 880,
+      "charEnd": 945,
+      "startFrame": 1560,
+      "endFrame": 1673,
+      "narration": "The lamp was still a work in progress, but it had become useful. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-8",
+      "firstUnit": "beat-14",
+      "lastUnit": "beat-14",
+      "charStart": 945,
+      "charEnd": 1015,
+      "startFrame": 1673,
+      "endFrame": 1804,
+      "narration": "At the end of the evening, its light fell on another unfinished idea. ",
+      "timingQuality": "matched"
+    },
+    {
+      "id": "visual-9",
+      "firstUnit": "beat-15",
+      "lastUnit": "beat-15",
+      "charStart": 1015,
+      "charEnd": 1095,
+      "startFrame": 1804,
+      "endFrame": 1932,
+      "narration": "The team had learned to begin with attention, and leave room for what came next.",
+      "timingQuality": "matched"
+    }
+  ],
+  "narrationCoverageComplete": true,
+  "compilerCompatible": true,
+  "legacyDirection": {
+    "understanding": "Problem-solving through observation and iterative design",
+    "metaphor": "Visual storytelling focusing on subtle shifts in perspective and emotional arc",
+    "emotionalArc": "Initial frustration and confusion, transitioning to focused curiosity and eventual collaborative discovery",
+    "entities": [
+      {
+        "id": "team",
+        "kind": "actor",
+        "label": "The",
+        "purpose": "To represent the designers",
+        "placement": "center",
+        "prominence": "supporting",
+        "depth": "midground",
+        "treatment": "solid",
+        "accent": "grey"
+      },
+      {
+        "id": "lamp",
+        "kind": "lamp",
+        "label": "lamp",
+        "purpose": "The central object of the narrative",
+        "placement": "right",
+        "prominence": "hero",
+        "depth": "foreground",
+        "treatment": "solid",
+        "accent": "white"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "passage-1",
+        "intent": "The lamp was bright, but the work beneath it was still hard to see.",
+        "environment": "workshop",
+        "beats": [
+          {
+            "meaning": "The lamp was bright, but the work beneath it was still hard to see.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "introduce",
+                "subjects": [
+                  "lamp",
+                  "team"
+                ],
+                "target": ""
+              },
+              {
+                "verb": "illuminate",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "The lamp was bright",
+            "camera": "detail",
+            "intensity": 0.7,
+            "continuity": "continue",
+            "negativeSpaceReason": "Emphasis on the obscured workspace.",
+            "cue": "The lamp was bright, but the"
+          },
+          {
+            "meaning": "The lamp became awkward, and its light fell across an empty corner.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "transform",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "Instead, the lamp became",
+            "camera": "detail",
+            "intensity": 0.7,
+            "continuity": "match",
+            "negativeSpaceReason": "Highlighting the lamp's misplacement.",
+            "cue": "Instead, the lamp became awkward, and"
+          },
+          {
+            "meaning": "The person moved the unfinished lamp closer to the work and turned its head.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "assemble",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "The person moved the",
+            "camera": "detail",
+            "intensity": 0.7,
+            "continuity": "continue",
+            "negativeSpaceReason": "Empty",
+            "cue": "The person moved the unfinished lamp"
+          },
+          {
+            "meaning": "The team took the lamp apart and rebuilt it around that simple observation.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "disassemble",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "",
+            "camera": "detail",
+            "intensity": 0.7,
+            "continuity": "match",
+            "negativeSpaceReason": "Emphasis on the meticulous process.",
+            "cue": "The team took the lamp apart"
+          },
+          {
+            "meaning": "They tested the new shape, adjusted it, and asked someone else to try.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "transform",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "",
+            "camera": "detail",
+            "intensity": 0.7,
+            "continuity": "match",
+            "negativeSpaceReason": "Focus on the lamp's adjustment.",
+            "cue": "They tested the new shape, adjusted"
+          },
+          {
+            "meaning": "Their neighbours began sharing suggestions, and the design kept changing.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "transform",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "",
+            "camera": "follow",
+            "intensity": 0.7,
+            "continuity": "match",
+            "negativeSpaceReason": "Allowing the visual to respond to the shifting design.",
+            "cue": "Their neighbours began sharing suggestions, and"
+          },
+          {
+            "meaning": "The lamp was still a work in progress, but it had become useful.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "transform",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "",
+            "camera": "detail",
+            "intensity": 0.6,
+            "continuity": "continue",
+            "negativeSpaceReason": "Emphasis on the lamp's form and function.",
+            "cue": "The lamp was still a work"
+          },
+          {
+            "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "hold",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": ""
+              }
+            ],
+            "caption": "",
+            "camera": "hold",
+            "intensity": 0.7,
+            "continuity": "match",
+            "negativeSpaceReason": "minimal",
+            "cue": "At the end of the evening"
+          },
+          {
+            "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+            "focus": [
+              "lamp"
+            ],
+            "operations": [
+              {
+                "verb": "connect",
+                "subjects": [
+                  "lamp"
+                ],
+                "target": "team"
+              }
+            ],
+            "caption": "",
+            "camera": "establish",
+            "intensity": 0.7,
+            "continuity": "continue",
+            "negativeSpaceReason": "",
+            "cue": "The team had learned to begin"
+          }
+        ]
+      }
+    ],
+    "unsupported": []
+  },
+  "resolved": {
+    "schemaVersion": "2.0.0",
+    "catalogVersion": "2.0.0",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frameCount": 1932,
+    "duration": 64.4,
+    "scriptSha256": "e8a4a18b8d3a9b93883673f74441747c0237e56472bb61188e9718c0649763a2",
+    "directionSha256": "a1ed60b3c0b2bde72b951d88d330fdcfa006b0b41ce956c244e5d313e943262a",
+    "entities": [
+      {
+        "id": "team",
+        "kind": "actor",
+        "label": "The",
+        "purpose": "To represent the designers",
+        "placement": "center",
+        "prominence": "supporting",
+        "depth": "midground",
+        "treatment": "solid",
+        "accent": "grey",
+        "x": 540,
+        "y": 1113.6,
+        "scale": 0.8640000000000001,
+        "rotation": 0,
+        "bounds": {
+          "width": 186.62400000000002,
+          "height": 345.6
+        },
+        "binding": null
+      },
+      {
+        "id": "lamp",
+        "kind": "lamp",
+        "label": "lamp",
+        "purpose": "The central object of the narrative",
+        "placement": "right",
+        "prominence": "hero",
+        "depth": "foreground",
+        "treatment": "solid",
+        "accent": "white",
+        "x": 540,
+        "y": 1113.6,
+        "scale": 1.6740000000000002,
+        "rotation": 0,
+        "bounds": {
+          "width": 669.6,
+          "height": 803.52
+        },
+        "binding": null
+      }
+    ],
+    "beats": [
+      {
+        "meaning": "The lamp was bright, but the work beneath it was still hard to see.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "introduce",
+            "subjects": [
+              "lamp",
+              "team"
+            ],
+            "target": ""
+          },
+          {
+            "verb": "illuminate",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "The lamp was bright",
+        "camera": "detail",
+        "intensity": 0.7,
+        "continuity": "continue",
+        "negativeSpaceReason": "Emphasis on the obscured workspace.",
+        "cue": "The lamp was bright, but the",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 0,
+        "timingQuality": "matched",
+        "endFrame": 410
+      },
+      {
+        "meaning": "The lamp became awkward, and its light fell across an empty corner.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "transform",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "Instead, the lamp became",
+        "camera": "detail",
+        "intensity": 0.7,
+        "continuity": "match",
+        "negativeSpaceReason": "Highlighting the lamp's misplacement.",
+        "cue": "Instead, the lamp became awkward, and",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 410,
+        "timingQuality": "matched",
+        "endFrame": 748
+      },
+      {
+        "meaning": "The person moved the unfinished lamp closer to the work and turned its head.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "assemble",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "The person moved the",
+        "camera": "detail",
+        "intensity": 0.7,
+        "continuity": "continue",
+        "negativeSpaceReason": "Empty",
+        "cue": "The person moved the unfinished lamp",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 748,
+        "timingQuality": "matched",
+        "endFrame": 1028
+      },
+      {
+        "meaning": "The team took the lamp apart and rebuilt it around that simple observation.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "disassemble",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "",
+        "camera": "detail",
+        "intensity": 0.7,
+        "continuity": "match",
+        "negativeSpaceReason": "Emphasis on the meticulous process.",
+        "cue": "The team took the lamp apart",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1028,
+        "timingQuality": "matched",
+        "endFrame": 1167
+      },
+      {
+        "meaning": "They tested the new shape, adjusted it, and asked someone else to try.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "transform",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "",
+        "camera": "detail",
+        "intensity": 0.7,
+        "continuity": "match",
+        "negativeSpaceReason": "Focus on the lamp's adjustment.",
+        "cue": "They tested the new shape, adjusted",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1167,
+        "timingQuality": "matched",
+        "endFrame": 1424
+      },
+      {
+        "meaning": "Their neighbours began sharing suggestions, and the design kept changing.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "transform",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "",
+        "camera": "follow",
+        "intensity": 0.7,
+        "continuity": "match",
+        "negativeSpaceReason": "Allowing the visual to respond to the shifting design.",
+        "cue": "Their neighbours began sharing suggestions, and",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1424,
+        "timingQuality": "matched",
+        "endFrame": 1560
+      },
+      {
+        "meaning": "The lamp was still a work in progress, but it had become useful.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "transform",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "",
+        "camera": "detail",
+        "intensity": 0.6,
+        "continuity": "continue",
+        "negativeSpaceReason": "Emphasis on the lamp's form and function.",
+        "cue": "The lamp was still a work",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1560,
+        "timingQuality": "matched",
+        "endFrame": 1673
+      },
+      {
+        "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "hold",
+            "subjects": [
+              "lamp"
+            ],
+            "target": ""
+          }
+        ],
+        "caption": "",
+        "camera": "hold",
+        "intensity": 0.7,
+        "continuity": "match",
+        "negativeSpaceReason": "minimal",
+        "cue": "At the end of the evening",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1673,
+        "timingQuality": "matched",
+        "endFrame": 1804
+      },
+      {
+        "meaning": "The team had learned to begin with attention, and leave room for what came next.",
+        "focus": [
+          "lamp"
+        ],
+        "operations": [
+          {
+            "verb": "connect",
+            "subjects": [
+              "lamp"
+            ],
+            "target": "team"
+          }
+        ],
+        "caption": "",
+        "camera": "establish",
+        "intensity": 0.7,
+        "continuity": "continue",
+        "negativeSpaceReason": "",
+        "cue": "The team had learned to begin",
+        "sceneId": "passage-1",
+        "environment": "workshop",
+        "anchor": "",
+        "startFrame": 1804,
+        "timingQuality": "matched",
+        "endFrame": 1932
+      }
+    ],
+    "tracks": [
+      {
+        "entityId": "lamp",
+        "from": {
+          "opacity": 0
+        },
+        "to": {
+          "opacity": 1
+        },
+        "at": 0.14,
+        "duration": 0.65,
+        "ease": "sine.out",
+        "reason": "Introduce a meaningful entity"
+      },
+      {
+        "entityId": "team",
+        "from": {
+          "opacity": 0
+        },
+        "to": {
+          "opacity": 1
+        },
+        "at": 0.14,
+        "duration": 0.65,
+        "ease": "sine.out",
+        "reason": "Introduce a meaningful entity"
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "light": 0
+        },
+        "to": {
+          "light": 1
+        },
+        "at": 0.14,
+        "duration": 1.7,
+        "ease": "sine.inOut",
+        "reason": "The lamp was bright, but the work beneath it was still hard to see."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "yaw": 0,
+          "assembly": 1
+        },
+        "to": {
+          "yaw": 28,
+          "assembly": 0.55
+        },
+        "at": 13.806666666666667,
+        "duration": 1.7,
+        "ease": "power2.inOut",
+        "reason": "The lamp became awkward, and its light fell across an empty corner."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "assembly": 0.55
+        },
+        "to": {
+          "assembly": 0
+        },
+        "at": 25.063333333333333,
+        "duration": 0.001,
+        "ease": "power2.inOut",
+        "reason": "Separated parts"
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "assembly": 0
+        },
+        "to": {
+          "assembly": 1
+        },
+        "at": 25.073333333333334,
+        "duration": 1.7,
+        "ease": "power3.out",
+        "reason": "The person moved the unfinished lamp closer to the work and turned its head."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "assembly": 1
+        },
+        "to": {
+          "assembly": 0
+        },
+        "at": 34.406666666666666,
+        "duration": 1.7,
+        "ease": "power2.inOut",
+        "reason": "The team took the lamp apart and rebuilt it around that simple observation."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "yaw": 28,
+          "assembly": 0
+        },
+        "to": {
+          "yaw": 56,
+          "assembly": 1
+        },
+        "at": 39.04,
+        "duration": 1.7,
+        "ease": "power2.inOut",
+        "reason": "They tested the new shape, adjusted it, and asked someone else to try."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "yaw": 56,
+          "assembly": 1
+        },
+        "to": {
+          "yaw": 84,
+          "assembly": 0.55
+        },
+        "at": 47.60666666666667,
+        "duration": 1.7,
+        "ease": "power2.inOut",
+        "reason": "Their neighbours began sharing suggestions, and the design kept changing."
+      },
+      {
+        "entityId": "lamp",
+        "from": {
+          "yaw": 84,
+          "assembly": 0.55
+        },
+        "to": {
+          "yaw": 112,
+          "assembly": 1
+        },
+        "at": 52.14,
+        "duration": 1.7,
+        "ease": "power2.inOut",
+        "reason": "The lamp was still a work in progress, but it had become useful."
+      }
+    ],
+    "connectors": [
+      {
+        "id": "lamp--team",
+        "from": "lamp",
+        "to": "team",
+        "accent": "white",
+        "start": 60.27333333333333,
+        "duration": 1.7,
+        "transfers": [
+          {
+            "at": 60.86833333333333,
+            "duration": 1.1
+          }
+        ]
+      }
+    ],
+    "cameras": [
+      {
+        "from": {
+          "x": 0,
+          "y": 0,
+          "zoom": 1
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 0.14,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "The lamp was bright, but the work beneath it was still hard to see."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 13.806666666666667,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "The lamp became awkward, and its light fell across an empty corner."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 25.073333333333334,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "The person moved the unfinished lamp closer to the work and turned its head."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 34.406666666666666,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "The team took the lamp apart and rebuilt it around that simple observation."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 39.04,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "They tested the new shape, adjusted it, and asked someone else to try."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 47.60666666666667,
+        "duration": 2.4,
+        "mode": "follow",
+        "reason": "Their neighbours began sharing suggestions, and the design kept changing."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 52.14,
+        "duration": 1.5,
+        "mode": "detail",
+        "reason": "The lamp was still a work in progress, but it had become useful."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 55.906666666666666,
+        "duration": 1.5,
+        "mode": "hold",
+        "reason": "The team had learned to begin with attention, and leave room for what came next."
+      },
+      {
+        "from": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "to": {
+          "x": -25.638709677419342,
+          "y": 7.799283154121895,
+          "zoom": 1.027479091995221
+        },
+        "at": 60.27333333333333,
+        "duration": 1.5,
+        "mode": "establish",
+        "reason": "The team had learned to begin with attention, and leave room for what came next."
+      }
+    ],
+    "inspection": {
+      "errors": [],
+      "warnings": [
+        {
+          "category": "resolved",
+          "code": "PLACEMENT_ADJUSTED",
+          "entity": "lamp",
+          "reason": "Bounds-aware collision and safe-area resolution",
+          "from": [
+            820.8,
+            1209.6
+          ],
+          "to": [
+            540,
+            1113.6
+          ]
+        }
+      ],
+      "capabilityGaps": []
+    },
+    "review": {
+      "publicationReady": false,
+      "editorialReviewRequired": true,
+      "claimsVerified": false
+    }
+  },
+  "motion": {
+    "errors": [],
+    "warnings": [
+      {
+        "category": "resolved",
+        "code": "PLACEMENT_ADJUSTED",
+        "entity": "lamp",
+        "reason": "Bounds-aware collision and safe-area resolution",
+        "from": [
+          820.8,
+          1209.6
+        ],
+        "to": [
+          540,
+          1113.6
+        ]
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 13.806666666666667
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 25.073333333333334
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 34.406666666666666
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 39.04
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 47.60666666666667
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 52.14
+      },
+      {
+        "category": "measured",
+        "code": "STATIC_CAMERA_MOVEMENT",
+        "at": 60.27333333333333
+      }
+    ],
+    "editorial": [
+      "Object recognisability",
+      "Metaphor clarity",
+      "Repetition justified by narration",
+      "Visual implications and causal relationships",
+      "Cinematic quality"
+    ]
+  }
+}

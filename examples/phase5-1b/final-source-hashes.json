@@ -1,0 +1,13 @@
+{
+  "visual/full-length-planner.mjs": "38c089b4a75896425196500de772b24440391e7cf6ddc565c645444cd21beee1",
+  "visual/full-length-schema.mjs": "a7ea17f27fa29c8021d74e22d24d93aa99dc77b8daf522571e7064bd1e0059e3",
+  "visual/full-length-capabilities.mjs": "1c388964cd86a545186950f01cdc26a29b14b9db7a33c80057287aad3a0efb6d",
+  "visual/full-length-editorial.mjs": "35bfc6e025f53a48afd75ff8121715c6932a2f4ff514ebd984d20803c0852a3c",
+  "visual/full-length-validation.mjs": "be78be10bf19ae2d4ce752c0c3d37f2d6d4fd4ee0bd5922b04917408ddf94834",
+  "visual/cinematic.mjs": "acc8e9c8eb6d9b946b066eb7646c2df287c902d031c611fdbb0fe29536b5035e",
+  "visual/ollama.mjs": "9950c0dd56641d5620631b12059a6e7805138e5ff9bcc015cff6e81a41ce53a4",
+  "test/full-length.test.mjs": "978c499f40f90ef6c905f2d800fcd630caf5ba33c25ac7bd09bdd074f8345efb",
+  "scripts/phase5-1b.mjs": "b0189ce31942c59fed5f5b16764f8edf55c788aba6a35b205b806bd1dd61dc75",
+  "scripts/phase5-1b-caption.mjs": "ba110fdfbeac288c1929de45b1e8b3a22645a513366f5ecbecbc16cf18cbffe3",
+  "scripts/phase5-1b-summary.mjs": "7ee0a7807adb36ee1693bb1f1f77196285ee886692567b38859fedbaa425ca05"
+}

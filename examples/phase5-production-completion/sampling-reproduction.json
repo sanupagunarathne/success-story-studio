@@ -1,0 +1,66 @@
+{
+  "timestamp": 1,
+  "returnedType": "undefined",
+  "actualReturnedValue": "undefined",
+  "diagnostics": {
+    "cameraKeys": [
+      "x",
+      "y",
+      "zoom",
+      "_gsap"
+    ],
+    "cameraCachePointsToCamera": true,
+    "cameraNumericFields": {
+      "x": 22.585806,
+      "y": 81.953457,
+      "zoom": 0.958174
+    },
+    "serialization": {
+      "error": "Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    |     property '_gsap' -> object with constructor 'GSCache'\n    --- property 'target' closes the circle"
+    },
+    "timelineTime": 1,
+    "stateCount": 5
+  },
+  "events": [],
+  "browser": "HeadlessChrome/158.0.8127.88",
+  "launchArguments": [
+    "C:\\Users\\Sanupa\\.cache\\hyperframes\\chrome\\chrome-headless-shell\\win64-158.0.8127.88\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+    "--allow-pre-commit-input",
+    "--disable-background-networking",
+    "--disable-background-timer-throttling",
+    "--disable-backgrounding-occluded-windows",
+    "--disable-breakpad",
+    "--disable-client-side-phishing-detection",
+    "--disable-component-extensions-with-background-pages",
+    "--disable-crash-reporter",
+    "--disable-default-apps",
+    "--disable-dev-shm-usage",
+    "--disable-hang-monitor",
+    "--disable-infobars",
+    "--disable-ipc-flooding-protection",
+    "--disable-popup-blocking",
+    "--disable-prompt-on-repost",
+    "--disable-renderer-backgrounding",
+    "--disable-search-engine-choice-screen",
+    "--disable-sync",
+    "--enable-automation",
+    "--export-tagged-pdf",
+    "--force-color-profile=srgb",
+    "--generate-pdf-document-outline",
+    "--metrics-recording-only",
+    "--no-first-run",
+    "--password-store=basic",
+    "--use-mock-keychain",
+    "--disable-features=Translate,AcceptCHFrame,MediaRouter,OptimizationHints,WebUIReloadButton,WebUIOmniboxPopup,WebUIOmniboxAimPopup,ProcessPerSiteUpToMainFrameThreshold,IsolateSandboxedIframes",
+    "--enable-features=PdfOopif",
+    "--headless=new",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "--disable-extensions",
+    "about:blank",
+    "--disable-dev-shm-usage",
+    "--remote-debugging-port=0",
+    "--user-data-dir=C:\\Users\\Sanupa\\AppData\\Local\\Temp\\puppeteer_dev_chrome_profile-nn2ZEk"
+  ],
+  "elapsedSeconds": 2.8431447
+}

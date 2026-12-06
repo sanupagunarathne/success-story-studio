@@ -1,12 +1,13 @@
 import { spawn, execFile } from 'node:child_process';
 
 // Kill the whole CLI/Python tree before releasing the TTS slot.
-export function runProcess(command, args, { timeoutMs = 10000, env = process.env, captureFailureOutput = false } = {}) {
+export function runProcess(command, args, { timeoutMs = 10000, env = process.env, captureFailureOutput = false, cwd, onSpawn, onOutput } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { shell: false, windowsHide: true, env,
+    const child = spawn(command, args, { shell: false, windowsHide: true, env, cwd,
       detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '', stderr = '', failure;
     let stopping = false;
+    if (child.pid) onSpawn?.(child.pid);
     function stop(code) {
       if (stopping) return;
       stopping = true;
@@ -23,11 +24,13 @@ export function runProcess(command, args, { timeoutMs = 10000, env = process.env
     child.stdout.on('data', chunk => {
       if (stopping) return;
       stdout += chunk;
+      onOutput?.('stdout', String(chunk));
       if (stdout.length > 262144) stop('PROCESS_OUTPUT_LIMIT');
     });
     child.stderr.on('data', chunk => {
       if (stopping) return;
       stderr += chunk;
+      onOutput?.('stderr', String(chunk));
       if (stderr.length > 262144) stop('PROCESS_OUTPUT_LIMIT');
     });
     child.on('error', error => { failure = error; });

@@ -5,7 +5,10 @@ import { loadConfig } from './config.mjs';
 import { checkDependencies, ttsReady } from './dependencies.mjs';
 import { createTtsJob } from './jobs.mjs';
 import { createVisualPlan } from '../visual/planner.mjs';
-import { createCinematicPlan } from '../visual/cinematic-planner.mjs';
+import { createCinematicPlan, createFullLengthCinematicPlan } from '../visual/cinematic-planner.mjs';
+import { createProductionJobs } from './production-jobs.mjs';
+import { acquireProduction } from './production-lock.mjs';
+import { createReadStream } from 'node:fs';
 
 function fail(status, code, message) { return Object.assign(new Error(message), { status, code }); }
 
@@ -49,8 +52,9 @@ async function readJson(request, limit) {
   });
 }
 
-export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob, plan = createVisualPlan, cinematicPlan = createCinematicPlan } = {}) {
+export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob, plan = createVisualPlan, cinematicPlan = createCinematicPlan, fullLengthPlan = createFullLengthCinematicPlan, productionJobs, lease = acquireProduction } = {}) {
   let busy = false;
+  let production = productionJobs;
   const hash = value => createHash('sha256').update(value).digest();
   const expectedAuth = hash(`Bearer ${config.token}`);
   const server = createServer(async (request, response) => {
@@ -62,23 +66,44 @@ export function createBridge(config, { dependencies = checkDependencies, generat
     try {
       if (request.method === 'GET' && request.url === '/health') {
         const status = await dependencies(config);
-        return send(200, { service: 'success-story-studio-bridge', status: 'available', ready: ttsReady(status), busy, dependencies: status });
+        return send(200, { service: 'success-story-studio-bridge', status: 'available', ready: ttsReady(status), busy: busy || Boolean(production?.busy()), dependencies: status });
       }
-      if (request.method !== 'POST' || !['/tts', '/visual-plan', '/cinematic-plan'].includes(request.url)) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
+      const productionRoute = request.url.match(/^\/production-jobs(?:\/([0-9a-f-]+)(?:\/(resume|artifacts\/([a-f0-9]{24})))?)?$/i);
+      if (!productionRoute && (request.method !== 'POST' || !['/tts', '/visual-plan', '/cinematic-plan', '/cinematic-plan/full-length'].includes(request.url))) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       if (!timingSafeEqual(hash(request.headers.authorization || ''), expectedAuth)) {
         throw fail(401, 'UNAUTHORIZED', 'Valid bearer authentication required');
+      }
+      if (productionRoute) {
+        production ||= createProductionJobs(config);
+        const [, id, action, artifactId] = productionRoute;
+        if (request.method === 'GET' && id && !action) return send(200, await production.status(id));
+        if (request.method === 'GET' && artifactId) {
+          const result = await production.artifact(id, artifactId);
+          const mime = result.entry.name.endsWith('.mp4') ? 'video/mp4' : result.entry.name.endsWith('.wav') ? 'audio/wav' : 'application/octet-stream';
+          response.writeHead(200, { 'Content-Type': mime, 'Content-Length': result.entry.bytes, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': `attachment; filename="${result.entry.name.split('/').at(-1)}"` });
+          createReadStream(result.path).on('error', () => response.destroy()).pipe(response); return;
+        }
+        if (request.method === 'POST' && (!id || action === 'resume')) {
+          if (busy) throw fail(429, 'BUSY', 'A production request is already running');
+          const body = await readJson(request, config.bodyLimit);
+          return send(202, id ? await production.resume(id, body) : await production.submit(body));
+        }
+        return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       }
       if (busy) { response.setHeader('Retry-After', '5'); throw fail(429, 'BUSY', 'A production request is already running; retry later'); }
       // Reserve before any await, including body reading and dependency checks.
       busy = true;
+      let release;
       try {
+        release = await lease(config, request.url);
         const body = await readJson(request, config.bodyLimit);
         if (request.url === '/visual-plan') return send(200, await plan(body, config));
         if (request.url === '/cinematic-plan') return send(200, await cinematicPlan(body, config));
+        if (request.url === '/cinematic-plan/full-length') return send(200, await fullLengthPlan(body, config));
         const input = validateInput(body);
         if (!ttsReady(await dependencies(config))) throw fail(503, 'DEPENDENCY_UNAVAILABLE', 'Check /health and the local installation');
         return send(200, await generate(input, config));
-      } finally { busy = false; }
+      } finally { try { if (release) await release(); } finally { busy = false; } }
     } catch (error) {
       const status = error.status || (error.code === 'TTS_TIMEOUT' ? 504 : 500);
       send(status, { status: 'failed', ...(error.jobId ? { jobId: error.jobId } : {}),

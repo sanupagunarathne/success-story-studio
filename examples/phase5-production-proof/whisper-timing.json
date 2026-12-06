@@ -1,0 +1,881 @@
+{
+  "method": "native-whisper-tiny.en",
+  "granularity": "word",
+  "entries": [
+    {
+      "text": "The",
+      "start": 0.04,
+      "end": 0.11
+    },
+    {
+      "text": "first",
+      "start": 0.21,
+      "end": 0.56
+    },
+    {
+      "text": "prototype",
+      "start": 0.56,
+      "end": 1.11
+    },
+    {
+      "text": "looked",
+      "start": 1.2,
+      "end": 1.61
+    },
+    {
+      "text": "ready.",
+      "start": 1.62,
+      "end": 2.22
+    },
+    {
+      "text": "Then",
+      "start": 2.26,
+      "end": 2.55
+    },
+    {
+      "text": "the",
+      "start": 2.55,
+      "end": 2.79
+    },
+    {
+      "text": "water",
+      "start": 2.79,
+      "end": 3.19
+    },
+    {
+      "text": "stopped.",
+      "start": 3.19,
+      "end": 3.98
+    },
+    {
+      "text": "In",
+      "start": 4.08,
+      "end": 4.15
+    },
+    {
+      "text": "a",
+      "start": 4.15,
+      "end": 4.25
+    },
+    {
+      "text": "small",
+      "start": 4.25,
+      "end": 4.6
+    },
+    {
+      "text": "community",
+      "start": 4.6,
+      "end": 5.15
+    },
+    {
+      "text": "greenhouse,",
+      "start": 5.24,
+      "end": 6.05
+    },
+    {
+      "text": "two",
+      "start": 6.05,
+      "end": 6.31
+    },
+    {
+      "text": "friends",
+      "start": 6.31,
+      "end": 6.68
+    },
+    {
+      "text": "had",
+      "start": 6.72,
+      "end": 6.79
+    },
+    {
+      "text": "built",
+      "start": 6.89,
+      "end": 7.24
+    },
+    {
+      "text": "a",
+      "start": 7.24,
+      "end": 7.31
+    },
+    {
+      "text": "device",
+      "start": 7.31,
+      "end": 7.73
+    },
+    {
+      "text": "to",
+      "start": 7.73,
+      "end": 7.79
+    },
+    {
+      "text": "carry",
+      "start": 7.88,
+      "end": 8.22
+    },
+    {
+      "text": "water",
+      "start": 8.22,
+      "end": 8.44
+    },
+    {
+      "text": "to",
+      "start": 8.44,
+      "end": 8.94
+    },
+    {
+      "text": "young",
+      "start": 8.94,
+      "end": 9.06
+    },
+    {
+      "text": "plants.",
+      "start": 9.06,
+      "end": 9.72
+    },
+    {
+      "text": "They",
+      "start": 9.76,
+      "end": 9.83
+    },
+    {
+      "text": "had",
+      "start": 9.93,
+      "end": 10.05
+    },
+    {
+      "text": "spent",
+      "start": 10.05,
+      "end": 10.29
+    },
+    {
+      "text": "their",
+      "start": 10.29,
+      "end": 10.53
+    },
+    {
+      "text": "evenings",
+      "start": 10.53,
+      "end": 10.83
+    },
+    {
+      "text": "adding",
+      "start": 10.92,
+      "end": 11.46
+    },
+    {
+      "text": "parts,",
+      "start": 11.46,
+      "end": 11.92
+    },
+    {
+      "text": "certain",
+      "start": 11.96,
+      "end": 12.31
+    },
+    {
+      "text": "that",
+      "start": 12.46,
+      "end": 12.55
+    },
+    {
+      "text": "one",
+      "start": 12.55,
+      "end": 12.72
+    },
+    {
+      "text": "more",
+      "start": 12.72,
+      "end": 12.95
+    },
+    {
+      "text": "improvement",
+      "start": 12.95,
+      "end": 13.6
+    },
+    {
+      "text": "would",
+      "start": 13.6,
+      "end": 13.71
+    },
+    {
+      "text": "make",
+      "start": 14.18,
+      "end": 14.33
+    },
+    {
+      "text": "it",
+      "start": 14.33,
+      "end": 14.49
+    },
+    {
+      "text": "work.",
+      "start": 14.49,
+      "end": 15.08
+    },
+    {
+      "text": "But",
+      "start": 15.12,
+      "end": 15.19
+    },
+    {
+      "text": "the",
+      "start": 15.29,
+      "end": 15.46
+    },
+    {
+      "text": "plants",
+      "start": 15.46,
+      "end": 15.84
+    },
+    {
+      "text": "were",
+      "start": 15.84,
+      "end": 16.09
+    },
+    {
+      "text": "still",
+      "start": 16.09,
+      "end": 16.39
+    },
+    {
+      "text": "waiting.",
+      "start": 16.51,
+      "end": 16.87
+    },
+    {
+      "text": "Instead",
+      "start": 17.12,
+      "end": 17.47
+    },
+    {
+      "text": "of",
+      "start": 17.47,
+      "end": 17.62
+    },
+    {
+      "text": "hiding",
+      "start": 17.62,
+      "end": 17.91
+    },
+    {
+      "text": "the",
+      "start": 17.91,
+      "end": 18.07
+    },
+    {
+      "text": "failure,",
+      "start": 18.07,
+      "end": 18.48
+    },
+    {
+      "text": "they",
+      "start": 18.52,
+      "end": 18.72
+    },
+    {
+      "text": "opened",
+      "start": 18.72,
+      "end": 19.08
+    },
+    {
+      "text": "the",
+      "start": 19.08,
+      "end": 19.26
+    },
+    {
+      "text": "machine",
+      "start": 19.26,
+      "end": 19.59
+    },
+    {
+      "text": "and",
+      "start": 19.68,
+      "end": 19.79
+    },
+    {
+      "text": "watched",
+      "start": 19.91,
+      "end": 20.24
+    },
+    {
+      "text": "what",
+      "start": 20.24,
+      "end": 20.28
+    },
+    {
+      "text": "happened.",
+      "start": 20.74,
+      "end": 21.24
+    },
+    {
+      "text": "One",
+      "start": 21.28,
+      "end": 21.46
+    },
+    {
+      "text": "friend",
+      "start": 21.46,
+      "end": 21.9
+    },
+    {
+      "text": "turned",
+      "start": 21.9,
+      "end": 22.33
+    },
+    {
+      "text": "the",
+      "start": 22.33,
+      "end": 22.55
+    },
+    {
+      "text": "handle",
+      "start": 22.67,
+      "end": 23
+    },
+    {
+      "text": "slowly.",
+      "start": 23,
+      "end": 23.68
+    },
+    {
+      "text": "The",
+      "start": 23.72,
+      "end": 23.79
+    },
+    {
+      "text": "other",
+      "start": 23.89,
+      "end": 24.07
+    },
+    {
+      "text": "followed",
+      "start": 24.22,
+      "end": 24.67
+    },
+    {
+      "text": "the",
+      "start": 24.67,
+      "end": 24.8
+    },
+    {
+      "text": "water",
+      "start": 24.88,
+      "end": 25.16
+    },
+    {
+      "text": "along",
+      "start": 25.16,
+      "end": 25.44
+    },
+    {
+      "text": "the",
+      "start": 25.44,
+      "end": 25.47
+    },
+    {
+      "text": "tube.",
+      "start": 25.9,
+      "end": 26.12
+    },
+    {
+      "text": "Together",
+      "start": 26.16,
+      "end": 26.51
+    },
+    {
+      "text": "they",
+      "start": 26.66,
+      "end": 26.75
+    },
+    {
+      "text": "found",
+      "start": 26.75,
+      "end": 26.97
+    },
+    {
+      "text": "a",
+      "start": 27.02,
+      "end": 27.04
+    },
+    {
+      "text": "connection",
+      "start": 27.06,
+      "end": 27.6
+    },
+    {
+      "text": "that",
+      "start": 27.6,
+      "end": 27.76
+    },
+    {
+      "text": "slipped",
+      "start": 27.76,
+      "end": 27.89
+    },
+    {
+      "text": "whenever",
+      "start": 28.24,
+      "end": 28.8
+    },
+    {
+      "text": "the",
+      "start": 28.8,
+      "end": 29.02
+    },
+    {
+      "text": "mechanism",
+      "start": 29.02,
+      "end": 29.7
+    },
+    {
+      "text": "moved.",
+      "start": 29.7,
+      "end": 30.32
+    },
+    {
+      "text": "Their",
+      "start": 30.36,
+      "end": 30.65
+    },
+    {
+      "text": "next",
+      "start": 30.65,
+      "end": 30.91
+    },
+    {
+      "text": "version",
+      "start": 30.91,
+      "end": 31.37
+    },
+    {
+      "text": "was",
+      "start": 31.37,
+      "end": 31.56
+    },
+    {
+      "text": "simpler.",
+      "start": 31.56,
+      "end": 32.11
+    },
+    {
+      "text": "They",
+      "start": 32.28,
+      "end": 32.5
+    },
+    {
+      "text": "removed",
+      "start": 32.5,
+      "end": 32.96
+    },
+    {
+      "text": "the",
+      "start": 32.96,
+      "end": 33.16
+    },
+    {
+      "text": "extra",
+      "start": 33.16,
+      "end": 33.49
+    },
+    {
+      "text": "parts",
+      "start": 33.49,
+      "end": 33.84
+    },
+    {
+      "text": "held",
+      "start": 33.84,
+      "end": 34
+    },
+    {
+      "text": "the",
+      "start": 34,
+      "end": 34.5
+    },
+    {
+      "text": "connection",
+      "start": 34.5,
+      "end": 34.77
+    },
+    {
+      "text": "steady",
+      "start": 34.77,
+      "end": 35.07
+    },
+    {
+      "text": "and",
+      "start": 35.12,
+      "end": 35.36
+    },
+    {
+      "text": "tried",
+      "start": 35.36,
+      "end": 35.83
+    },
+    {
+      "text": "again.",
+      "start": 35.83,
+      "end": 36.6
+    },
+    {
+      "text": "This",
+      "start": 36.64,
+      "end": 36.9
+    },
+    {
+      "text": "time,",
+      "start": 36.9,
+      "end": 37.35
+    },
+    {
+      "text": "water",
+      "start": 37.35,
+      "end": 37.71
+    },
+    {
+      "text": "reached",
+      "start": 37.71,
+      "end": 38.24
+    },
+    {
+      "text": "the",
+      "start": 38.24,
+      "end": 38.36
+    },
+    {
+      "text": "roots.",
+      "start": 38.83,
+      "end": 39.08
+    },
+    {
+      "text": "They",
+      "start": 39.12,
+      "end": 39.32
+    },
+    {
+      "text": "kept",
+      "start": 39.32,
+      "end": 39.47
+    },
+    {
+      "text": "testing,",
+      "start": 39.62,
+      "end": 40.08
+    },
+    {
+      "text": "listening",
+      "start": 40.08,
+      "end": 40.64
+    },
+    {
+      "text": "and",
+      "start": 40.64,
+      "end": 40.82
+    },
+    {
+      "text": "changing",
+      "start": 40.82,
+      "end": 41.36
+    },
+    {
+      "text": "one",
+      "start": 41.36,
+      "end": 41.56
+    },
+    {
+      "text": "thing",
+      "start": 41.56,
+      "end": 41.8
+    },
+    {
+      "text": "at",
+      "start": 41.8,
+      "end": 42
+    },
+    {
+      "text": "a",
+      "start": 42,
+      "end": 42.1
+    },
+    {
+      "text": "time.",
+      "start": 42.1,
+      "end": 42.64
+    },
+    {
+      "text": "Soon,",
+      "start": 42.88,
+      "end": 43.23
+    },
+    {
+      "text": "a",
+      "start": 43.23,
+      "end": 43.38
+    },
+    {
+      "text": "neighbor",
+      "start": 43.38,
+      "end": 43.9
+    },
+    {
+      "text": "joined",
+      "start": 43.9,
+      "end": 44.33
+    },
+    {
+      "text": "them,",
+      "start": 44.33,
+      "end": 44.64
+    },
+    {
+      "text": "bringing",
+      "start": 44.68,
+      "end": 45.03
+    },
+    {
+      "text": "a",
+      "start": 45.03,
+      "end": 45.18
+    },
+    {
+      "text": "different",
+      "start": 45.18,
+      "end": 45.56
+    },
+    {
+      "text": "question",
+      "start": 45.56,
+      "end": 45.95
+    },
+    {
+      "text": "and",
+      "start": 46.08,
+      "end": 46.23
+    },
+    {
+      "text": "another",
+      "start": 46.23,
+      "end": 46.41
+    },
+    {
+      "text": "pair",
+      "start": 46.9,
+      "end": 47.11
+    },
+    {
+      "text": "of",
+      "start": 47.11,
+      "end": 47.27
+    },
+    {
+      "text": "hands.",
+      "start": 47.27,
+      "end": 47.92
+    },
+    {
+      "text": "The",
+      "start": 47.96,
+      "end": 48.14
+    },
+    {
+      "text": "little",
+      "start": 48.14,
+      "end": 48.58
+    },
+    {
+      "text": "device",
+      "start": 48.58,
+      "end": 49.01
+    },
+    {
+      "text": "was",
+      "start": 49.01,
+      "end": 49.23
+    },
+    {
+      "text": "still",
+      "start": 49.35,
+      "end": 49.61
+    },
+    {
+      "text": "imperfect,",
+      "start": 49.61,
+      "end": 50.32
+    },
+    {
+      "text": "but",
+      "start": 50.36,
+      "end": 50.57
+    },
+    {
+      "text": "now",
+      "start": 50.57,
+      "end": 50.71
+    },
+    {
+      "text": "the",
+      "start": 50.86,
+      "end": 51.07
+    },
+    {
+      "text": "team",
+      "start": 51.07,
+      "end": 51.4
+    },
+    {
+      "text": "understood",
+      "start": 51.4,
+      "end": 52.08
+    },
+    {
+      "text": "it.",
+      "start": 52.17,
+      "end": 52.68
+    },
+    {
+      "text": "What",
+      "start": 52.72,
+      "end": 52.99
+    },
+    {
+      "text": "began",
+      "start": 52.99,
+      "end": 53.37
+    },
+    {
+      "text": "as",
+      "start": 53.37,
+      "end": 53.51
+    },
+    {
+      "text": "a",
+      "start": 53.52,
+      "end": 53.59
+    },
+    {
+      "text": "machine",
+      "start": 53.59,
+      "end": 54.16
+    },
+    {
+      "text": "they",
+      "start": 54.16,
+      "end": 54.32
+    },
+    {
+      "text": "wanted",
+      "start": 54.32,
+      "end": 54.44
+    },
+    {
+      "text": "to",
+      "start": 54.44,
+      "end": 54.94
+    },
+    {
+      "text": "finish",
+      "start": 54.94,
+      "end": 55.08
+    },
+    {
+      "text": "became",
+      "start": 55.12,
+      "end": 55.47
+    },
+    {
+      "text": "a",
+      "start": 55.62,
+      "end": 55.64
+    },
+    {
+      "text": "process",
+      "start": 55.64,
+      "end": 56.19
+    },
+    {
+      "text": "they",
+      "start": 56.19,
+      "end": 56.52
+    },
+    {
+      "text": "could",
+      "start": 56.52,
+      "end": 56.84
+    },
+    {
+      "text": "share.",
+      "start": 57.32,
+      "end": 57.6
+    },
+    {
+      "text": "The",
+      "start": 57.64,
+      "end": 57.71
+    },
+    {
+      "text": "most",
+      "start": 57.81,
+      "end": 57.99
+    },
+    {
+      "text": "useful",
+      "start": 58.14,
+      "end": 58.38
+    },
+    {
+      "text": "thing",
+      "start": 58.38,
+      "end": 58.68
+    },
+    {
+      "text": "they",
+      "start": 58.68,
+      "end": 58.91
+    },
+    {
+      "text": "built",
+      "start": 59.03,
+      "end": 59.26
+    },
+    {
+      "text": "was",
+      "start": 59.26,
+      "end": 59.37
+    },
+    {
+      "text": "a",
+      "start": 59.37,
+      "end": 59.5
+    },
+    {
+      "text": "way",
+      "start": 59.5,
+      "end": 59.52
+    },
+    {
+      "text": "to",
+      "start": 59.52,
+      "end": 59.86
+    },
+    {
+      "text": "learn",
+      "start": 59.86,
+      "end": 60.03
+    },
+    {
+      "text": "together.",
+      "start": 60.03,
+      "end": 60.57
+    }
+  ],
+  "transcriptSha256": "087616072e8c37dc1298df214f4bfc786ec60a3e6e3e002f99307cd912cd1393",
+  "scriptSha256": "3f71364eaf7a7b487995e96a4959c5faccf35695246ca35bdb0b0ef2dccc0c92",
+  "audioSha256": "0c390a7f13ea84268195485c5e9d32f07d92cfa155f7b458637c87356acef7d7",
+  "wordErrorRate": 0.005780346820809248,
+  "exactMatchRatio": 0.9942196531791907,
+  "qualityWarnings": [
+    "ASR word timing is approximate; token-fragment/zero-duration normalization may interpolate boundaries. Not forced alignment.",
+    "Some word spans are shorter than 50 ms; inspect before kinetic word synchronization."
+  ],
+  "elapsedSeconds": 6.011255
+}

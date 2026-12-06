@@ -7,6 +7,9 @@ import { compileDirection, inspectDirection, inspectMotion } from './cinematic.m
 import { obtainTiming, wavInfo, tokens } from './timing.mjs';
 import { jobDirectory, safeFile, json, sha, atomicJson, failure } from './common.mjs';
 
+// Opt-in full-length planning keeps the Phase 4B request/response unchanged.
+export { createFullLengthCinematicPlan } from './full-length-planner.mjs';
+
 export async function createCinematicPlan(rawInput, config, services = {}) {
   const began = performance.now(), input = validateVisualInput(rawInput);
   const directory = await jobDirectory(config.jobsRoot, input.audio.jobId);

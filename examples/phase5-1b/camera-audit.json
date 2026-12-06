@@ -1,0 +1,303 @@
+[
+  {
+    "beat": 2,
+    "narration": "Instead, the lamp became awkward, and its light fell across an empty corner. For a while, the team argued about what to add next. Then they stopped talking and watched someone use it. ",
+    "requested": "detail",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 13.806666666666667,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The lamp became awkward, and its light fell across an empty corner."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 13.806666666666667,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The lamp became awkward, and its light fell across an empty corner."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "AI: repeated detail on unchanged focus; framing-only correction still produces the same fitted bounds",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 3,
+    "narration": "The person moved the unfinished lamp closer to the work and turned its head. Suddenly, the problem looked different: the light needed direction, not more parts. ",
+    "requested": "detail",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 25.073333333333334,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The person moved the unfinished lamp closer to the work and turned its head."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 25.073333333333334,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The person moved the unfinished lamp closer to the work and turned its head."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "AI: repeated detail on unchanged focus; framing-only correction still produces the same fitted bounds",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 4,
+    "narration": "The team took the lamp apart and rebuilt it around that simple observation. ",
+    "requested": "detail",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 34.406666666666666,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The team took the lamp apart and rebuilt it around that simple observation."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 34.406666666666666,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The team took the lamp apart and rebuilt it around that simple observation."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "AI: repeated detail on unchanged focus; framing-only correction still produces the same fitted bounds",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 5,
+    "narration": "They tested the new shape, adjusted it, and asked someone else to try. The light now reached the work, while the rest of the room stayed quiet. ",
+    "requested": "detail",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 39.04,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "They tested the new shape, adjusted it, and asked someone else to try."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 39.04,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "They tested the new shape, adjusted it, and asked someone else to try."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "AI: repeated detail on unchanged focus; framing-only correction still produces the same fitted bounds",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 6,
+    "narration": "Their neighbours began sharing suggestions, and the design kept changing. ",
+    "requested": "follow",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 47.60666666666667,
+      "duration": 2.4,
+      "mode": "follow",
+      "reason": "Their neighbours began sharing suggestions, and the design kept changing."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 47.60666666666667,
+      "duration": 2.4,
+      "mode": "follow",
+      "reason": "Their neighbours began sharing suggestions, and the design kept changing."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "Both: AI stationary follow intent; compiler supports target framing, not translation tracking",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 7,
+    "narration": "The lamp was still a work in progress, but it had become useful. ",
+    "requested": "detail",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 52.14,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The lamp was still a work in progress, but it had become useful."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 52.14,
+      "duration": 1.5,
+      "mode": "detail",
+      "reason": "The lamp was still a work in progress, but it had become useful."
+    },
+    "stillStaticAfterFramingFix": true,
+    "origin": "AI: repeated detail on unchanged focus; framing-only correction still produces the same fitted bounds",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  },
+  {
+    "beat": 9,
+    "narration": "The team had learned to begin with attention, and leave room for what came next.",
+    "requested": "establish",
+    "originalCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "at": 60.27333333333333,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "The team had learned to begin with attention, and leave room for what came next."
+    },
+    "focus": [
+      "lamp"
+    ],
+    "newFramingCamera": {
+      "from": {
+        "x": -25.638709677419342,
+        "y": 7.799283154121895,
+        "zoom": 1.027479091995221
+      },
+      "to": {
+        "x": 86.40000000000009,
+        "y": 238.84800000000018,
+        "zoom": 0.82
+      },
+      "at": 60.27333333333333,
+      "duration": 1.5,
+      "mode": "establish",
+      "reason": "The team had learned to begin with attention, and leave room for what came next."
+    },
+    "stillStaticAfterFramingFix": false,
+    "origin": "Compiler: establish previously collapsed to the same fit as reveal/follow; wider context framing now resolves movement",
+    "note": "Changing framing resolution cannot manufacture meaningful movement from repeated identical static intent."
+  }
+]

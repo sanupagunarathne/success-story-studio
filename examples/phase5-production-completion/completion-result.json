@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "stage": "verified",
+  "error": null,
+  "jobId": "cd883d7b-9500-4b57-bb7c-850c6f176426",
+  "finalMp4": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\video\\cd883d7b-9500-4b57-bb7c-850c6f176426\\project\\acceptance.mp4",
+  "nativeRenderSeconds": 255.1868384,
+  "resourcesFile": "C:\\SuccessStoryStudio\\success-story-studio\\production\\jobs\\video\\cd883d7b-9500-4b57-bb7c-850c6f176426\\resources-attempt-1.json",
+  "remainingDiskBytes": 16939716608
+}

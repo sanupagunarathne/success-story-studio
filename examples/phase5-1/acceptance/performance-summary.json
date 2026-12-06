@@ -1,0 +1,708 @@
+{
+  "durationSeconds": 64.39333333333333,
+  "beatCount": 9,
+  "rawModelDirectionMatches": true,
+  "persistentEntities": [
+    {
+      "id": "team",
+      "kind": "actor",
+      "representation": "literal"
+    },
+    {
+      "id": "lamp",
+      "kind": "lamp",
+      "representation": "literal"
+    }
+  ],
+  "narrationCoverageComplete": true,
+  "compilerCompatible": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "UNINFORMATIVE_LABEL",
+      "entity": "team",
+      "label": "The"
+    },
+    {
+      "category": "resolved",
+      "code": "REQUESTED_ENTITY_INTRODUCTION",
+      "beat": 1,
+      "entity": "team"
+    },
+    {
+      "code": "PROLONGED_DEVELOPMENT",
+      "beat": 1
+    },
+    {
+      "code": "PROLONGED_DEVELOPMENT",
+      "beat": 2
+    },
+    {
+      "code": "MISSING_FACTUAL_BINDING",
+      "beat": 8
+    },
+    {
+      "code": "PURPOSE_FROM_OTHER_NARRATION_SPAN",
+      "beat": 8
+    },
+    {
+      "code": "LITERAL_RELATIONSHIP_REVIEW",
+      "beat": 9,
+      "message": "Verify this is a supported literal connection; symbolic relationships must be identified as illustrative metaphors."
+    },
+    {
+      "category": "resolved",
+      "code": "PLACEMENT_ADJUSTED",
+      "entity": "lamp",
+      "reason": "Bounds-aware collision and safe-area resolution",
+      "from": [
+        820.8,
+        1209.6
+      ],
+      "to": [
+        540,
+        1113.6
+      ]
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 13.806666666666667
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 25.073333333333334
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 34.406666666666666
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 39.04
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 47.60666666666667
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 52.14
+    },
+    {
+      "category": "measured",
+      "code": "STATIC_CAMERA_MOVEMENT",
+      "at": 60.27333333333333
+    },
+    {
+      "code": "EDITORIAL_FACTUAL_REVIEW_REQUIRED",
+      "message": "Structured references do not verify semantic truth, motivations or causation; illustrative metaphors are not factual evidence."
+    },
+    {
+      "code": "LIGHTING_INTENT_ONLY",
+      "message": "Detailed lighting intent is retained for review; current compiler resolves lighting through existing intensity and illuminate operations."
+    }
+  ],
+  "capabilityGaps": [],
+  "acceptedLineage": {
+    "modelSeconds": 329.9758093000001,
+    "promptTokens": 26308,
+    "outputTokens": 3190,
+    "repairCalls": 2,
+    "calls": 17
+  },
+  "sessionElapsedSeconds": 52.968311199999995,
+  "allFullLengthDevelopmentRequests": {
+    "calls": 38,
+    "repairCalls": 8,
+    "modelSeconds": 1054.7378332999997,
+    "promptTokens": 67055,
+    "outputTokens": 10741,
+    "measuredResponses": 38,
+    "unmeasuredRequests": 0
+  },
+  "attempts": [
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "batch-0-01b151d6db4305c599531d2ca5d9851679b2aaf7f3818251d715b4c0ee846244-attempt-90b3982600b7d39415ee7e812d8297f32df4f7fc6b0ebcf486dcb5893aca4f85.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 51.0549818,
+          "loadSeconds": 0.0500379,
+          "promptTokens": 1650,
+          "outputTokens": 647,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 70.1650985,
+          "loadSeconds": 0.0540286,
+          "promptTokens": 1684,
+          "outputTokens": 821,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Unexpected target for introduce",
+        "Missing, conflicting or out-of-order beat references at 2",
+        "Caption must quote its relevant narration span at beat 2",
+        "Missing, conflicting or out-of-order beat references at 3",
+        "Unexpected target for assemble",
+        "Caption must quote its relevant narration span at beat 3",
+        "Missing, conflicting or out-of-order beat references at 4",
+        "Unexpected target for illuminate",
+        "Caption must quote its relevant narration span at beat 4"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "batch-0-27b1135df74929ab5ce9368951206c7d544f89464809bcce68ff9a600d426d4c-attempt-eeccb02dd80814e3445ff15205598faf4560de71bcb12eb7446d250bee095659.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 65.6931781,
+          "loadSeconds": 6.6259978,
+          "promptTokens": 2128,
+          "outputTokens": 625,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 58.3233163,
+          "loadSeconds": 0.0489137,
+          "promptTokens": 2168,
+          "outputTokens": 634,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Caption must quote its relevant narration span at beat 2",
+        "Caption must quote its relevant narration span at beat 3",
+        "Unresolved match transition at beat 3"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-0-0-bc159a31323035bba97bd1cc8bc292bcf2d3b510ca1a06df64bbaac174e7471d-attempt-45899aa4778a5ae5282231415df9155596ca760512575561a4f8a33d5bc9ea8f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 36.294821,
+          "loadSeconds": 7.4044034,
+          "promptTokens": 2140,
+          "outputTokens": 272,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2-attempt-4fbb6919c8605b607f5929165d17a19beb85dddcdd8fafb8fe9c34995d0262fa.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.8334969,
+          "loadSeconds": 0.0221471,
+          "promptTokens": 2168,
+          "outputTokens": 282,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 23.4159051,
+          "loadSeconds": 0.0581271,
+          "promptTokens": 2189,
+          "outputTokens": 219,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Persistent entity team is not introduced before focus/support"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2-attempt-81392800bbbab10a919d9b0cc8ddc5f072c94c717ee6cc92507c89141450bd8a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.300312,
+          "loadSeconds": 0.0277245,
+          "promptTokens": 2168,
+          "outputTokens": 282,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-0-86e24a8b1a1792b00c83fff3dc70f74a4a55373e343616f39bd9e2f98c20a412-attempt-a0a53e051d765664fa5f1a159999414367ce8b22d4f1b5954e387e5c5819fcd2.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.5011742,
+          "loadSeconds": 0.068503,
+          "promptTokens": 2102,
+          "outputTokens": 278,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-0-9913c8d3b3ce7d50619b9987a538fde0f297679aa2686a6e64d380728285a372-attempt-a051873388c6e452aa2d2f9cb81242b5d02766312f56e89a506cbf1f1bd56931.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 22.3314107,
+          "loadSeconds": 0.0247107,
+          "promptTokens": 1963,
+          "outputTokens": 246,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-1-4664d129f2a3d7db60dc6da7a3c34252bf5dae270e3e1ad8df3d0506f6ab704c-attempt-5fcddbbe5e9b4fbc6c0fabc602549e429eac61db775a64e06d625afa45b74395.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.7007921,
+          "loadSeconds": 0.0375557,
+          "promptTokens": 2113,
+          "outputTokens": 254,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-1-a036ccca03d721bedc8530fba15ed78ec4e05b08f452c9608fa7231a535ed6de-attempt-9c180d02c988d9e327b743f66613dbb1d4ec6ebd4dd1a255a09883b6f95e43ab.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.9127137,
+          "loadSeconds": 0.0438885,
+          "promptTokens": 1963,
+          "outputTokens": 289,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 13.6578794,
+          "loadSeconds": 0.0170459,
+          "promptTokens": 2011,
+          "outputTokens": 135,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Compiler: {\"category\":\"measured\",\"code\":\"NO_OP\",\"entity\":\"lamp\",\"at\":55.906666666666666}"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-2-5af7249ff2e2d961fc1aa1c8cc6b02282a588b8b8215b7f93a70bde1a1bdd3af-attempt-450b27075823345da55b638787f274bed9fe545ed0977f73bf3dcf7b94eb49fb.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.8265947,
+          "loadSeconds": 0.0248581,
+          "promptTokens": 2109,
+          "outputTokens": 256,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 25.9535691,
+          "loadSeconds": 0.0186542,
+          "promptTokens": 2128,
+          "outputTokens": 256,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Unresolved match transition at beat 9"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e-attempt-e52b52efedfd72ec661ba010995b04940033d4b9207f37821a34253ebb93737f.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.7678228,
+          "loadSeconds": 0.0246458,
+          "promptTokens": 1961,
+          "outputTokens": 276,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 24.8825892,
+          "loadSeconds": 0.0918194,
+          "promptTokens": 2005,
+          "outputTokens": 270,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Compiler timing differs from narration span at beat 9"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e-attempt-f939f47261734a30d9687a04e9f586855fabe1b29ca792f83777041ae0e48679.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 29.2783734,
+          "loadSeconds": 6.681831,
+          "promptTokens": 1961,
+          "outputTokens": 276,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 23.4345372,
+          "loadSeconds": 0.0250383,
+          "promptTokens": 2005,
+          "outputTokens": 270,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Beat 9: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness or reflection"
+      ]
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-3-0-50b2d66a8cbe07eb8f8234e61c8cc06c5280ea4ff7591252f5c91b786b0f20dd-attempt-974be1a42e876d0a2f4eb7c3bcfc7eb6654364a689b623843dc08de1c8c0b865.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.0698596,
+          "loadSeconds": 0.0222307,
+          "promptTokens": 2096,
+          "outputTokens": 247,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-3-0-69b8cbeba42d0b5c846c40daf983298646a8fd41f1c8528e1e38990c63546788-attempt-3797dc7e7acdf7a3aa587891073f6041c6be9b2e9471bca402e28d5572edc933.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 22.7152914,
+          "loadSeconds": 0.0127122,
+          "promptTokens": 2252,
+          "outputTokens": 221,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-6-0-8908c16fb971bf02faa4057f5e0736721af805ee442dabfa13b93e89ea0f9b14-attempt-b2dde50ec4108dd58d6e3999c25423b6276c0a9167a9006e8b8256a307630fa5.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.3615274,
+          "loadSeconds": 0.0354673,
+          "promptTokens": 2182,
+          "outputTokens": 244,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-6-0-b4af2e0315c9248fe56c62f62ba5678352235fb92f17b5e4495ab93cfa2c0a76-attempt-bebabc06bc212a59191e290781ed22923e5156f2791d043562b85147ea41b4e0.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.6581617,
+          "loadSeconds": 0.012998,
+          "promptTokens": 2050,
+          "outputTokens": 241,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-6-1-b7cae2a9a69f84b69834bc5cfac8feb4a78dc4864158f58bde91909d8c396072-attempt-bd532d865a477b4d7ec00367948dd607650ca57781eba14761a53f3d00567c28.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.5312187,
+          "loadSeconds": 0.0147233,
+          "promptTokens": 2102,
+          "outputTokens": 263,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-6-1-df1650cd2a2caee00cd579365128ea954ce19ddeaceecfa3aaa297ed17d5e8b1-attempt-77b2c9b3fd6a2034446d1981151adfa5bc81e001d062417fdf37708880acb1d4.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.9552719,
+          "loadSeconds": 0.0227239,
+          "promptTokens": 1965,
+          "outputTokens": 256,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-9-0-b8f2500fa83ac9df1f9ff1bcd8fb7deceda5bf772892be000035ee06eb989136-attempt-7119f69a37b89fa6cd181d741be45250d41f032fe2e189b6f901c347eb29ef9b.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.7982383,
+          "loadSeconds": 0.0131806,
+          "promptTokens": 2038,
+          "outputTokens": 226,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-9-0-bc5190f83362dbed3bbfab0dcebd4b45c9e198e9bff250f44a319fffb1556496-attempt-62cff19473686a164486259982f87fd8a747d856091f8552bcf21536124b17a9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.082063,
+          "loadSeconds": 0.0238634,
+          "promptTokens": 2175,
+          "outputTokens": 223,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-9-1-99aa19f4bb49d0efda5af1b14be7d62e7054465e9f49ad41d99b4bf1d7bd819c-attempt-4a37084fb149f6399784c81d72cf55e9ec1a874b75d2eca43df4892610dc9881.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.0740791,
+          "loadSeconds": 0.0153033,
+          "promptTokens": 1959,
+          "outputTokens": 249,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "beat-9-1-9ca0804a3b96259ed3fb949ef775fa657e7e7e87757be9de642d09e7e7640fcd-attempt-f763bf86f3bf23ee4a72eaadefc05e538f6e6d44f2820ae4889e877afb747e20.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.7632286,
+          "loadSeconds": 0.0231191,
+          "promptTokens": 2093,
+          "outputTokens": 265,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "global-465fdb104c18a1902e7a3fff9293ce1c77b3c2c2e73badcbedb045db2e8dcdef-attempt-c5ad02aaed1fc1b9462c06e78d4f9ba04a962bbb071c5b8cc90025b3c0220e00.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 37.0279558,
+          "loadSeconds": 6.2065283,
+          "promptTokens": 1655,
+          "outputTokens": 381,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-0-b4f356b5c4463c4a66fef5b1865c749532be99b871151f2a373f654694e5908a-attempt-794e330485013504921be45e0cbc2264e16b070924c4d7eecf40f2160ddb2117.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 9.3432508,
+          "loadSeconds": 7.5426653,
+          "promptTokens": 497,
+          "outputTokens": 12,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-0-efe116427d570f791c4017208b952c1c056895b54f6faf210b8238a5ba14672e-attempt-55ceb7aa0ca988feafaa97557391c7f18473b62ad56d6a89e9f02a4d0df2b734.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 9.7330274,
+          "loadSeconds": 7.8739888,
+          "promptTokens": 497,
+          "outputTokens": 12,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-12-3a680c8db803fc71d3f43668018f52cd009f5d1dcd4c622c3ab14bb0488f2e48-attempt-76128f60ae06f53f9bf6b006b5b8dcf51e0fb93a561f2dc74bfe1af0e17b93ce.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.73107,
+          "loadSeconds": 0.0130322,
+          "promptTokens": 530,
+          "outputTokens": 34,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-3-15862a95a08d94655a20925b37129180fdc45994a90bb2c9be5647d5835d3cd7-attempt-f38d7d921b061112a2fa67e51dcd6bf968b5bff413f7554c8dacd9d8505a3bf5.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 1.5862772,
+          "loadSeconds": 0.0104237,
+          "promptTokens": 473,
+          "outputTokens": 12,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-6-6bb7a1b2eca65bd1ded51d2c3b8253b5bdf029267378121f069e60041e3521b2-attempt-0bcd9f20bdd92a5d93ce12094eaba42e77a367cae0c65b865464963ed9ccd54f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.3145293,
+          "loadSeconds": 0.0139623,
+          "promptTokens": 492,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "2162464aa0bd5efaf25313e6f27512c8b77211d6ba15e726471b2aad49e469d3",
+      "file": "partition-9-0fe97c8966dfce3226215ed27703f5fc063fcb851ed2f1be3e91b96d2b04f34f-attempt-f5af3141bc9a59055c8818e98efb62a342cb04d911189f1161a2c5ab2503b978.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.5073802,
+          "loadSeconds": 0.0284636,
+          "promptTokens": 510,
+          "outputTokens": 24,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "fingerprint": "87621f61e5ca3cc8c6c2520760915560920aa0a632d7f6ac6dbdb8c18e2463da",
+      "file": "global-292c60a5cec7b07c4b64132d4b359f70e7b61d4c66d3c4fe30f42d485c57b0e8-attempt-6696ff57ef51b6ae376678e15d96ed08d7cc2a5a4f1a8b9259986a31a6259383.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 80.2036371,
+          "loadSeconds": 6.1177339,
+          "promptTokens": 1413,
+          "outputTokens": 881,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 28.9531996,
+          "loadSeconds": 0.0589956,
+          "promptTokens": 1460,
+          "outputTokens": 342,
+          "doneReason": "stop"
+        }
+      ],
+      "errors": [
+        "Declare colour role for gold",
+        "Label must quote narration: Worksurface"
+      ]
+    }
+  ],
+  "comparison": {
+    "elapsedSeconds": 168.1061155,
+    "calls": 1,
+    "samples": [
+      {
+        "totalDurationSeconds": 159.9058929,
+        "loadSeconds": 52.6660757,
+        "promptTokens": 2251,
+        "outputTokens": 962,
+        "doneReason": "stop"
+      }
+    ]
+  },
+  "publicationReady": false
+}

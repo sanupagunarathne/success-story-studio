@@ -1,0 +1,37 @@
+{
+  "status": "invalid-experiment-setup",
+  "attribution": "Review harness error, not a demonstrated production planner defect or Gemma failure",
+  "reason": "structuredClone retained shared identifier-object references; direct enum mutation aliased passage and environment IDs to asset IDs",
+  "expected": {
+    "firstUnit": [
+      "passage-1"
+    ],
+    "lastUnit": [
+      "passage-1"
+    ],
+    "environmentId": [
+      "workshop"
+    ]
+  },
+  "sent": {
+    "firstUnit": [
+      "lamp",
+      "person"
+    ],
+    "lastUnit": [
+      "lamp",
+      "person"
+    ],
+    "environmentId": [
+      "lamp",
+      "person"
+    ]
+  },
+  "secondError": "The harness called lowerFullLength before cross-reference validation, causing an undefined narration-unit lookup",
+  "modelOutputUnchanged": true,
+  "validPairedComparisons": 0,
+  "remainingFiveRequestsNotSent": true,
+  "promptsRetuned": false,
+  "repairs": 0,
+  "nextStep": "Review required before any corrected fixture or further model requests; the failed harness is preserved as executed"
+}

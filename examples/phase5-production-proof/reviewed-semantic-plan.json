@@ -1,0 +1,479 @@
+{
+  "understanding": "Two friends learn to diagnose a failed watering prototype and share their testing process with a neighbour.",
+  "metaphor": "An explicitly illustrative exploded view and flow tracer expose the narrated mechanical relationship; the pump and plants remain the same physical subjects.",
+  "emotionalArc": "Confidence, interruption, patient investigation, a restrained successful test, then shared understanding.",
+  "entities": [
+    {
+      "id": "pump",
+      "kind": "procedural",
+      "purpose": "The persistent prototype water device",
+      "placement": "center",
+      "prominence": "hero",
+      "label": "device",
+      "accent": "blue",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "pump"
+    },
+    {
+      "id": "seedlings",
+      "kind": "procedural",
+      "purpose": "The narrated young plants and roots waiting for water",
+      "placement": "lower-right",
+      "prominence": "supporting",
+      "label": "young plants",
+      "accent": "green",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": "seedlings"
+    },
+    {
+      "id": "friend-one",
+      "kind": "actor",
+      "purpose": "The first friend who turns the handle",
+      "placement": "left",
+      "prominence": "supporting",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": ""
+    },
+    {
+      "id": "friend-two",
+      "kind": "actor",
+      "purpose": "The other friend who observes the water route",
+      "placement": "right",
+      "prominence": "supporting",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": ""
+    },
+    {
+      "id": "neighbour",
+      "kind": "actor",
+      "purpose": "The neighbour who joins the existing team",
+      "placement": "right",
+      "prominence": "small",
+      "label": "",
+      "accent": "white",
+      "depth": "midground",
+      "treatment": "solid",
+      "assetId": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "greenhouse",
+      "intent": "One persistent stylised greenhouse presentation space, with attention shifting between device, plants and people",
+      "environment": "studio",
+      "anchor": "",
+      "beats": [
+        {
+          "cue": "The first prototype looked ready",
+          "meaning": "Establish the complete prototype before the interruption",
+          "focus": [
+            "pump"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "looked ready",
+          "camera": "detail",
+          "intensity": 0.62,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "Then the water stopped",
+          "meaning": "Let the motionless outlet register the failure; do not depict flowing water",
+          "focus": [
+            "pump"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "the water stopped",
+          "camera": "hold",
+          "intensity": 0.25,
+          "negativeSpaceReason": "The story explicitly stops the water; stillness is the failure signal.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "In a small community greenhouse",
+          "meaning": "Reveal the two friends and the plants their device is intended to water",
+          "focus": [
+            "pump",
+            "seedlings",
+            "friend-one",
+            "friend-two"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "seedlings",
+                "friend-one",
+                "friend-two"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "two friends",
+          "camera": "establish",
+          "intensity": 0.5,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "They had spent their evenings",
+          "meaning": "Stay with the completed device while narration recalls their previous effort; do not reenact invented extra mechanisms",
+          "focus": [
+            "pump",
+            "friend-one",
+            "friend-two"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "",
+          "camera": "hold",
+          "intensity": 0.47,
+          "negativeSpaceReason": "Retrospective effort is narrated over the persistent existing prototype.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "But the plants were still waiting",
+          "meaning": "Focus on the unchanged young plants and absent supply",
+          "focus": [
+            "seedlings"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "seedlings"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "still waiting",
+          "camera": "detail",
+          "intensity": 0.24,
+          "negativeSpaceReason": "The plants are explicitly still waiting; no growth or rescue is invented.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "Instead of hiding the failure",
+          "meaning": "Use an illustrative exploded inspection view for opening and watching the mechanism",
+          "focus": [
+            "pump"
+          ],
+          "operations": [
+            {
+              "verb": "disassemble",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "watched what happened",
+          "camera": "reveal",
+          "intensity": 0.5,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "One friend turned the handle slowly",
+          "meaning": "Return the inspection parts to their common assembly and turn the existing crank with anchored hands",
+          "focus": [
+            "pump",
+            "friend-one"
+          ],
+          "operations": [
+            {
+              "verb": "assemble",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            },
+            {
+              "verb": "operate",
+              "subjects": [
+                "friend-one"
+              ],
+              "target": "pump"
+            }
+          ],
+          "caption": "",
+          "camera": "establish",
+          "intensity": 0.55,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "The other followed the water",
+          "meaning": "Trace the narrated tube route with a clearly illustrative flow connector",
+          "focus": [
+            "pump",
+            "seedlings",
+            "friend-two"
+          ],
+          "operations": [
+            {
+              "verb": "connect",
+              "subjects": [
+                "pump"
+              ],
+              "target": "seedlings"
+            }
+          ],
+          "caption": "along the tube",
+          "camera": "reveal",
+          "intensity": 0.5,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "Together, they found a connection",
+          "meaning": "Hold the discovered physical relationship without inventing the exact slipping geometry",
+          "focus": [
+            "pump",
+            "friend-one",
+            "friend-two"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "a connection that slipped",
+          "camera": "establish",
+          "intensity": 0.38,
+          "negativeSpaceReason": "The supported diagram identifies the connection; no arbitrary joint failure is animated.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "Their next version was simpler",
+          "meaning": "Emphasise the same prototype while narration describes simplification; no unrelated transformation",
+          "focus": [
+            "pump"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "simpler",
+          "camera": "detail",
+          "intensity": 0.48,
+          "negativeSpaceReason": "Exact part removal is not supported; retain the device without inventing a new design.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "They removed the extra parts",
+          "meaning": "Stay with the friend and the same device during the narrated next trial",
+          "focus": [
+            "pump",
+            "friend-one"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "tried again",
+          "camera": "establish",
+          "intensity": 0.6,
+          "negativeSpaceReason": "A further crank rotation exceeds the supported reach; the next trial is narrated over the same device.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "This time, water reached the roots",
+          "meaning": "Send a second tracer along the established route to the existing rooted plants",
+          "focus": [
+            "pump",
+            "seedlings"
+          ],
+          "operations": [
+            {
+              "verb": "transfer",
+              "subjects": [
+                "pump"
+              ],
+              "target": "seedlings"
+            }
+          ],
+          "caption": "water reached the roots",
+          "camera": "reveal",
+          "intensity": 0.78,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "They kept testing, listening",
+          "meaning": "Keep the device and both friends visible during their continued patient testing",
+          "focus": [
+            "pump",
+            "friend-one",
+            "friend-two"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "",
+          "camera": "establish",
+          "intensity": 0.56,
+          "negativeSpaceReason": "Continued observation is intentional; no additional successful outcome is asserted.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "Soon, a neighbour joined them",
+          "meaning": "Introduce the explicitly narrated neighbour and walk toward the already established device",
+          "focus": [
+            "pump",
+            "friend-one",
+            "friend-two",
+            "neighbour"
+          ],
+          "operations": [
+            {
+              "verb": "introduce",
+              "subjects": [
+                "neighbour"
+              ],
+              "target": ""
+            },
+            {
+              "verb": "approach",
+              "subjects": [
+                "neighbour"
+              ],
+              "target": "pump"
+            }
+          ],
+          "caption": "a neighbour joined them",
+          "camera": "follow",
+          "intensity": 0.65,
+          "negativeSpaceReason": "",
+          "continuity": "continue"
+        },
+        {
+          "cue": "The little device was still imperfect",
+          "meaning": "Return attention to the imperfect device within the group",
+          "focus": [
+            "pump",
+            "friend-one",
+            "friend-two",
+            "neighbour"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "still imperfect",
+          "camera": "hold",
+          "intensity": 0.45,
+          "negativeSpaceReason": "The device remains imperfect; do not add a victory glow or imply a commercial product.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "What began as a machine",
+          "meaning": "Hold the shared arrangement while the narration reframes the goal as a process",
+          "focus": [
+            "pump",
+            "seedlings",
+            "friend-one",
+            "friend-two",
+            "neighbour"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "a process they could share",
+          "camera": "reveal",
+          "intensity": 0.56,
+          "negativeSpaceReason": "The ending concerns understanding and sharing, not another machine modification.",
+          "continuity": "continue"
+        },
+        {
+          "cue": "The most useful thing they built",
+          "meaning": "End with the original team, neighbour, device and plants still present",
+          "focus": [
+            "pump",
+            "seedlings",
+            "friend-one",
+            "friend-two",
+            "neighbour"
+          ],
+          "operations": [
+            {
+              "verb": "hold",
+              "subjects": [
+                "pump"
+              ],
+              "target": ""
+            }
+          ],
+          "caption": "a way to learn together",
+          "camera": "hold",
+          "intensity": 0.52,
+          "negativeSpaceReason": "Final reflection deliberately preserves the shared scene.",
+          "continuity": "continue"
+        }
+      ]
+    }
+  ],
+  "unsupported": []
+}

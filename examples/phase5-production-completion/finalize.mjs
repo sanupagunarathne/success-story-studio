@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFile, mkdir, stat, statfs, writeFile } from 'node:fs/promises';
+import { resolve, relative } from 'node:path';
+import { runProcess } from '../../bridge/process.mjs';
+import { loadConfig } from '../../bridge/config.mjs';
+import { sha } from '../../visual/common.mjs';
+import { root, read, save, hashes } from './evidence.mjs';
+const result = await read(resolve(root, 'completion-result.json'));
+assert.equal(result.status, 'completed'); assert.equal(result.stage, 'verified');
+const jobRoot = resolve('production/jobs/video', result.jobId), project = resolve(jobRoot, 'project');
+const job = await read(resolve(jobRoot, 'job.json')), verified = await read(resolve(project, 'review/verification.json'));
+assert(verified.technicalPassed && verified.fullDecodePassed && verified.audioPlacementPassed);
+const videoStream = verified.probe.streams.find(stream => stream.codec_type === 'video');
+const audioStream = verified.probe.streams.find(stream => stream.codec_type === 'audio');
+assert.equal(videoStream.codec_name, 'h264'); assert.equal(audioStream.codec_name, 'aac');
+assert.equal(sha(await readFile(result.finalMp4)), verified.outputSha256);
+const inputs = await read(resolve(root, 'inputs-before.json'));
+for (const [file, hash] of Object.entries(inputs)) assert.equal(sha(await readFile(resolve(project, relative(resolve(root, 'project'), resolve(file))))), hash, file);
+const preserved = await read(resolve(root, 'preserved-files.json'));
+for (const [file, hash] of Object.entries(preserved)) assert.equal(sha(await readFile(file)), hash, file);
+const resources = await read(resolve(jobRoot, 'resources-attempt-1.json'));
+const config = loadConfig(), prior = await read(resolve('examples/phase5-production-recovery/native-check-command.json'));
+const env = { ...config.env };
+for (const key of Object.keys(env)) if (key.toLowerCase() === 'path') delete env[key];
+Object.assign(env, prior.env);
+const framesRoot = resolve(root, 'decoded-frames'); await mkdir(framesRoot);
+const frames = [];
+for (const time of [3, 18, 35, 56, 60.417]) {
+  const output = resolve(framesRoot, `at-${time}s.png`);
+  await runProcess(config.ffmpeg, ['-v', 'error', '-ss', String(time), '-i', result.finalMp4, '-frames:v', '1', '-update', '1', output], { env, timeoutMs: 20000, captureFailureOutput: true });
+  frames.push({ time, path: output, sha256: sha(await readFile(output)) });
+}
+const gpu = resources.samples.map(sample => sample.gpu).filter(Boolean).map(line => { const values = line.split(',').map(value => value.trim()); return { usedMiB: Number(values[2]), utilization: Number(values[3]) }; });
+const processRows = resources.samples.flatMap(sample => Array.isArray(sample.processes) ? sample.processes : sample.processes ? [sample.processes] : []);
+await save('final-summary.json', { ...result, videoBytes: (await stat(result.finalMp4)).size, videoSha256: verified.outputSha256, codecs: { video: videoStream.codec_name, audio: audioStream.codec_name }, output: verified.probe, narrationWindows: verified.narrationWindows, fullDecodePassed: verified.fullDecodePassed, audioPlacementPassed: verified.audioPlacementPassed, blankIntervals: verified.blankIntervals, persistedJobStatus: job.status, persistedJobStage: job.stage, preservedFiles: Object.keys(preserved).length, unchangedCompositionInputs: Object.keys(inputs).length, frames, resources: { samples: resources.samples.length, elapsedSeconds: resources.elapsedSeconds, cpuModel: resources.cpuModel, initialDiskFreeBytes: resources.initialDiskFreeBytes, logicalArtifactBytes: resources.logicalArtifactBytes, hostTotalRamBytes: resources.hostTotalRamBytes, minimumFreeRamBytes: Math.min(...resources.samples.map(s => s.hostFreeRamBytes)), peakParentRssBytes: Math.max(...resources.samples.map(s => s.nodeRssBytes)), parentCpuMicroseconds: resources.samples.at(-1).nodeCpu, peakWholeGpuMemoryMiB: gpu.length ? Math.max(...gpu.map(s => s.usedMiB)) : null, peakWholeGpuUtilization: gpu.length ? Math.max(...gpu.map(s => s.utilization)) : null, measuredProcessRows: processRows.length, peakNamedProcessRssBytes: processRows.length ? Math.max(...processRows.map(p => p.WorkingSet64)) : null, caveat: resources.caveat } });
+console.log(JSON.stringify({ video: result.finalMp4, renderSeconds: result.nativeRenderSeconds, preservedFiles: Object.keys(preserved).length, decodedFrames: frames.length }));

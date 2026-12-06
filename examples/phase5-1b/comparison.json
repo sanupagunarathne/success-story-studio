@@ -1,0 +1,3427 @@
+{
+  "baseline": {
+    "durationSeconds": 64.39333333333333,
+    "beats": 9,
+    "units": 15,
+    "coverage": true,
+    "compilerCompatible": true,
+    "errors": [],
+    "capabilityGaps": [],
+    "diagnostics": {
+      "UNINFORMATIVE_LABEL": 1,
+      "REQUESTED_ENTITY_INTRODUCTION": 1,
+      "PROLONGED_DEVELOPMENT": 2,
+      "MISSING_FACTUAL_BINDING": 1,
+      "PURPOSE_FROM_OTHER_NARRATION_SPAN": 1,
+      "LITERAL_RELATIONSHIP_REVIEW": 1,
+      "PLACEMENT_ADJUSTED": 1,
+      "STATIC_CAMERA_MOVEMENT": 7,
+      "EDITORIAL_FACTUAL_REVIEW_REQUIRED": 1,
+      "LIGHTING_INTENT_ONLY": 1
+    },
+    "cameraWarningCount": 7,
+    "motionInspected": true,
+    "prolongedDevelopmentWarnings": 2,
+    "adjacentTransformRepeats": 2,
+    "actions": {
+      "illuminate": 1,
+      "transform": 4,
+      "assemble": 1,
+      "disassemble": 1,
+      "hold": 1,
+      "connect": 1
+    },
+    "cameras": {
+      "detail": 6,
+      "follow": 1,
+      "hold": 1,
+      "establish": 1
+    },
+    "intensityValues": [
+      0.7,
+      0.6
+    ],
+    "lightingIntents": [
+      "white"
+    ],
+    "focalCompositions": [
+      [
+        [
+          "lamp"
+        ],
+        [
+          "team"
+        ]
+      ],
+      [
+        [
+          "lamp"
+        ],
+        [
+          "lamp"
+        ]
+      ],
+      [
+        [
+          "lamp"
+        ],
+        [
+          "lamp",
+          "team"
+        ]
+      ]
+    ],
+    "literalBeats": 9,
+    "literalBeatsWithoutClaim": 1,
+    "openingSeconds": 13.666666666666666,
+    "model": {
+      "modelSeconds": 329.9758093000001,
+      "promptTokens": 26308,
+      "outputTokens": 3190,
+      "repairCalls": 2,
+      "calls": 17
+    },
+    "sessionSeconds": 52.968311199999995,
+    "reusedStages": 14,
+    "editorial": null,
+    "note": "Counts describe variation and diagnostics, not a measured creative-quality score or factual approval."
+  },
+  "runs": {
+    "lamp-final-fresh": {
+      "failure": {
+        "code": "MODEL_FAILED",
+        "message": "Ollama HTTP 500",
+        "elapsedSeconds": 176.0189868
+      }
+    },
+    "lamp-final-resumed": {
+      "failure": {
+        "code": "MODEL_FAILED",
+        "message": "Ollama HTTP 500",
+        "elapsedSeconds": 29.9162925
+      }
+    },
+    "lamp-final-resumed-2": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 239.93008799999998
+      }
+    },
+    "lamp-final-v5": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 337.69200559999996,
+        "failureArtifact": "generation/b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d/failure-ecfce3522e7a95cb2cbd32772b008ba0f1aa6c071ff6b2c74524f97155710846.json"
+      },
+      "failedSession": {
+        "calls": 18,
+        "repairCalls": 1,
+        "reusedStages": 0,
+        "modelSeconds": 335.99358660000007,
+        "promptTokens": 45821,
+        "outputTokens": 3138
+      }
+    },
+    "lamp-final-v6": {
+      "durationSeconds": 64.39333333333333,
+      "beats": 16,
+      "units": 23,
+      "coverage": true,
+      "compilerCompatible": true,
+      "errors": [],
+      "capabilityGaps": [],
+      "diagnostics": {
+        "WEAK_CONTINUITY": 2,
+        "REPETITIVE_STAGING": 6,
+        "INTENTIONAL_HOLD_REVIEW": 1,
+        "UNUSED_ENTITY": 3,
+        "REPEATED_TRANSFORMATION_REVIEW": 2,
+        "LITERAL_ACTION_REVIEW": 4,
+        "PLACEMENT_ADJUSTED": 1,
+        "UNJUSTIFIED_HOLD": 1,
+        "LONG_UNCHANGED_BEAT": 1,
+        "STATIC_CAMERA_MOVEMENT": 11,
+        "EDITORIAL_FACTUAL_REVIEW_REQUIRED": 1,
+        "LIGHTING_INTENT_ONLY": 1
+      },
+      "cameraWarningCount": 11,
+      "motionInspected": true,
+      "prolongedDevelopmentWarnings": 0,
+      "adjacentTransformRepeats": 2,
+      "actions": {
+        "illuminate": 1,
+        "introduce": 1,
+        "assemble": 9,
+        "transform": 3,
+        "hold": 2
+      },
+      "cameras": {
+        "hold": 3,
+        "establish": 1,
+        "detail": 12
+      },
+      "intensityValues": [
+        0.8,
+        0.7,
+        0.75
+      ],
+      "lightingIntents": [
+        "bright",
+        "warm",
+        "gold",
+        "fell"
+      ],
+      "focalCompositions": [
+        [
+          [
+            "lamp"
+          ],
+          [
+            "lamp"
+          ]
+        ],
+        [
+          [
+            "team"
+          ],
+          [
+            "team"
+          ]
+        ],
+        [
+          [
+            "lamp"
+          ],
+          [
+            "team"
+          ]
+        ],
+        [
+          [
+            "lamp"
+          ],
+          [
+            "lamp",
+            "team"
+          ]
+        ]
+      ],
+      "literalBeats": 10,
+      "literalBeatsWithoutClaim": 0,
+      "openingSeconds": 4.166666666666667,
+      "model": {
+        "modelSeconds": 569.081144,
+        "promptTokens": 78908,
+        "outputTokens": 5183,
+        "repairCalls": 0,
+        "calls": 30
+      },
+      "sessionSeconds": 571.0272001999999,
+      "reusedStages": 0,
+      "editorial": {
+        "issues": [
+          {
+            "beat": 1,
+            "code": "CAMERA",
+            "reason": "Establish shot lacks a clear narrative hook. The narration immediately states the lamp's brightness without establishing a visual context or immediate problem. The 'establish' camera direction is passive and doesn't draw the viewer in."
+          },
+          {
+            "beat": 4,
+            "code": "REPETITION",
+            "reason": "The phrase 'assemble' is used repeatedly (beats 3, 4, 9, 13, 14, 15) without variation. This creates a monotonous rhythm and reduces the impact of the action. Consider alternative verbs or descriptions."
+          },
+          {
+            "beat": 6,
+            "code": "CAPTION",
+            "reason": "The caption at beat 6 is empty. This is a missed opportunity to reinforce the core concept of the scene – the lamp's transformative effect. A brief visual cue or descriptive element would improve clarity."
+          },
+          {
+            "beat": 7,
+            "code": "SEMANTIC_MISMATCH",
+            "reason": "The narration states 'the light needed direction, not more parts,' but the visual action at beat 7 is simply the lamp being moved closer. The semantic connection between the narration and the visual is weak and requires further elaboration."
+          },
+          {
+            "beat": 9,
+            "code": "REPETITION",
+            "reason": "The action 'assemble' is repeated again. This is a redundant action and does not contribute to the narrative progression."
+          },
+          {
+            "beat": 12,
+            "code": "PACING",
+            "reason": "The extended 'while the rest of the room stayed quiet' segment (beats 12) feels like an unnecessary pause. It disrupts the momentum of the scene and doesn’t contribute meaningfully to the story's progression. Consider condensing or removing"
+          },
+          {
+            "beat": 14,
+            "code": "REPETITION",
+            "reason": "The action 'assemble' is repeated again. This is a redundant action and does not contribute to the narrative progression."
+          },
+          {
+            "beat": 15,
+            "code": "CAMERA",
+            "reason": "The narration states 'its light fell on another unfinished idea,' but the camera shot at beat 15 simply shows the lamp. A more dynamic camera movement or a close-up of the lamp would better illustrate this concept."
+          }
+        ],
+        "repairs": [
+          {
+            "beat": 1,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 4,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 6,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 7,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          }
+        ],
+        "deferred": [
+          9,
+          12,
+          14,
+          15
+        ]
+      },
+      "note": "Counts describe variation and diagnostics, not a measured creative-quality score or factual approval.",
+      "session": {
+        "cached": false,
+        "reusedStages": 0,
+        "calls": 30,
+        "elapsedSeconds": 571.3740886
+      },
+      "rawModelDirectionMatches": true
+    },
+    "lamp-final-v7": {
+      "durationSeconds": 64.39333333333333,
+      "beats": 16,
+      "units": 23,
+      "coverage": true,
+      "compilerCompatible": true,
+      "errors": [],
+      "capabilityGaps": [],
+      "diagnostics": {
+        "WEAK_CONTINUITY": 2,
+        "REPETITIVE_STAGING": 6,
+        "INTENTIONAL_HOLD_REVIEW": 1,
+        "UNUSED_ENTITY": 3,
+        "REPEATED_TRANSFORMATION_REVIEW": 2,
+        "LITERAL_ACTION_REVIEW": 4,
+        "PLACEMENT_ADJUSTED": 1,
+        "UNJUSTIFIED_HOLD": 1,
+        "LONG_UNCHANGED_BEAT": 1,
+        "STATIC_CAMERA_MOVEMENT": 11,
+        "EDITORIAL_FACTUAL_REVIEW_REQUIRED": 1,
+        "LIGHTING_INTENT_ONLY": 1
+      },
+      "cameraWarningCount": 11,
+      "motionInspected": true,
+      "prolongedDevelopmentWarnings": 0,
+      "adjacentTransformRepeats": 2,
+      "actions": {
+        "illuminate": 1,
+        "introduce": 1,
+        "assemble": 9,
+        "transform": 3,
+        "hold": 2
+      },
+      "cameras": {
+        "hold": 3,
+        "establish": 1,
+        "detail": 12
+      },
+      "intensityValues": [
+        0.8,
+        0.7,
+        0.75
+      ],
+      "lightingIntents": [
+        "bright",
+        "warm",
+        "gold",
+        "fell"
+      ],
+      "focalCompositions": [
+        [
+          [
+            "lamp"
+          ],
+          [
+            "lamp"
+          ]
+        ],
+        [
+          [
+            "team"
+          ],
+          [
+            "team"
+          ]
+        ],
+        [
+          [
+            "lamp"
+          ],
+          [
+            "team"
+          ]
+        ],
+        [
+          [
+            "lamp"
+          ],
+          [
+            "lamp",
+            "team"
+          ]
+        ]
+      ],
+      "literalBeats": 10,
+      "literalBeatsWithoutClaim": 0,
+      "openingSeconds": 4.166666666666667,
+      "model": {
+        "calls": 32,
+        "repairCalls": 0,
+        "modelSeconds": 577.0113875,
+        "promptTokens": 79416,
+        "outputTokens": 5201
+      },
+      "sessionSeconds": 8.0227427,
+      "reusedStages": 30,
+      "editorial": {
+        "issues": [
+          {
+            "beat": 1,
+            "code": "CAMERA",
+            "reason": "Establish shot lacks a clear narrative hook. The narration immediately states the lamp's brightness without establishing a visual context or immediate problem. The 'establish' camera direction is passive and doesn't draw the viewer in."
+          },
+          {
+            "beat": 4,
+            "code": "REPETITION",
+            "reason": "The phrase 'assemble' is used repeatedly (beats 3, 4, 9, 13, 14, 15) without variation. This creates a monotonous rhythm and reduces the impact of the action. Consider alternative verbs or descriptions."
+          },
+          {
+            "beat": 6,
+            "code": "CAPTION",
+            "reason": "The caption at beat 6 is empty. This is a missed opportunity to reinforce the core concept of the scene – the lamp's transformative effect. A brief visual cue or descriptive element would improve clarity."
+          },
+          {
+            "beat": 7,
+            "code": "SEMANTIC_MISMATCH",
+            "reason": "The narration states 'the light needed direction, not more parts,' but the visual action at beat 7 is simply the lamp being moved closer. The semantic connection between the narration and the visual is weak and requires further elaboration."
+          },
+          {
+            "beat": 9,
+            "code": "REPETITION",
+            "reason": "The action 'assemble' is repeated again. This is a redundant action and does not contribute to the narrative progression."
+          },
+          {
+            "beat": 12,
+            "code": "PACING",
+            "reason": "The extended 'while the rest of the room stayed quiet' segment (beats 12) feels like an unnecessary pause. It disrupts the momentum of the scene and doesn’t contribute meaningfully to the story's progression. Consider condensing or removing"
+          },
+          {
+            "beat": 14,
+            "code": "REPETITION",
+            "reason": "The action 'assemble' is repeated again. This is a redundant action and does not contribute to the narrative progression."
+          },
+          {
+            "beat": 15,
+            "code": "CAMERA",
+            "reason": "The narration states 'its light fell on another unfinished idea,' but the camera shot at beat 15 simply shows the lamp. A more dynamic camera movement or a close-up of the lamp would better illustrate this concept."
+          }
+        ],
+        "repairs": [
+          {
+            "beat": 1,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 4,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 6,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          },
+          {
+            "beat": 7,
+            "status": "applied",
+            "modelCalls": 1,
+            "schemaRetryCalls": 0
+          }
+        ],
+        "captionRepairs": [
+          {
+            "beat": 2,
+            "status": "applied",
+            "originalCaption": "shared",
+            "replacementCaption": "team"
+          },
+          {
+            "beat": 6,
+            "status": "applied",
+            "originalCaption": "problem",
+            "replacementCaption": "Suddenly, the problem looked different:"
+          }
+        ],
+        "deferred": [
+          9,
+          12,
+          14,
+          15
+        ]
+      },
+      "note": "Counts describe variation and diagnostics, not a measured creative-quality score or factual approval.",
+      "session": {
+        "cached": false,
+        "captionRepairOnly": true,
+        "calls": 2,
+        "repairCalls": 0,
+        "reusedStages": 30,
+        "elapsedSeconds": 8.0228792
+      },
+      "rawModelDirectionMatches": true
+    },
+    "lamp-fresh-1": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 285.1193701
+      }
+    },
+    "lamp-resumed-1": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 46.6767747
+      }
+    },
+    "lamp-resumed-2": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 533.3446481
+      }
+    },
+    "lamp-v3-fresh": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 64.127563
+      }
+    },
+    "lamp-v3-retry": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 140.9531084
+      }
+    },
+    "lamp-v4-fresh": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 310.781615,
+        "failureArtifact": "generation/3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665/failure-34a5f8fa8e9502834ab5ddf88889324f480452a65c33a151f3884d46f36e3ec5.json"
+      },
+      "failedSession": {
+        "calls": 18,
+        "repairCalls": 1,
+        "reusedStages": 0,
+        "modelSeconds": 309.5442163000001,
+        "promptTokens": 45905,
+        "outputTokens": 2936
+      }
+    },
+    "second-final-fresh": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 62.681290999999995
+      }
+    },
+    "second-final-fresh-2": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 165.54154379999997
+      }
+    },
+    "second-final-v6": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 101.1786996,
+        "failureArtifact": "generation/37f68ee1086137772334adefcac789a45fb00280cadb509e688bd3593189fc2f/failure-408bf189804578c1047454d2cffac103372fa2113ea22134284935e6adc06ea8.json"
+      },
+      "failedSession": {
+        "calls": 2,
+        "repairCalls": 1,
+        "reusedStages": 0,
+        "modelSeconds": 100.9980535,
+        "promptTokens": 3884,
+        "outputTokens": 851
+      }
+    },
+    "second-final-v7": {
+      "failure": {
+        "code": "INVALID_MODEL_OUTPUT",
+        "message": "Model failed schema validation after one repair",
+        "elapsedSeconds": 78.0008606,
+        "failureArtifact": "generation/d6fc00da028c84db365d808e47586742cde9dfc58dc71cb4e15ed7e52acf0ebe/failure-5ff47215cd9b1ebcc873c0a09a6835654583ced4fc9489c7fb9a226d4ba60de2.json"
+      },
+      "failedSession": {
+        "calls": 2,
+        "repairCalls": 1,
+        "reusedStages": 0,
+        "modelSeconds": 77.7813199,
+        "promptTokens": 3884,
+        "outputTokens": 851
+      }
+    },
+    "second-v3-fresh": {
+      "failure": {
+        "code": "INVALID_CREATIVE_DIRECTION",
+        "message": "Beat 7: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection; Beat 11: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection; Beat 13: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection",
+        "elapsedSeconds": 621.4713415
+      },
+      "draft": {
+        "durationSeconds": 65.929333,
+        "beats": 15,
+        "units": 19,
+        "coverage": true,
+        "compilerCompatible": false,
+        "errors": [
+          "Beat 7: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection",
+          "Beat 11: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection",
+          "Beat 13: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection"
+        ],
+        "capabilityGaps": [
+          "Distinct environment identities need an environment transition adapter"
+        ],
+        "diagnostics": {
+          "REQUESTED_ENTITY_INTRODUCTION": 1,
+          "INTENTIONAL_HOLD_REVIEW": 3,
+          "REPETITIVE_STAGING": 5,
+          "EDITORIAL_FACTUAL_REVIEW_REQUIRED": 1,
+          "LIGHTING_INTENT_ONLY": 1
+        },
+        "cameraWarningCount": null,
+        "motionInspected": false,
+        "prolongedDevelopmentWarnings": 0,
+        "adjacentTransformRepeats": 0,
+        "actions": {
+          "introduce": 1,
+          "hold": 14,
+          "refine": 1
+        },
+        "cameras": {
+          "establish": 3,
+          "hold": 9,
+          "detail": 3
+        },
+        "intensityValues": [
+          0.8,
+          0.7
+        ],
+        "lightingIntents": [
+          "warm",
+          "muted_grey",
+          "warm_muted",
+          "warm-muted"
+        ],
+        "focalCompositions": [
+          [
+            [
+              "mara"
+            ],
+            []
+          ],
+          [
+            [
+              "mara"
+            ],
+            [
+              "phone"
+            ]
+          ],
+          [
+            [
+              "mara"
+            ],
+            [
+              "mara",
+              "phone"
+            ]
+          ]
+        ],
+        "literalBeats": 15,
+        "literalBeatsWithoutClaim": 0,
+        "openingSeconds": 1.7,
+        "model": {
+          "calls": 29,
+          "repairCalls": 2,
+          "modelSeconds": 620.1791488999999,
+          "promptTokens": 62675,
+          "outputTokens": 6246
+        },
+        "sessionSeconds": 621.4713415,
+        "reusedStages": 0,
+        "editorial": {
+          "issues": [
+            {
+              "beat": 3,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated without a clear narrative purpose. This creates a static, visually uninteresting moment. The visual effect is simply holding the camera on Mara, which doesn't contribute to the story's development or"
+            },
+            {
+              "beat": 4,
+              "code": "REPETITION",
+              "reason": "Similar to beat 3, the 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn't advance the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            },
+            {
+              "beat": 5,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn’t contribute to the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            },
+            {
+              "beat": 6,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn’t contribute to the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            },
+            {
+              "beat": 7,
+              "code": "CAPTION",
+              "reason": "The caption is missing. A caption is needed to provide context for the shot and guide the viewer's attention."
+            },
+            {
+              "beat": 11,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn’t contribute to the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            },
+            {
+              "beat": 13,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn’t contribute to the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            },
+            {
+              "beat": 14,
+              "code": "REPETITION",
+              "reason": "The 'hold' operation on Mara is repeated. This repetition is visually uninteresting and doesn’t contribute to the narrative. The shot should be replaced with a more dynamic action or a change in focus."
+            }
+          ],
+          "repairs": [
+            {
+              "beat": 3,
+              "status": "applied",
+              "modelCalls": 2,
+              "schemaRetryCalls": 1
+            },
+            {
+              "beat": 4,
+              "status": "applied",
+              "modelCalls": 1,
+              "schemaRetryCalls": 0
+            },
+            {
+              "beat": 5,
+              "status": "applied",
+              "modelCalls": 2,
+              "schemaRetryCalls": 1
+            },
+            {
+              "beat": 6,
+              "status": "applied",
+              "modelCalls": 1,
+              "schemaRetryCalls": 0
+            }
+          ],
+          "deferred": [
+            7,
+            11,
+            13,
+            14
+          ]
+        },
+        "note": "Counts describe variation and diagnostics, not a measured creative-quality score or factual approval.",
+        "rawModelDirectionMatches": true
+      }
+    }
+  },
+  "development": {
+    "calls": 188,
+    "repairCalls": 19,
+    "modelSeconds": 3709.524922,
+    "promptTokens": 433021,
+    "outputTokens": 36587,
+    "measuredResponses": 186,
+    "unmeasuredRequests": 2
+  },
+  "originalIntegrity": {
+    "examples\\phase5-1\\acceptance\\audio-job.json": true,
+    "examples\\phase5-1\\acceptance\\global-direction.json": true,
+    "examples\\phase5-1\\acceptance\\http-smoke.json": true,
+    "examples\\phase5-1\\acceptance\\narration.txt": true,
+    "examples\\phase5-1\\acceptance\\performance-summary.json": true,
+    "examples\\phase5-1\\acceptance\\performance.json": true,
+    "examples\\phase5-1\\acceptance\\prior-audio-1b158b38-69d9-43f2-b3c3-67152b122a96.json": true,
+    "examples\\phase5-1\\acceptance\\request.json": true,
+    "examples\\phase5-1\\acceptance\\result.json": true,
+    "examples\\phase5-1\\acceptance\\semantic-plan.json": true,
+    "examples\\phase5-1\\acceptance\\single-probe.json": true,
+    "examples\\phase5-1\\acceptance\\timing.json": true,
+    "examples\\phase5-1\\acceptance\\validation.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\batch-0-01b151d6db4305c599531d2ca5d9851679b2aaf7f3818251d715b4c0ee846244-attempt-90b3982600b7d39415ee7e812d8297f32df4f7fc6b0ebcf486dcb5893aca4f85.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\batch-0-01b151d6db4305c599531d2ca5d9851679b2aaf7f3818251d715b4c0ee846244-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\batch-0-27b1135df74929ab5ce9368951206c7d544f89464809bcce68ff9a600d426d4c-attempt-eeccb02dd80814e3445ff15205598faf4560de71bcb12eb7446d250bee095659.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\batch-0-27b1135df74929ab5ce9368951206c7d544f89464809bcce68ff9a600d426d4c-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-bc159a31323035bba97bd1cc8bc292bcf2d3b510ca1a06df64bbaac174e7471d-attempt-45899aa4778a5ae5282231415df9155596ca760512575561a4f8a33d5bc9ea8f.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-bc159a31323035bba97bd1cc8bc292bcf2d3b510ca1a06df64bbaac174e7471d-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-bc159a31323035bba97bd1cc8bc292bcf2d3b510ca1a06df64bbaac174e7471d.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2-attempt-4fbb6919c8605b607f5929165d17a19beb85dddcdd8fafb8fe9c34995d0262fa.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2-attempt-81392800bbbab10a919d9b0cc8ddc5f072c94c717ee6cc92507c89141450bd8a.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-0-0-e15fda660941ed2177db2300d1ee0d2d85c3ef3446d9846d9e095c4e5ef357a2.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-86e24a8b1a1792b00c83fff3dc70f74a4a55373e343616f39bd9e2f98c20a412-attempt-a0a53e051d765664fa5f1a159999414367ce8b22d4f1b5954e387e5c5819fcd2.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-86e24a8b1a1792b00c83fff3dc70f74a4a55373e343616f39bd9e2f98c20a412-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-86e24a8b1a1792b00c83fff3dc70f74a4a55373e343616f39bd9e2f98c20a412.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-9913c8d3b3ce7d50619b9987a538fde0f297679aa2686a6e64d380728285a372-attempt-a051873388c6e452aa2d2f9cb81242b5d02766312f56e89a506cbf1f1bd56931.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-9913c8d3b3ce7d50619b9987a538fde0f297679aa2686a6e64d380728285a372-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-0-9913c8d3b3ce7d50619b9987a538fde0f297679aa2686a6e64d380728285a372.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-4664d129f2a3d7db60dc6da7a3c34252bf5dae270e3e1ad8df3d0506f6ab704c-attempt-5fcddbbe5e9b4fbc6c0fabc602549e429eac61db775a64e06d625afa45b74395.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-4664d129f2a3d7db60dc6da7a3c34252bf5dae270e3e1ad8df3d0506f6ab704c-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-4664d129f2a3d7db60dc6da7a3c34252bf5dae270e3e1ad8df3d0506f6ab704c.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-a036ccca03d721bedc8530fba15ed78ec4e05b08f452c9608fa7231a535ed6de-attempt-9c180d02c988d9e327b743f66613dbb1d4ec6ebd4dd1a255a09883b6f95e43ab.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-a036ccca03d721bedc8530fba15ed78ec4e05b08f452c9608fa7231a535ed6de-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-1-a036ccca03d721bedc8530fba15ed78ec4e05b08f452c9608fa7231a535ed6de.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-5af7249ff2e2d961fc1aa1c8cc6b02282a588b8b8215b7f93a70bde1a1bdd3af-attempt-450b27075823345da55b638787f274bed9fe545ed0977f73bf3dcf7b94eb49fb.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-5af7249ff2e2d961fc1aa1c8cc6b02282a588b8b8215b7f93a70bde1a1bdd3af-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e-attempt-e52b52efedfd72ec661ba010995b04940033d4b9207f37821a34253ebb93737f.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e-attempt-f939f47261734a30d9687a04e9f586855fabe1b29ca792f83777041ae0e48679.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-12-2-87f14c8f86b5c3d98b1b58288574e0dfdeae78a1c56a3d025dbc362bd529020e.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-50b2d66a8cbe07eb8f8234e61c8cc06c5280ea4ff7591252f5c91b786b0f20dd-attempt-974be1a42e876d0a2f4eb7c3bcfc7eb6654364a689b623843dc08de1c8c0b865.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-50b2d66a8cbe07eb8f8234e61c8cc06c5280ea4ff7591252f5c91b786b0f20dd-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-50b2d66a8cbe07eb8f8234e61c8cc06c5280ea4ff7591252f5c91b786b0f20dd.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-69b8cbeba42d0b5c846c40daf983298646a8fd41f1c8528e1e38990c63546788-attempt-3797dc7e7acdf7a3aa587891073f6041c6be9b2e9471bca402e28d5572edc933.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-69b8cbeba42d0b5c846c40daf983298646a8fd41f1c8528e1e38990c63546788-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-3-0-69b8cbeba42d0b5c846c40daf983298646a8fd41f1c8528e1e38990c63546788.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-8908c16fb971bf02faa4057f5e0736721af805ee442dabfa13b93e89ea0f9b14-attempt-b2dde50ec4108dd58d6e3999c25423b6276c0a9167a9006e8b8256a307630fa5.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-8908c16fb971bf02faa4057f5e0736721af805ee442dabfa13b93e89ea0f9b14-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-8908c16fb971bf02faa4057f5e0736721af805ee442dabfa13b93e89ea0f9b14.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-b4af2e0315c9248fe56c62f62ba5678352235fb92f17b5e4495ab93cfa2c0a76-attempt-bebabc06bc212a59191e290781ed22923e5156f2791d043562b85147ea41b4e0.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-b4af2e0315c9248fe56c62f62ba5678352235fb92f17b5e4495ab93cfa2c0a76-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-0-b4af2e0315c9248fe56c62f62ba5678352235fb92f17b5e4495ab93cfa2c0a76.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-b7cae2a9a69f84b69834bc5cfac8feb4a78dc4864158f58bde91909d8c396072-attempt-bd532d865a477b4d7ec00367948dd607650ca57781eba14761a53f3d00567c28.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-b7cae2a9a69f84b69834bc5cfac8feb4a78dc4864158f58bde91909d8c396072-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-b7cae2a9a69f84b69834bc5cfac8feb4a78dc4864158f58bde91909d8c396072.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-df1650cd2a2caee00cd579365128ea954ce19ddeaceecfa3aaa297ed17d5e8b1-attempt-77b2c9b3fd6a2034446d1981151adfa5bc81e001d062417fdf37708880acb1d4.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-df1650cd2a2caee00cd579365128ea954ce19ddeaceecfa3aaa297ed17d5e8b1-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-6-1-df1650cd2a2caee00cd579365128ea954ce19ddeaceecfa3aaa297ed17d5e8b1.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-b8f2500fa83ac9df1f9ff1bcd8fb7deceda5bf772892be000035ee06eb989136-attempt-7119f69a37b89fa6cd181d741be45250d41f032fe2e189b6f901c347eb29ef9b.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-b8f2500fa83ac9df1f9ff1bcd8fb7deceda5bf772892be000035ee06eb989136-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-b8f2500fa83ac9df1f9ff1bcd8fb7deceda5bf772892be000035ee06eb989136.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-bc5190f83362dbed3bbfab0dcebd4b45c9e198e9bff250f44a319fffb1556496-attempt-62cff19473686a164486259982f87fd8a747d856091f8552bcf21536124b17a9.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-bc5190f83362dbed3bbfab0dcebd4b45c9e198e9bff250f44a319fffb1556496-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-0-bc5190f83362dbed3bbfab0dcebd4b45c9e198e9bff250f44a319fffb1556496.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-99aa19f4bb49d0efda5af1b14be7d62e7054465e9f49ad41d99b4bf1d7bd819c-attempt-4a37084fb149f6399784c81d72cf55e9ec1a874b75d2eca43df4892610dc9881.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-99aa19f4bb49d0efda5af1b14be7d62e7054465e9f49ad41d99b4bf1d7bd819c-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-99aa19f4bb49d0efda5af1b14be7d62e7054465e9f49ad41d99b4bf1d7bd819c.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-9ca0804a3b96259ed3fb949ef775fa657e7e7e87757be9de642d09e7e7640fcd-attempt-f763bf86f3bf23ee4a72eaadefc05e538f6e6d44f2820ae4889e877afb747e20.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-9ca0804a3b96259ed3fb949ef775fa657e7e7e87757be9de642d09e7e7640fcd-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\beat-9-1-9ca0804a3b96259ed3fb949ef775fa657e7e7e87757be9de642d09e7e7640fcd.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\failure-67bd001471033d6f0847b67dc6ba5bc8dc49c81119cbc45961ba39d209d1e3d1.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\failure-730e82c43d7a7e42dad4bdef6fe22defc675aa3b54d4235a7a095cf3699f35e8.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\failure-99a12ea9a46cdbc5ef6a2205e1e045bec5e658aac341652577a39c89575fe60a.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\failure-9feb8d6daf546433c2b947331b8a20f09b8755a79c0e473a68d03dc5f45a8287.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\failure-d84f38ed7cce77471df5976c9a4fe82a4e6da1121f282e82b24c4a74f4e5b040.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\global-465fdb104c18a1902e7a3fff9293ce1c77b3c2c2e73badcbedb045db2e8dcdef-attempt-c5ad02aaed1fc1b9462c06e78d4f9ba04a962bbb071c5b8cc90025b3c0220e00.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\global-465fdb104c18a1902e7a3fff9293ce1c77b3c2c2e73badcbedb045db2e8dcdef-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\global-465fdb104c18a1902e7a3fff9293ce1c77b3c2c2e73badcbedb045db2e8dcdef.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-b4f356b5c4463c4a66fef5b1865c749532be99b871151f2a373f654694e5908a-attempt-794e330485013504921be45e0cbc2264e16b070924c4d7eecf40f2160ddb2117.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-b4f356b5c4463c4a66fef5b1865c749532be99b871151f2a373f654694e5908a-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-b4f356b5c4463c4a66fef5b1865c749532be99b871151f2a373f654694e5908a.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-efe116427d570f791c4017208b952c1c056895b54f6faf210b8238a5ba14672e-attempt-55ceb7aa0ca988feafaa97557391c7f18473b62ad56d6a89e9f02a4d0df2b734.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-efe116427d570f791c4017208b952c1c056895b54f6faf210b8238a5ba14672e-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-0-efe116427d570f791c4017208b952c1c056895b54f6faf210b8238a5ba14672e.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-12-3a680c8db803fc71d3f43668018f52cd009f5d1dcd4c622c3ab14bb0488f2e48-attempt-76128f60ae06f53f9bf6b006b5b8dcf51e0fb93a561f2dc74bfe1af0e17b93ce.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-12-3a680c8db803fc71d3f43668018f52cd009f5d1dcd4c622c3ab14bb0488f2e48-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-12-3a680c8db803fc71d3f43668018f52cd009f5d1dcd4c622c3ab14bb0488f2e48.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-3-15862a95a08d94655a20925b37129180fdc45994a90bb2c9be5647d5835d3cd7-attempt-f38d7d921b061112a2fa67e51dcd6bf968b5bff413f7554c8dacd9d8505a3bf5.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-3-15862a95a08d94655a20925b37129180fdc45994a90bb2c9be5647d5835d3cd7-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-3-15862a95a08d94655a20925b37129180fdc45994a90bb2c9be5647d5835d3cd7.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-6-6bb7a1b2eca65bd1ded51d2c3b8253b5bdf029267378121f069e60041e3521b2-attempt-0bcd9f20bdd92a5d93ce12094eaba42e77a367cae0c65b865464963ed9ccd54f.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-6-6bb7a1b2eca65bd1ded51d2c3b8253b5bdf029267378121f069e60041e3521b2-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-6-6bb7a1b2eca65bd1ded51d2c3b8253b5bdf029267378121f069e60041e3521b2.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-9-0fe97c8966dfce3226215ed27703f5fc063fcb851ed2f1be3e91b96d2b04f34f-attempt-f5af3141bc9a59055c8818e98efb62a342cb04d911189f1161a2c5ab2503b978.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-9-0fe97c8966dfce3226215ed27703f5fc063fcb851ed2f1be3e91b96d2b04f34f-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\partition-9-0fe97c8966dfce3226215ed27703f5fc063fcb851ed2f1be3e91b96d2b04f34f.json": true,
+    "examples\\phase5-1\\acceptance\\generation\\request.json": true,
+    "examples\\phase5-1\\acceptance\\development-attempts\\global-v5.1.0\\87621f61e5ca3cc8c6c2520760915560920aa0a632d7f6ac6dbdb8c18e2463da\\failure-062f3e3bf51ed9c35b8ad357e268326dd557e644f3454c31e97167d810ce2fac.json": true,
+    "examples\\phase5-1\\acceptance\\development-attempts\\global-v5.1.0\\87621f61e5ca3cc8c6c2520760915560920aa0a632d7f6ac6dbdb8c18e2463da\\global-292c60a5cec7b07c4b64132d4b359f70e7b61d4c66d3c4fe30f42d485c57b0e8-attempt-6696ff57ef51b6ae376678e15d96ed08d7cc2a5a4f1a8b9259986a31a6259383.json": true,
+    "examples\\phase5-1\\acceptance\\development-attempts\\global-v5.1.0\\87621f61e5ca3cc8c6c2520760915560920aa0a632d7f6ac6dbdb8c18e2463da\\global-292c60a5cec7b07c4b64132d4b359f70e7b61d4c66d3c4fe30f42d485c57b0e8-prompt.json": true,
+    "examples\\phase5-1\\acceptance\\development-attempts\\global-v5.1.0\\87621f61e5ca3cc8c6c2520760915560920aa0a632d7f6ac6dbdb8c18e2463da\\request.json": true
+  },
+  "attempts": [
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-0-0-3792913e5e02353c2f41da0f3f0b605bd8dd1f14c3fdbf7a5263605595e11711-attempt-d41aa26fdbd8405c431f9cbc0b5bed23d9c5392453926619975b1483a470f1f1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.2586391,
+          "loadSeconds": 5.5899273,
+          "promptTokens": 2066,
+          "outputTokens": 224,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-0-0-39ac830133ad42cd6d0113ac19537a7ab47c6ea2c26097bb2179709fdc60ff31-attempt-f5db27b7aa216637c821f0e982b85b66bcbf346a1b97d56fbf75bd210419b03a.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.6579025,
+          "loadSeconds": 0.0210016,
+          "promptTokens": 2079,
+          "outputTokens": 241,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 20.7532248,
+          "loadSeconds": 0.0220411,
+          "promptTokens": 2097,
+          "outputTokens": 236,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Opening cannot match a nonexistent previous beat"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-0-1-9fdd68c4b30fd48b8f6edabc4a5d28f3280b6b7043b748b4b87c8e2fb6b11ec8-attempt-888fed0b7e3b55fc1eb9e58221318f72e328087abc766f45d706a980a99eeda8.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.4010438,
+          "loadSeconds": 0.0109306,
+          "promptTokens": 2110,
+          "outputTokens": 266,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-0-1-a81ddf5a18c670549a0a2e95245fa4a92c90caf776e361431b787fc98361087c-attempt-6ca7ddc3e8487fc11506be6608066ace75ac66e6430c9e324bbae2f15ecc8e02.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 30.5906656,
+          "loadSeconds": 0.0175963,
+          "promptTokens": 3244,
+          "outputTokens": 236,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-0-2-3b0d37ec11119d17a696b0953b98f8e1179a8c126945920214815e994c159086-attempt-1710423c35c505e951293f3b647e7e934515e1d5c5f5db17afee375230f5a642.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.749686,
+          "loadSeconds": 0.0299029,
+          "promptTokens": 3198,
+          "outputTokens": 154,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-0-2-7d02fbdbb38eaac355c5d2eedd45c863131fde1e90bf7a877d24083657e20a5e-attempt-48f420404621416f394d84e0aa695cfe74633dec0ac9f6635be330f26cf17d8c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.8097109,
+          "loadSeconds": 0.022593,
+          "promptTokens": 2082,
+          "outputTokens": 241,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-12-0-d7fcf0c429daa4fb612a81ea85be20727ec97141a4065f6d5a9f5dba438e0a46-attempt-836fb2d713287d27c5c8ce1da858fee31e397bf7c9e7a17acbef698373d18aa3.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.099152,
+          "loadSeconds": 0.0291803,
+          "promptTokens": 3227,
+          "outputTokens": 227,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-12-1-5ac556704be3e3019c271c1014e7832048bf77e39d7094ccb6d850fabea87420-attempt-a4c297133d351c33c915247c4da9962dc1e15f1d03891809a9ef6f106dfd4500.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.9766565,
+          "loadSeconds": 0.0275163,
+          "promptTokens": 3234,
+          "outputTokens": 222,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-12-2-38bfee38ecc9079906e140af98c406f0f3bdeedf36966b8fbe776f289214267f-attempt-d41bd3d07acfc3ecb6c731f7b86da0a03b924e5dc046a0962083eb8079585f23.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.5245624,
+          "loadSeconds": 0.0173152,
+          "promptTokens": 3211,
+          "outputTokens": 227,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-15-0-2abfe793b5aa26c5d4304dbff4968da62ca152a6b8adc03b3a0465b5870428b1-attempt-296326545349274823da76d569f36c1c76e555528d4d4a36c82e9e9730da68ab.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.8517286,
+          "loadSeconds": 0.0271013,
+          "promptTokens": 3232,
+          "outputTokens": 210,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-15-1-bc675db832c5718b3a85fc8eec29564345695be04ba7fd845cd01d3cae5942a5-attempt-87e98119e400f438ab60b7dc29024ee169ac7b26d27da98b040b5316d092d057.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.1082178,
+          "loadSeconds": 0.0118514,
+          "promptTokens": 3280,
+          "outputTokens": 146,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-18-0-7657f1e56a651af6a71f81045de4922e6b3b103d9d0337e0d47d9999332bdc01-attempt-dc9c41a310068da505a1f0d8756eadba7bfbae6da3665687bd21870e99ebd1c1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.7106318,
+          "loadSeconds": 0.0279374,
+          "promptTokens": 3217,
+          "outputTokens": 244,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-18-1-527defac3407f7015c279638b533239ad18bc947b60bac5cdd91e2b4581dfb36-attempt-5575d3fc12510f6ba0eb079a83131f666658a4080464dce02f8f39b2c361d788.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.3968891,
+          "loadSeconds": 0.025631,
+          "promptTokens": 3227,
+          "outputTokens": 222,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-18-2-663346bacf8c323923affa20efca324d6f6005f3dd7bf2018d8908e1c9119584-attempt-fdbaa88fce5c0d2c430ef5c9580cda34a958560d9a864dead908d2fc4e5319df.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.9497869,
+          "loadSeconds": 0.0166609,
+          "promptTokens": 3241,
+          "outputTokens": 281,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-21-0-02b6db183e539b71f52b845526c082f3406189c6ce1f4d96ed4438dc761a2ae7-attempt-8cc95e74e706fef8fbedec777b35a41ee9bee39cf1183ca3578e8037bc5ac286.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 22.4919104,
+          "loadSeconds": 0.0281556,
+          "promptTokens": 3221,
+          "outputTokens": 226,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-21-1-3c55ec55ad80022b2ac6d12f0d0124b69fc0344a92fb056f35e05da87869bfdc-attempt-e16c2d08e35e4610535cc05b7e989bfcb5dfb4a3b1ec589d6a2c4d1598a47d61.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.5388364,
+          "loadSeconds": 0.0353611,
+          "promptTokens": 3202,
+          "outputTokens": 224,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-21-2-7c8018d24efe535b6ea757e848c22f03a3e4f7c57cf0e129efdb9ca6bdb0f27d-attempt-2f8d45744ebe2338f01d5e39424d9f7e721c3e3c22a1f3166824bc5ac6b2dcaa.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.5955845,
+          "loadSeconds": 0.018375,
+          "promptTokens": 3247,
+          "outputTokens": 216,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-24-0-b083f436725fd816f59b20525ff1f1d2e2ba586e5c71ba91dda647cb052f91e7-attempt-922e1d4b67994a5a1129266eafc970c039233833aa67d028a695d7297ae7b1cd.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 22.0297924,
+          "loadSeconds": 0.0285573,
+          "promptTokens": 3245,
+          "outputTokens": 231,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 23.5125257,
+          "loadSeconds": 0.0471972,
+          "promptTokens": 3290,
+          "outputTokens": 229,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 21: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-3-0-22419c45ba2dcea7e69f833fcd8ec31d047da1ae7c5f778e70bed682c5cd54e4-attempt-e3245755af26320bc4d997b789a02087d246a2e9693069b29b1415d9d688f62b.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.6428817,
+          "loadSeconds": 0.0084452,
+          "promptTokens": 3421,
+          "outputTokens": 240,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-3-0-be72a34298adca8a23de647c04033984e457cc6550a9f1150f940feb1f619ca9-attempt-9e3e97e793d5fe7cee54b31e564d3fb49440c8c8673f8f519b5b0453c63591b4.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.8006587,
+          "loadSeconds": 0.0188044,
+          "promptTokens": 2237,
+          "outputTokens": 227,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-6-0-664a0843acab0ec231cb6df135c8bdefe760a24d13d2a4a2dff36ccafc6e170a-attempt-9e158bb3aa6e58ad2f2ce7261010a393373b266a1a509922bdf401221bad0142.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.5055199,
+          "loadSeconds": 0.0194479,
+          "promptTokens": 2160,
+          "outputTokens": 232,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-6-0-c7c54a076ef57f56f34dcce61e4887b1727f11ed36e053cbe87f2fbbc38e5542-attempt-1f1f1cbaf792eb2ca2d52c7853ca5e33c8461f79d7d89b26452d5260be3c8b4d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.8245295,
+          "loadSeconds": 0.016378,
+          "promptTokens": 3308,
+          "outputTokens": 246,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-6-1-cb26f0e14cf6ccf583b4d1820141450fa450f5d1c3475240899069c1649c48cc-attempt-4cce86f9bd737b20fa44f95bb3c3bb62a33de4cfa9da0fa22063b28854e02820.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.5776165,
+          "loadSeconds": 0.024804,
+          "promptTokens": 3232,
+          "outputTokens": 222,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 20.8712427,
+          "loadSeconds": 0.0398268,
+          "promptTokens": 3276,
+          "outputTokens": 229,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 6: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-6-1-d1cc008748e55f1e3cc448ad75512b275169ef69f8d71a640fb14946f7fbdbe4-attempt-dadf3ec1c0dcbe074880de23381c0d79dfd85b33b2ca30dfd3462846c40db2e7.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.1400087,
+          "loadSeconds": 0.0228536,
+          "promptTokens": 2107,
+          "outputTokens": 266,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\beat-9-0-1d6b5841e4965530e8bef3c1069ae8e66521cac4de410290da7b2d9f3ae0bfca-attempt-748c37e0f7537e1b311e03003a41559a2f2578e7ce026198a1bf0d4bccc23740.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.5326176,
+          "loadSeconds": 0.01862,
+          "promptTokens": 2095,
+          "outputTokens": 221,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 20.5639789,
+          "loadSeconds": 0.0207606,
+          "promptTokens": 2114,
+          "outputTokens": 217,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Unresolved match transition at beat 7"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-9-0-1d6b5841e4965530e8bef3c1069ae8e66521cac4de410290da7b2d9f3ae0bfca-attempt-98d8e654987db9d9ed80e27f259075456e4f7652faf52079f7871611d8ab124e.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 33.0186502,
+          "loadSeconds": 17.430453,
+          "promptTokens": 2095,
+          "outputTokens": 239,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 13.1933385,
+          "loadSeconds": 0.0610434,
+          "promptTokens": 2151,
+          "outputTokens": 209,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Unresolved match transition at beat 7: previous focus is team1, current focus is lamp; both focus lists and transition.anchor must share an ID. Otherwise set BOTH continuity and transition.kind to continue, anchor empty."
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-9-0-47a008d846dbdb9f7f969cacdf0ff76b6015ccfd8907708abd93ba46a403ffb0-attempt-427c4aaa9cea5179600f67996c335265aff932ae6dd178ef8915119bf172d607.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.3373086,
+          "loadSeconds": 0.0185537,
+          "promptTokens": 3228,
+          "outputTokens": 200,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-9-1-ec4bcc7e96c1c6e2c3c96203758167688d99f30319bddc49167d7f9ac060f62a-attempt-234f9bc90ee60c09b3bbda854513f1814ff314fa7564aad4be496e0e63c1d327.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.5513386,
+          "loadSeconds": 0.0160948,
+          "promptTokens": 3245,
+          "outputTokens": 271,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\beat-9-2-9842197e2b631f9ec53e7dacea78976584ac5161434f63033cd828ef81f658ef-attempt-79e5db6402fcbb355af97c2430da960ad5400868adc1f1a8035a13ee15a507ab.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.1381971,
+          "loadSeconds": 0.0216311,
+          "promptTokens": 3227,
+          "outputTokens": 210,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\global-9017bb509a2d59f463f7402fa54e97e1833eb6b222778a72f4afac91c6587c19-attempt-f9594c3d1e9bb5c3b4977d9d4b4e9f6826e3c5d24cb4b140a1d4003e6a33364d.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 46.0441684,
+          "loadSeconds": 9.4249357,
+          "promptTokens": 1607,
+          "outputTokens": 394,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 34.8909007,
+          "loadSeconds": 0.1840979,
+          "promptTokens": 1622,
+          "outputTokens": 412,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Repeated entity label Then"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\partition-0-6fbacda50a045a8da4d9afd1143b678a1309cf79eb15e5bcf77835705fcb9bdc-attempt-229713cf320156921238ec4e05bbca32f00995e9ba6878cd9740352537873331.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.4759552,
+          "loadSeconds": 0.0129484,
+          "promptTokens": 623,
+          "outputTokens": 52,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\partition-12-d2e6081ae7ab95b4634e9329afd134b5d461b047d8a10ee54863e5d73bfb849c-attempt-45b21ebb70feee759c277edf9e05d194f6426098df77b42d9a25766e698222d8.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.0811434,
+          "loadSeconds": 0.0317137,
+          "promptTokens": 592,
+          "outputTokens": 46,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\partition-15-620bf98ce164153bbed21fbc2d17880e7e0707b54b5d2a8cb50d6ff65c1f19a8-attempt-e4fa88ae5a3761d10462f600d695723d567effeeead4cdcc31c1c400775826a1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.5959893,
+          "loadSeconds": 0.0622879,
+          "promptTokens": 647,
+          "outputTokens": 40,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\partition-18-cd1cd159394643d5956d5963c0d2450c397b36939b3a74372a8d6d803fb649bf-attempt-6d97ab1655b4dafb580d64970cf5ec4f91a0ca8b0210a8cd40c83db59352dd39.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.6744718,
+          "loadSeconds": 0.0143485,
+          "promptTokens": 658,
+          "outputTokens": 58,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\partition-21-9569986db48f7c7e51d5266c66c1f37ec22bae94a37794c415a1c0cef43038b1-attempt-de366b96134b130af66565157b9b5cf686fc6b4131727ac67957a75f65971c5a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 5.0955186,
+          "loadSeconds": 0.0188965,
+          "promptTokens": 658,
+          "outputTokens": 58,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\development-v1\\generation\\partition-24-028fe0b6cc1b99f180af2bfd2f06efd1bfc026d9341503b2ffbaee5f445572fa-attempt-b11dcd945b8f31bf27698a3c25561928fc14deb90a89494cf8cd38d81d53fe22.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.2780989,
+          "loadSeconds": 0.017825,
+          "promptTokens": 436,
+          "outputTokens": 40,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\partition-3-aa21ab01f6e11f524ac6094b39ff804dc5a266130dc0cc5f844533e93ec46338-attempt-e90f4ce986ae1e0bda6541e38164593694b0a88ce89fedfec395f30f3cce61e0.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.2076655,
+          "loadSeconds": 0.0213253,
+          "promptTokens": 630,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\partition-6-ab8cbb8b57b773e550bd9c698dcf625cf0d91f846447e3d9169c375738e1ee83-attempt-be42bc2f661e6fd0063232db08d88341a9e1072b28ebcd7765d249346c01afa6.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.8514122,
+          "loadSeconds": 0.0227566,
+          "promptTokens": 579,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-fresh-1\\generation\\7a878c4498f13e9269b1382f6dd0bfffe967ef6b4623fc59c35691244437b169\\partition-9-65193ef1e273dd0d1ca45843050ab5f9afabf6c2c753ac145a5942fb8c4ea726-attempt-40d19a63363eca7ea46a9c75daf8dd7093941a04a54879a14915910f9c9c037e.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.5000561,
+          "loadSeconds": 0.014985,
+          "promptTokens": 545,
+          "outputTokens": 36,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-0-0-8c677b3ef58713bead29d4c7d24ede694f30edeacdee50d5b7bf00e2d23b6511-attempt-25704c718c0eecdbb096e88dbd8311eeccc026fc0a2dbbdbe7f8e16b7bbc952c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.9929176,
+          "loadSeconds": 0.0288489,
+          "promptTokens": 2146,
+          "outputTokens": 223,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-0-1-8eb7d87078b29c39ec00f5a2753664a6870a5dd8822ccffbb22f325b5a8a390a-attempt-496b56339eb887d39c8ad3f1734c7613653f90b32b25d13b5b53c19de3bcdd64.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 22.879669,
+          "loadSeconds": 0.0190691,
+          "promptTokens": 3279,
+          "outputTokens": 225,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-0-0cce6d0192a154eade3b37bb781658bcd2e4ba920cdf0ac212106a5e1fb17a44-attempt-16e17d22048784bedf5e1c9f1044a62b7d1e684896f5e69b7dac9cd2259d516b.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.326033,
+          "loadSeconds": 0.1343576,
+          "promptTokens": 3254,
+          "outputTokens": 215,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-1-629a16fe1f34abb66dd436494fdfde18fcab40fcff2f984f6a73ca15d749f902-attempt-7db566623dcd562d82c4253ff9f1f5ed75b88e889e5dfdb080e06f7fcf02c376.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": []
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\global-9017bb509a2d59f463f7402fa54e97e1833eb6b222778a72f4afac91c6587c19-attempt-a513ec9039f2406b636aba37ef6b60146630f7b023c8ec0097d1450b0d8699ae.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 42.8030667,
+          "loadSeconds": 7.4263305,
+          "promptTokens": 1607,
+          "outputTokens": 394,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 38.6695692,
+          "loadSeconds": 0.0188263,
+          "promptTokens": 1622,
+          "outputTokens": 412,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Repeated entity label Then"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\partition-0-9bd118b8fa60bf962612921cada37d5ee5f49550ea3e7348ef965edc743e181b-attempt-1bc826a835f9cb02a6454fb444260315e08f22e4d1d53de9c524fb379dee000d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.1376754,
+          "loadSeconds": 0.0197863,
+          "promptTokens": 598,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\partition-3-78d966410136f8221fd3add4bb23f4925d681f882bfd1657d92575eca12ee0cc-attempt-7629034aaf162ec15bfcb8671d8adde7306b86ec9f96aa98bd4102567cf9189f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.4729028,
+          "loadSeconds": 0.0188745,
+          "promptTokens": 581,
+          "outputTokens": 44,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-1-629a16fe1f34abb66dd436494fdfde18fcab40fcff2f984f6a73ca15d749f902-attempt-9bb927db9d9b27f57b685df64ab2ae4b13f892e92a0517d9274409e86be3e121.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": []
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-0-0-7ee20644e5c6d5e65bf94ff99317523d61cef4fe5406ee34987755c7f94bcc4c-attempt-425e38542a1ef32ab39c46357de1a360b84b585aa1533e115e105fae72b6c7b1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 29.6861975,
+          "loadSeconds": 6.3603011,
+          "promptTokens": 2155,
+          "outputTokens": 235,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-0-1-1972181740ba32cb100593a718b78e0b7315d179f76c2c758b35d077f80df58a-attempt-3f3324b9d4a95e1bd1ea98d4acb8840c5729cb9b411666bb77d56c446d84ef52.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.9040231,
+          "loadSeconds": 0.0183116,
+          "promptTokens": 3309,
+          "outputTokens": 270,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-0-a7fc1e5c9ef252aadfc9b494a29b776499a71bae20b5ce362f899250cebb4669-attempt-5178ff09b0cc958f79f83c6550ee4df75ba121609b3730b3c1ef9a95935c67b3.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.6737073,
+          "loadSeconds": 0.0162299,
+          "promptTokens": 3284,
+          "outputTokens": 269,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-1-0df664bb6651ab289f3408f0fe79fb5d2e2afd2d3ec7e35a21fc81551b485c36-attempt-fa9dd135f665ea298c33141269e1d05c22b5f14a07ad48189d4c03699f991121.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.1813191,
+          "loadSeconds": 0.0158461,
+          "promptTokens": 3241,
+          "outputTokens": 275,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 19.1427129,
+          "loadSeconds": 0.0115146,
+          "promptTokens": 3273,
+          "outputTokens": 177,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 4: visual purpose must explain the narration development in a sentence, not name an object or operation"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-3-2-49755ff5983ab1087371d7813fab9045e54b10be8e03f65f766e6385dd79309b-attempt-0433f72b8aee2e139f959600c615d2ae8a344272021e5cc570f2ab06b1786acb.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 15.030813,
+          "loadSeconds": 0.0228577,
+          "promptTokens": 3272,
+          "outputTokens": 141,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-6-0-56c684218b607189de13f67d2104196b42960249539d8317a4490dfc13b5b447-attempt-f3f65f678e96dd6aade21935a218995c8e28b6efc59c31daad28e95646e0daad.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.6415448,
+          "loadSeconds": 0.0241339,
+          "promptTokens": 3259,
+          "outputTokens": 273,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-6-1-dc9563ab6f56a7afb5ff197c3e48f8f29b3166b01eeafa333a91253e2090d26b-attempt-7e8f108e77730fc6ba4194a15221a91d8ab2f031ecf5b78b5c452c0f78f0e7a7.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.9091978,
+          "loadSeconds": 0.0313865,
+          "promptTokens": 3246,
+          "outputTokens": 264,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\beat-6-2-34c0ecbf5c0c30ad9992329219eae14c0a92e62009a8b3184aae8bcb67b39c16-attempt-3cf245ca9c93cb6c58106b7f2a1c95dbd1a4ba477e59f6d891bf2bada88e7d50.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.1741048,
+          "loadSeconds": 0.027084,
+          "promptTokens": 3263,
+          "outputTokens": 254,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 14.4886628,
+          "loadSeconds": 0.0420558,
+          "promptTokens": 3295,
+          "outputTokens": 126,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 8: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-resumed-2\\generation\\a49340298acc87f5bbcfeb82df829b9584d9c9c4824cd7c994c6072b9624d6c8\\partition-6-64c5ce6cded3e51b0a81024fc6f4b16d00b0db767b7414e7d3cefcdd1d15ec8a-attempt-2eefa9ab638d185e32d9ea0c74acbd99c0f684e28c5cc7e5e2ccffaf5a0f7119.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.5360487,
+          "loadSeconds": 0.0266187,
+          "promptTokens": 499,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-0-0-04475ed0a0d0b561c736822b324b5f142b065771f76b51246a79a3d77a4a71b1-attempt-b846b179e345436653ca3b0d8456e8e939e40e639909c1759f66bf59056feaa4.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.3239293,
+          "loadSeconds": 0.1108651,
+          "promptTokens": 2268,
+          "outputTokens": 225,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-0-1-98d3765f028afdc03c5c22022fc7954289c7fe8e64be4dad396bb0c8123a5394-attempt-73cbc84485379ef5407feeb3912c9e1641696df1ad04d202da95c50f95abfc0e.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.3716912,
+          "loadSeconds": 0.0153779,
+          "promptTokens": 3546,
+          "outputTokens": 271,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-12-0-c6fc27f8f2497cd408217506dce1f9139ffddb85d25cea1e00b75ace288bc51d-attempt-8d32997345c0ae7ebba6b33d9b2cf2b6c637fa00f1902e22f9c05402a50682df.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.4946995,
+          "loadSeconds": 0.0234455,
+          "promptTokens": 3510,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-12-1-7905b3c8c4d13d21748baddc4eecf57ef39fe8cfeb555c6f6102d6b8c8522fd1-attempt-50948fc898a72cc7244a75f416c4321bfd1595afc1a61d5f1ded63fc8b33bbe9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 19.9888594,
+          "loadSeconds": 0.024901,
+          "promptTokens": 3482,
+          "outputTokens": 187,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-12-2-edeb35ee07ee8bbadc25a314ec5c4c648364864cc3a76cbbb715559f8e5a4166-attempt-1fea19c8f8f1c3c600a9e47f87b7c303438f52bd23c41b8d2c5ed30ea7ce48d3.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 16.2775415,
+          "loadSeconds": 0.020832,
+          "promptTokens": 3490,
+          "outputTokens": 126,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 16.3027344,
+          "loadSeconds": 0.0414723,
+          "promptTokens": 3756,
+          "outputTokens": 126,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Compiler: {\"category\":\"measured\",\"code\":\"NO_OP\",\"entity\":\"lamp\",\"at\":43.60666666666667}"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-3-0-c4e901dc503f1fd6fbadaebec961c530e84378eff750dfac70b203d6faaa9e01-attempt-8b77b17103b52751bdad039b0b3b86b939afe33fbf1068175ad7e3df457a9975.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 16.5705331,
+          "loadSeconds": 0.0326252,
+          "promptTokens": 3685,
+          "outputTokens": 138,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-6-0-6dadcb3c9bc3f3b450f907f40b2198babd0b3144d959f5ee7da636d1c7702440-attempt-67f4160fa8a656b798cf3a7e80975cb9ff912e9903efb7a228a4b02b73e0502d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.6453068,
+          "loadSeconds": 0.0279338,
+          "promptTokens": 3566,
+          "outputTokens": 220,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-6-1-02f2885573a638eea429914a5de0106f899053d0b2200e7e5464c1153c35b338-attempt-999e56ccf3db9d1e8bbd3d633f0b57bfe3de942d8d33370d9d7dc2bd6b90f533.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.0780335,
+          "loadSeconds": 0.0214441,
+          "promptTokens": 3515,
+          "outputTokens": 245,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-9-0-66813b75b4a14c512080248fae98a3151e00765840a99ac3a9a6e14a85fc73a4-attempt-e362ed65b849f5bd78f914ae15bee214e619068e6576fff0c8e70c7edd24f84b.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.8477947,
+          "loadSeconds": 0.0182861,
+          "promptTokens": 3500,
+          "outputTokens": 268,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-9-1-4ea0150c4f3606377a385fd65c1a99ffb9d82e444677daa9a8a36aa962b286cd-attempt-180de42a4eb0ed95b90d1b4d430d571282bfb5898c9c503661c285f72ad70af3.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.1803976,
+          "loadSeconds": 0.0471171,
+          "promptTokens": 3499,
+          "outputTokens": 232,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\beat-9-2-ebf2b799876e0e9d9f9ee3e99e4408a50fad2183622c2bd0504bb2ce68410a61-attempt-20aaa18859d2c1dddad4a2ff4f261a34303033310fcb7b79f18a847f8e8013ca.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.5682236,
+          "loadSeconds": 0.0244072,
+          "promptTokens": 3510,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\global-c639f281ad85a74a738279d8d90b0d3c98cf7bd842aed7ebaef2d8153341bd0f-attempt-2152092729b2278ca895e64f9efe16fe2e20ca7eeae103221b78b7835b76c01d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 41.7174787,
+          "loadSeconds": 6.6228659,
+          "promptTokens": 1643,
+          "outputTokens": 400,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\partition-0-2c1851b64c70995e4e6973596ec01cce4cea698d7c57d5dd73a2537c7659780a-attempt-ac01c30d96157078bb413bb6939683aa5d871f8be55c1a513cbec2c9a266b6b9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.1449435,
+          "loadSeconds": 0.0146157,
+          "promptTokens": 588,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\partition-12-bfc7c22f2f0bb30fc6e67ad9248e0855bf2f593d388cbad20b08aa9cdbbf91e8-attempt-c86c3980ee892a4ace786c375980997bb922a13d2fa496d340b24ec5c9a479eb.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 6.0081893,
+          "loadSeconds": 0.0240406,
+          "promptTokens": 634,
+          "outputTokens": 58,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\partition-3-55e427ea554869812b002f8a97f237cb22fe71f41160fb34e4101ae03c526e3f-attempt-4a7434b6f2d9d922fbea3a29fea7e369f620d58c9dc39ef8f4fc8c270df16e6c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.1419273,
+          "loadSeconds": 0.0232188,
+          "promptTokens": 571,
+          "outputTokens": 16,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\partition-6-352a04a765b91b57ecffd7df7ba2462fbcb5d6b0a4d57306125ee620657b8ee5-attempt-7b79ff996cbdf9f83d2a0f0273746035d97e23b285984392382a924a5b90c049.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.1312786,
+          "loadSeconds": 0.0198478,
+          "promptTokens": 489,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v5\\generation\\b774892f42984e506d64dc6a7441fe2a6a665b5d09f3946339e2727266c35c0d\\partition-9-545be0b02cbaf7e1e55217327bf687f9304325a0d4ca834cb4b42faf4160bec1-attempt-5383989362d60d6ac340e8e0f4daf24d09aa233aff0203f0a8a2f894cbb1e4af.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.2000246,
+          "loadSeconds": 0.0253516,
+          "promptTokens": 569,
+          "outputTokens": 44,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-0-0-31548be128e273a77dd0749d6aec5fbd70d98517e35ee07a7f7b6c1d0b5bde33-attempt-22dc633b6e24311e4468666737c05c109b410c7a13d2c3056de91ee897749113.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.1977593,
+          "loadSeconds": 0.016879,
+          "promptTokens": 2416,
+          "outputTokens": 273,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-0-1-02c92a7562870cb39d9b52a97869d42d98cd5780600b781207b6e95e12609ec9-attempt-2ca9df71f339b8a61fe3214f1afc604b4d1710207726a202440544950741b3ed.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.1708363,
+          "loadSeconds": 0.0217549,
+          "promptTokens": 3624,
+          "outputTokens": 241,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-12-0-0020b7fbbde20363dc1571325faa625a5fb02d767c335d68ca91a1882af7c57e-attempt-0bcecbff49f928d1f8aef83f3166b37afa5abed0c1c8a0ee1f33bce1a052611a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.3471849,
+          "loadSeconds": 0.0365188,
+          "promptTokens": 3588,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-12-1-25b1cf4b3285fbcc21fae02212720f93f801a05920ab5d8421373d6076d4b56a-attempt-ca399197fd8b84da9fac43dd6d35b5305cf075095ca6f3053eb98efd2b7de391.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 15.6960323,
+          "loadSeconds": 0.0335876,
+          "promptTokens": 3560,
+          "outputTokens": 136,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-12-2-f017560f985544bc160be84723047435ccb9732518236cb4c971e192907ac299-attempt-29ae93ee95b7885a18cc4f44f01706ba68e9438cf908804b6efe1053a85de95d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 15.6211008,
+          "loadSeconds": 0.0172742,
+          "promptTokens": 3568,
+          "outputTokens": 132,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-15-0-914e1527ec6f985abec4135a48759026b5f515f37a5e0b681ead089e5a5f75f9-attempt-7d9154fe9ea5ca2ef0972d96a0e9198525c1e0f661602cec880b8677fd681e56.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.413419,
+          "loadSeconds": 0.0186995,
+          "promptTokens": 3709,
+          "outputTokens": 226,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-18-0-63cf28e886b529d8caa4f3d80534e6d7ad483156bfffe03e5821cad77caeb832-attempt-efb2cab3373873b159dbe644389d8c060b19106d2b2b991280330dc20e30d9ff.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.2612546,
+          "loadSeconds": 0.0931171,
+          "promptTokens": 3599,
+          "outputTokens": 257,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-18-1-7f92fed23784594c163281bc413f1c303c1221a9617ecd04a14eba40477f9370-attempt-246d4ecec0313ffd19c2c66945b2bf156a3c6a4b4888ad3973ec3826246d01c4.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 33.7059109,
+          "loadSeconds": 0.016134,
+          "promptTokens": 3578,
+          "outputTokens": 266,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-18-2-fc3392e1f79d91f50afea8d6b8321a25dba3346d467184d583996b73d5fc1746-attempt-4ef495044214cc8d5192d751d0c1a0744aa19d2c7c9e2ca9832d47a2d5112396.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 31.8257746,
+          "loadSeconds": 0.0237662,
+          "promptTokens": 3586,
+          "outputTokens": 268,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-21-0-16250969cf91b6551ed8d8a9a741be1b1c57748074f9e94a0cac2972c3880bd2-attempt-63f276aaac3234b89aa5936419c68424a6bcd379cc8eb5c876eee219d03965a5.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 17.374164,
+          "loadSeconds": 0.0196384,
+          "promptTokens": 3663,
+          "outputTokens": 141,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-3-0-4a635ed8c70f8d36ae2d16bdbcde4eb5176df824029b3aa1416850bfb132f876-attempt-b98df778cd7d84d524a77ae8ae46525f137a05caae09103833e6af14b194ca00.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.876558,
+          "loadSeconds": 0.0174261,
+          "promptTokens": 3763,
+          "outputTokens": 176,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-6-0-bcd90005584fb8385183bf4a043572067a1f8f62d6689dcd3a06052b62002018-attempt-9abcf62528251922a68cda483c9c862451280bdf8604dd82759797ba5e64ac5c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.0644808,
+          "loadSeconds": 0.0188287,
+          "promptTokens": 3644,
+          "outputTokens": 157,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-6-1-c324223a36724d73d6fc2b2fa3486cc84230a72a8c752d200a1a6bbaba2229bb-attempt-ee16e36a25170ff6471c6c6a3a94bdd36a4421e47fef189a223facf1765ba399.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.708624,
+          "loadSeconds": 0.0174732,
+          "promptTokens": 3593,
+          "outputTokens": 238,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-9-0-d3b30b377996cbf2579575c515818f0af98e893cc316903644af38c368e7d469-attempt-0218053a2d5c933769c6193f4b770da6a163f1fa59aa6cccc7224c7da04761db.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.5093687,
+          "loadSeconds": 0.0214989,
+          "promptTokens": 3578,
+          "outputTokens": 207,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-9-1-471229ab338c73d345d46716ed1cc505133c0f6c9f866711fb1950bf1d2817e5-attempt-d945b01608615cd56b03fb41b571735fa3a4354bf193f2107fbb4f1ce4bc1fe9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 15.0946087,
+          "loadSeconds": 0.0131381,
+          "promptTokens": 3577,
+          "outputTokens": 140,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\beat-9-2-d834902f8dcb1503d1a197fabfc7eb285b48f81ee9eb7bb495129f2a4def2a6d-attempt-77cf8a0475321c30404b53ae22e17a5bae6e907219aa4a9a146296a75b45ddd5.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.3212955,
+          "loadSeconds": 0.027225,
+          "promptTokens": 3588,
+          "outputTokens": 268,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\editorial-repair-1-8da1f935523a1beadafaadd1f90cb73c4b4c69dad79e849a98c4701745fb3c5f-attempt-78301891692209a26c0f800e5adeb4128455c853c88ad3c76d7cf157056539ac.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.4450463,
+          "loadSeconds": 0.0329998,
+          "promptTokens": 2302,
+          "outputTokens": 149,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\editorial-repair-4-48d93f246b2a54a02bb214b5ccd253723890185a074caa4254e82a5f1843859a-attempt-b6a49527922d7b3c4d3239902342c3ef338417ae3f474a73753128fc31a3f5cb.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.6608694,
+          "loadSeconds": 0.0207482,
+          "promptTokens": 3575,
+          "outputTokens": 126,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\editorial-repair-6-933bd4210cfd78d7f130fc04c3232f4e4df5bcd630423e27b41edcd0f15a9f88-attempt-12076e200dd089ab46aed20f5d04c0eca2e6d9f099c26505e73c175e8526feda.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 18.9938532,
+          "loadSeconds": 0.010985,
+          "promptTokens": 3518,
+          "outputTokens": 141,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\editorial-repair-7-01d1dfa2341b866db2eaad883851bd8360e56671692b6089f11e87e907d4ef39-attempt-f8e4da3419b2a6c70b6e0439a4ea63aae6d76332de5fd7e47764f37478a4b4e6.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 17.0522577,
+          "loadSeconds": 0.0182192,
+          "promptTokens": 3550,
+          "outputTokens": 145,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\editorial-review-3d6c554571b06550b07d130bdbab2b51f632bd31f1a71943769f88b1165bc142-attempt-1feb995e6248486832ffa37f07e820f17ae7b92401c0c21b1db9f70f01b9367d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 52.3072522,
+          "loadSeconds": 0.0112835,
+          "promptTokens": 3157,
+          "outputTokens": 569,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\global-c639f281ad85a74a738279d8d90b0d3c98cf7bd842aed7ebaef2d8153341bd0f-attempt-e42eb7daf4172598de8e765630ece68aef8a0da05fd7a9a892883277cb1b6ea9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 48.641742,
+          "loadSeconds": 7.9484971,
+          "promptTokens": 1643,
+          "outputTokens": 400,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-0-2c1851b64c70995e4e6973596ec01cce4cea698d7c57d5dd73a2537c7659780a-attempt-063eb2b564853a21737622a52318fab19b47a329478311c5b50fddc8928e4460.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.2184043,
+          "loadSeconds": 0.0127381,
+          "promptTokens": 588,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-12-bfc7c22f2f0bb30fc6e67ad9248e0855bf2f593d388cbad20b08aa9cdbbf91e8-attempt-a38588822a0e01c595dddd7afce28bbc02450cee4e12bd44b7d2f9f7483a0189.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 5.1346114,
+          "loadSeconds": 0.0221789,
+          "promptTokens": 634,
+          "outputTokens": 58,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-15-f7520524f05555ad35c542164aba125886d8d1587b5158c3b0ae67cb9882e6f7-attempt-d7def513412004db734cabbe96a5e1b72d4fbc5527279f1b34a4dc51c42fb94a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.4786367,
+          "loadSeconds": 0.0169389,
+          "promptTokens": 633,
+          "outputTokens": 22,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-18-5dac311b49032c9877575665a6a29c0f3eb0151f21efdc8af695fa15ea08ac96-attempt-ca8d7cfdd204270f3ebc5baf41eb6f2a47be2f67450c51885ef6da3d947b6856.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.5896561,
+          "loadSeconds": 0.0224943,
+          "promptTokens": 619,
+          "outputTokens": 50,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-21-7bb0d8511c7429839a7d9ec1bf73283334cabad2baf929adb23d16756fad2fc4-attempt-1cf01abc36d57342810af6751cc1fde9324e842e0cac22899c18a95f13c22b5f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.6479492,
+          "loadSeconds": 0.0174658,
+          "promptTokens": 426,
+          "outputTokens": 22,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-3-55e427ea554869812b002f8a97f237cb22fe71f41160fb34e4101ae03c526e3f-attempt-5f0ee9c95627cea085c5939fa8e518094d22fc3e45792ca618685436ba9b64bd.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.3724572,
+          "loadSeconds": 0.0979224,
+          "promptTokens": 571,
+          "outputTokens": 16,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-6-352a04a765b91b57ecffd7df7ba2462fbcb5d6b0a4d57306125ee620657b8ee5-attempt-b9d9e73de9a1d821853df882c76e299cd8ecfe10bbc79fd63ecfdf63f9727cb3.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.1779855,
+          "loadSeconds": 0.0206861,
+          "promptTokens": 489,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v6\\generation\\partition-9-545be0b02cbaf7e1e55217327bf687f9304325a0d4ca834cb4b42faf4160bec1-attempt-42dbcfe1532b619e1d54cf8b75e2b22fc367beb43ddf77d530c3bd60889381c8.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.1720504,
+          "loadSeconds": 0.0244882,
+          "promptTokens": 569,
+          "outputTokens": 44,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v7\\generation\\caption-repair-2-attempt-cf0bebab262e34e6d111d571485881f0755ba99a9f0df994b33a59039ffcc095.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 6.6819954,
+          "loadSeconds": 5.7904855,
+          "promptTokens": 263,
+          "outputTokens": 6,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-final-v7\\generation\\caption-repair-6-attempt-8a4f3de40728b17e0d39060493876ab37c8c6d11d68dae2fea16b04a2691f693.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 1.2482481,
+          "loadSeconds": 0.0301763,
+          "promptTokens": 245,
+          "outputTokens": 12,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\global-9017bb509a2d59f463f7402fa54e97e1833eb6b222778a72f4afac91c6587c19-attempt-17d63f6a9cb38c00e4c8c05bc891a63ef36244a717ddd30354018bfc4dc4223f.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 36.881149,
+          "loadSeconds": 5.3809831,
+          "promptTokens": 1607,
+          "outputTokens": 394,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 27.0552938,
+          "loadSeconds": 0.04898,
+          "promptTokens": 2063,
+          "outputTokens": 350,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Repeated entity label Then"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\beat-0-0-7da002afd873d9ce7ee4b511f63054cc377ed0313d8d4534ab8cb8ae68b45d99-attempt-24f576e265b9d423b217a0f38fef14e9a33fc1c97b05ecc6678b73f63ed98bfd.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 20.3316191,
+          "loadSeconds": 0.0286747,
+          "promptTokens": 1949,
+          "outputTokens": 257,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\beat-0-1-7abd689a25e7158ce1da757b200c8aa0c0f31ce15a94e25f416ec2a386637569-attempt-4aed0394626698f8782dc1ab4cadbd55437122de920e8ba0850d923e699cdbf1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.5797377,
+          "loadSeconds": 0.017485,
+          "promptTokens": 2990,
+          "outputTokens": 258,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\beat-3-0-5aaf3fce58736a16535fe6d3dfc444b21d35c42e57a3754fd33cdb081a9d971d-attempt-7c70523726f840e2d3e3ca57674fb24d50bee98c7677aa7a035bd73e0caeb9b1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.4248571,
+          "loadSeconds": 0.0306492,
+          "promptTokens": 2974,
+          "outputTokens": 259,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\beat-3-1-aeff60725963bfc7343f69835ce6ab08a6aa4ad7a3deda693a8c0d5b796178e9-attempt-dbe76c69663e3c56c8e757a95a6c2cb8b6537188fe101e7993100f9d93baf175.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 21.2453633,
+          "loadSeconds": 0.0217581,
+          "promptTokens": 2931,
+          "outputTokens": 232,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 14.8142431,
+          "loadSeconds": 0.0346925,
+          "promptTokens": 3168,
+          "outputTokens": 128,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 4: visual purpose must explain the narration development in a sentence, not name an object or operation"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\global-d6c465790c9a730a6ce603514c988e080888f7d02861399565c096204aa5d7a8-attempt-2d4555e0dfa7008dc489d53813771a6c85bb59dafd96f690184e14cefeed0f0c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 30.9943128,
+          "loadSeconds": 5.3580006,
+          "promptTokens": 1591,
+          "outputTokens": 323,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\partition-0-ae2d0f6218c28686b582a2371dac3dec46274ef3eef0d82d96bf2fa21f6f411b-attempt-f0028d9123344e446968ff8a3be4001f28f51057493a9ca7bd541a74d84ada25.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.5399387,
+          "loadSeconds": 0.0327163,
+          "promptTokens": 592,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v3-retry\\generation\\e6510786935a7bf1819cf8e167f67acc2fae79cdeee52e911d6658a9fa758f48\\partition-3-8e5e6e4e7fc014e9d13fecc2a2219db3f1d8e6a562ad96647839a92b08f0b2d5-attempt-6b7654c2b09bc975362721de47df0f40fcbeb438a3be63a1de724ad4436ccfec.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.6347254,
+          "loadSeconds": 0.0175215,
+          "promptTokens": 575,
+          "outputTokens": 44,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-0-0-17849c3965940be866e7ec53670bbcd7a2f899859cfa994600335b46b69bfbbe-attempt-6664d4e01ad08902c521730b0d5f6f735e50c513d4591b6381fcd8389c90409d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 15.6473614,
+          "loadSeconds": 0.0221294,
+          "promptTokens": 2272,
+          "outputTokens": 167,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-0-1-bd5e09f30f981a22c90f8d3ecb1287baf3a7a354d7fde04cb605ac528c58a20d-attempt-003125cde613acd3a1c6fac0efb222cd496c61a2b4be413f870b7b2b3d245e1c.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.9933151,
+          "loadSeconds": 0.0142156,
+          "promptTokens": 3560,
+          "outputTokens": 262,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-12-0-c9c5d2c496eda4a93cbb1e6b6cdf46ddeedca317a8da40580211cede725be961-attempt-ff633256055502cde1e67ec9793a0bb525be9201cabaf6597190c30f10c05ff8.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.0023527,
+          "loadSeconds": 0.0271659,
+          "promptTokens": 3516,
+          "outputTokens": 245,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-12-1-98165b5f3bf99ba45b043bece841eb0554fd16b5c858bdb6962942642cb2adc8-attempt-ee457503ca468f66a97b480b3e37afa408ba5bf275e2161fd510169be9e62cd7.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 13.6904888,
+          "loadSeconds": 0.0204271,
+          "promptTokens": 3488,
+          "outputTokens": 129,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-12-2-9100f6b83c44daf55d517a72835f53bf311f22bb00c35ce43be49cb41858efd7-attempt-dcc1c889578d2577c5a1d6e6c492fb930da37cb69785b7262c9f271a82bfe7b5.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.3770569,
+          "loadSeconds": 0.0379879,
+          "promptTokens": 3496,
+          "outputTokens": 134,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 14.2934265,
+          "loadSeconds": 0.014017,
+          "promptTokens": 3768,
+          "outputTokens": 135,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Compiler: {\"category\":\"measured\",\"code\":\"NO_OP\",\"entity\":\"lamp\",\"at\":43.60666666666667}"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-3-0-444c2f756028f9e2daf51316ff05d29cc5a28c6ea1c3942eff8a93f05d76f6e6-attempt-1d2f10d0990d090521508e0ec98dd30673183017a03e8f4546cae7e6bff15841.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.9440291,
+          "loadSeconds": 0.0319773,
+          "promptTokens": 3691,
+          "outputTokens": 140,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-6-0-7728b7d0d7e7f690c5aeb485a799ef70a07bb692d03923042acc41a75f077c74-attempt-d2800739dbd9f18b682b78b33ff188cf9be3394a539f570e391beb97eecd756f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.5338169,
+          "loadSeconds": 0.0149421,
+          "promptTokens": 3572,
+          "outputTokens": 253,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-6-1-fb50f859334da6f6c7bfacb993a5786e65ab17e246e4cab6058a23b1aa097daa-attempt-7f7a07cfd0098eb416053330a69fa5e080b35ce9c1c999f125dd198c100475d6.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.6326141,
+          "loadSeconds": 0.0115888,
+          "promptTokens": 3521,
+          "outputTokens": 272,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-9-0-7d11dc0c652031268c72a0629e3694735deb79bef07276e7d579f5a3fb50fa39-attempt-d6a40b17d67ca0b23e37c07a5c053d520688f0efc92f385d0790350875f18ea7.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.4097103,
+          "loadSeconds": 0.188701,
+          "promptTokens": 3506,
+          "outputTokens": 268,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-9-1-d32c06e6bc98eebd58b4870dfaa9bba9c5f7d2235db2ddddae96212b5487f006-attempt-2c8de4e57ef91d353d7671a82b949d92d9fd4b78e82ff0b5319fb2142994d570.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 16.4733192,
+          "loadSeconds": 0.0137438,
+          "promptTokens": 3505,
+          "outputTokens": 130,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\beat-9-2-3c3368d3c5373162cb40639d21aaa4d8cfd62d4e3ed42f8ead557ba7ce0d4806-attempt-bd9e96f46ca67b883ccebcd34d341a63fb9ffba880e7a05550fb25c6fb20e2fa.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.7788124,
+          "loadSeconds": 0.0209915,
+          "promptTokens": 3516,
+          "outputTokens": 235,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\global-c639f281ad85a74a738279d8d90b0d3c98cf7bd842aed7ebaef2d8153341bd0f-attempt-63ecf09f2cda9df2dc4a6a553b61ff646a967504f66acd9012c399fad253edd9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 45.1225489,
+          "loadSeconds": 8.1638792,
+          "promptTokens": 1643,
+          "outputTokens": 400,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\partition-0-2c1851b64c70995e4e6973596ec01cce4cea698d7c57d5dd73a2537c7659780a-attempt-51ca2ee4a199acc6902467dbe294e4f57b2350d268d5b2976e59882c60d10612.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.7564255,
+          "loadSeconds": 0.0208444,
+          "promptTokens": 588,
+          "outputTokens": 28,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\partition-12-bfc7c22f2f0bb30fc6e67ad9248e0855bf2f593d388cbad20b08aa9cdbbf91e8-attempt-14465d5929d9d90a1eb8d8d7e7180b8d483dbfcb5754e193aec42550fd25550a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.8986034,
+          "loadSeconds": 0.0359251,
+          "promptTokens": 634,
+          "outputTokens": 58,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\partition-3-55e427ea554869812b002f8a97f237cb22fe71f41160fb34e4101ae03c526e3f-attempt-5e923c4b24ff9b4cc72431555f83516b4d68cce1008666f4d48a47bd6df2f935.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.0294089,
+          "loadSeconds": 0.0222893,
+          "promptTokens": 571,
+          "outputTokens": 16,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\partition-6-352a04a765b91b57ecffd7df7ba2462fbcb5d6b0a4d57306125ee620657b8ee5-attempt-553500eaf93abe8df691cf5a34c660090a856e91cc556aec26307eb29639254f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.224715,
+          "loadSeconds": 0.0262005,
+          "promptTokens": 489,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\lamp-v4-fresh\\generation\\3593eddb526de1b411e26da40715440a0109a95aafe1d10365c12ce65034a665\\partition-9-545be0b02cbaf7e1e55217327bf687f9304325a0d4ca834cb4b42faf4160bec1-attempt-8fb52e14c997bbcc78237551bb1641ec8b3e2daadbd0366910339ac0b8bb1910.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.7362112,
+          "loadSeconds": 0.0118173,
+          "promptTokens": 569,
+          "outputTokens": 44,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh\\generation\\f23f7a0a2687792d7669924b2c3b448414054fb91658786dc624ed16789ebfb4\\beat-0-0-9be9fc5650eb4fef366a321f3144e44d011ce58542021f859ba06e181fed9482-attempt-6e4eacb476d9287d7db0c5a6920ada16c879230523b8b982f2a6bbd7fc9a4226.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 17.7757655,
+          "loadSeconds": 0.0309434,
+          "promptTokens": 1661,
+          "outputTokens": 242,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 10.4857283,
+          "loadSeconds": 0.0435182,
+          "promptTokens": 1679,
+          "outputTokens": 113,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Empty visual intent at beat 1"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh\\generation\\f23f7a0a2687792d7669924b2c3b448414054fb91658786dc624ed16789ebfb4\\global-f2ce1c954334cd737618b8e18619305fa4ee45c71513c9d6a0416e8a98f69758-attempt-7533171547a5328b5fabc32b1b11516d3c95ee8787b651be350b8ab20c12af33.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 29.8269457,
+          "loadSeconds": 5.7899162,
+          "promptTokens": 1627,
+          "outputTokens": 322,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh\\generation\\f23f7a0a2687792d7669924b2c3b448414054fb91658786dc624ed16789ebfb4\\partition-0-1e857bf15aad77c0ac696d3bcbfd76b21b4a47ea5db1982b80015099171ce68b-attempt-805b19f977f0c2ee1dda9684b7d48d746050c9b17e3093add6b8ec3ffd42e795.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.3670712,
+          "loadSeconds": 0.0172849,
+          "promptTokens": 607,
+          "outputTokens": 52,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\beat-0-0-10ce128bb9df7832abe303d965d441e5d95729be02c8ad8a9e1b1161fbac53cc-attempt-76cbdef079defc54ea9a711a60c3ae36ce931e5a5d6fdfe0b7869e243e9f7496.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 11.0306071,
+          "loadSeconds": 0.0167054,
+          "promptTokens": 1670,
+          "outputTokens": 119,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\beat-0-1-a0738829b559788901f5590044c310d2e537505a087ed1a69d5424b8a3d4d800-attempt-052b0bae2f07ff2174642f1ed62dbea19e29867e35768727ef52db37c5724357.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.1783444,
+          "loadSeconds": 0.0325163,
+          "promptTokens": 2546,
+          "outputTokens": 259,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\beat-0-2-aa110082fb14e6b62bae5096d35e55fdfd35dc17453f0ffa68e7442be49681f0-attempt-6a93e1637edb2e061fa991228a02cceb65af2a2f5b5c9f6158958b7f1cda39b1.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 30.6875932,
+          "loadSeconds": 0.0235035,
+          "promptTokens": 2573,
+          "outputTokens": 270,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\beat-3-0-c06ad2accf29c3696c24a1f19aa612677cefdce6611ab3777374b4674907ce67-attempt-70dd3aba793d43719b965dc897cabbaa8eac42a03a9b7779b683ec7919c51cd8.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 33.1759544,
+          "loadSeconds": 0.038365,
+          "promptTokens": 2594,
+          "outputTokens": 269,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 24.8927737,
+          "loadSeconds": 0.0207276,
+          "promptTokens": 2640,
+          "outputTokens": 266,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 4: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\global-f2ce1c954334cd737618b8e18619305fa4ee45c71513c9d6a0416e8a98f69758-attempt-a13c02f4f9b2b77e89bec82714371b06a9290379d81ed32177e058f9cfad8508.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 34.026639,
+          "loadSeconds": 5.3607139,
+          "promptTokens": 1627,
+          "outputTokens": 322,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\partition-0-1e857bf15aad77c0ac696d3bcbfd76b21b4a47ea5db1982b80015099171ce68b-attempt-e84f8eb35f5e441eceabae6c7a95f2b796bf43a2f1af084782f52a3b08523f9a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 4.490244,
+          "loadSeconds": 0.0255627,
+          "promptTokens": 607,
+          "outputTokens": 52,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-fresh-2\\generation\\306f29aeea977d8694d6d728e7f32c2b7effebdfbf63a12ac74442e29d1e12b4\\partition-3-aac0ab6d64d8aa8dfde4a83e691cd7725908644588040fbaa30f70515e0e3591-attempt-6489f0e23f3e2abb1f22abad6d72e4287cb6dec6e647ab4831aa2b0d1aefcc17.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.5277228,
+          "loadSeconds": 0.0510908,
+          "promptTokens": 539,
+          "outputTokens": 36,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-v6\\generation\\37f68ee1086137772334adefcac789a45fb00280cadb509e688bd3593189fc2f\\global-31b1c8865e8d1587ccf8ad54a9d7959d8ff6547ea7d6bdeed8466013b8da2971-attempt-cb419aa44203573ae931563172dbc3167245428cb3cf9b8f1586e887efaf3523.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 56.7879576,
+          "loadSeconds": 8.5779572,
+          "promptTokens": 1665,
+          "outputTokens": 432,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 44.2100959,
+          "loadSeconds": 0.0365536,
+          "promptTokens": 2219,
+          "outputTokens": 419,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "opening names supported door without a declared entity. Bind that composition to the needed identity, or revise it to use declared subjects without inventing narration facts."
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-final-v7\\generation\\d6fc00da028c84db365d808e47586742cde9dfc58dc71cb4e15ed7e52acf0ebe\\global-31b1c8865e8d1587ccf8ad54a9d7959d8ff6547ea7d6bdeed8466013b8da2971-attempt-f0fec8b27cd6dcf3cb111fc5a419acf022ab5e2232daa05b7d3f80810c82c24d.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 41.9721336,
+          "loadSeconds": 5.3734774,
+          "promptTokens": 1665,
+          "outputTokens": 432,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 35.8091863,
+          "loadSeconds": 0.0293252,
+          "promptTokens": 2219,
+          "outputTokens": 419,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "opening names supported door without a declared entity. Bind that composition to the needed identity, or revise it to use declared subjects without inventing narration facts."
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-0-0-7a8ecab2a292f6f86e54bc2ddaa3b4420885747fddc3cf45e7fa1a726a33ad09-attempt-ac557b008916fd1a32ece405f7fa5bd06546120d404f16ff51e5f5617d3e7384.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 18.5825453,
+          "loadSeconds": 0.0323502,
+          "promptTokens": 1703,
+          "outputTokens": 218,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-0-1-ffb4cf1cdb4d6836fbb50df472f7c74c86efe1add2f16dcb346f55c08b6478e6-attempt-c94d57d6b92d6fd90f020c6db130d8196ae8e6f0259ac7aee94b626744e9e73f.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.7082533,
+          "loadSeconds": 0.0271194,
+          "promptTokens": 2555,
+          "outputTokens": 262,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-0-2-66f1febc76af1ea987481c60c41b12f45b0065bdb5dbb0f8b507a11dac6f447f-attempt-78e58b7a1dbed7ba1f83f29075d5d0c819046735d714c3422fd9e3007465e090.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.6280172,
+          "loadSeconds": 0.0195344,
+          "promptTokens": 2575,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-12-0-a9a1042f321c7b7f661cd72cdac468f0fedf3d68671bee3f4103993d5e9b085c-attempt-9fb7b22e3bf2727b6eeb8673d471f4ce29f31b13b170e48698a81ecf98d27a42.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.5257857,
+          "loadSeconds": 0.0472296,
+          "promptTokens": 2550,
+          "outputTokens": 269,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-12-1-5b8b0a8f9ce88f4215c6d756cc6be87846ad532c131464023695a0e815f43b97-attempt-bafc8a7bbeaab3a5529ba6ca832160fae5474a3281587df9e44ad9e5c01293de.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 32.4846389,
+          "loadSeconds": 0.0218205,
+          "promptTokens": 2580,
+          "outputTokens": 273,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-12-2-973a202003419a74f0238569b7bbde2b573b0976e3bc25481b664ae4b18b2c10-attempt-d682d8cf1db95481127ead31cc760ae325c2b4f44347852499d376ea1aa713b7.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.3708539,
+          "loadSeconds": 0.0230412,
+          "promptTokens": 2598,
+          "outputTokens": 264,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-15-0-05882f746f2a83b2680f7ebdc0dbf87ed0fc82134d39300bad7541c7089e0c61-attempt-a18254c1f094eb57681c210a1322714dcc2799ae42ee89fd881805a664a8c5b4.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.14025,
+          "loadSeconds": 0.0161855,
+          "promptTokens": 2703,
+          "outputTokens": 261,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-15-1-877d32d491668225e883a16c9eab19c1b180b2868262df9f6ebdcffd999ba3b2-attempt-64a726152293b083337df3ab68d3263bd7c6d148506e58466f6163378b455afd.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.8809861,
+          "loadSeconds": 0.0216343,
+          "promptTokens": 2568,
+          "outputTokens": 265,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-18-0-138e9fb9a745f0c8bb5f7f6314ef0b19f92ced53a102c29b74a01db1f30bfa03-attempt-2014e10329e928fa82b27a7e903e466075e5281093e883e622ff0978c6c3b491.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.4497758,
+          "loadSeconds": 0.0288613,
+          "promptTokens": 2602,
+          "outputTokens": 277,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-3-0-eabb20a8593cd636929dd76547d6f6e7adf7beda9c6564f99aed06a2930bbcde-attempt-ff4c8cdc3abb77deaf300536e9dd0b25d665c30b51266cf1342b8e22b21e1580.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 25.0528672,
+          "loadSeconds": 0.033897,
+          "promptTokens": 2600,
+          "outputTokens": 274,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-3-1-8f53cadd8e0e574581569bff149b5f92c62cc22aa6c46224ad1c99e3f41df90f-attempt-b924e9c75562032b04eeeebcc97c14c6710b3dcb70753110903ea6b15a68e44e.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.573018,
+          "loadSeconds": 0.025486,
+          "promptTokens": 2582,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-3-2-32dbbf68bea9ffc184025952f151d4833ff4b32aea32575d428b57a53c7127e2-attempt-c53e5bd1cd6831703f22268b75702b8d3b3d6020f23c3e0b48a6ef5807f5d589.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 23.3798996,
+          "loadSeconds": 0.0151256,
+          "promptTokens": 2553,
+          "outputTokens": 260,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-6-0-84746d6fc72df4c555441736b8b91737830073abcf1baac9a0ef8f025196d5fa-attempt-d8703187e60c498bda7a4622402a0a7d1a0dfb25eaf6dc2554ee708375bd816d.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.2582204,
+          "loadSeconds": 0.0238692,
+          "promptTokens": 2799,
+          "outputTokens": 268,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-9-0-0eb657e490a9676935b4022da0325a9de636e117d43335c45203bfcef1d248b0-attempt-d20c248e67c881073ef4ecc3d23042caad16150332897957856f67570f9d2107.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 26.5470003,
+          "loadSeconds": 0.0199489,
+          "promptTokens": 2673,
+          "outputTokens": 273,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\beat-9-1-23073906f501ba83ceda30db560ae0e3aad12b393bce9ad8cf771b9e3d842159-attempt-da60e13370b9860d5b5a5ae76f6e0e4ffec5ee4cc96745cc77d9f6f5411f6648.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 14.2194937,
+          "loadSeconds": 0.0213907,
+          "promptTokens": 2636,
+          "outputTokens": 131,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\editorial-repair-3-24671f8750515c576c9212ab1b686bf7ed5387fc17bd983a5b72a1f32aa09277-attempt-e825e24c66ce0c52766d3fd8d96be9088a05ac10c954068bb6098850832a4837.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 28.3624517,
+          "loadSeconds": 0.0325013,
+          "promptTokens": 2664,
+          "outputTokens": 267,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 13.5801717,
+          "loadSeconds": 0.025569,
+          "promptTokens": 2932,
+          "outputTokens": 129,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 3: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\editorial-repair-4-3f47041773569f456a27ac1e17431211eb5b1d31dc0a707ddb693b6a578cdfed-attempt-0106c6574d5017ac3180917feb3d2834e6399a5fa65abf81aeff4e50be58cba8.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.6857472,
+          "loadSeconds": 0.1618228,
+          "promptTokens": 2693,
+          "outputTokens": 239,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\editorial-repair-5-b4138620f41cde9a9994f38bfb452a14f04289eab5c4b3104ee5e82aa0888f50-attempt-ff464aebfde956fbe83e056af3151b940d89c7cc6e3fee0144f732524d6deb74.json",
+      "calls": 2,
+      "repairCalls": 1,
+      "samples": [
+        {
+          "totalDurationSeconds": 27.7041336,
+          "loadSeconds": 0.0160656,
+          "promptTokens": 2668,
+          "outputTokens": 272,
+          "doneReason": "stop"
+        },
+        {
+          "totalDurationSeconds": 16.9295542,
+          "loadSeconds": 0.0236942,
+          "promptTokens": 2943,
+          "outputTokens": 149,
+          "doneReason": "stop"
+        }
+      ],
+      "lastErrors": [
+        "Beat 5: repeated static hold does not develop this new narration. Choose a meaningful supported action or a different focal composition; justify holds only for narrated stillness, attention or reflection"
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\editorial-repair-6-66a40d85bc6ad0cbb436635b1168da398ad3ea6e8a1f020fe42afdcb78988be8-attempt-6b4da275691ed6707941b52296ac7dbf25c7e28139372cf83d816edd516266e0.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 24.0326037,
+          "loadSeconds": 0.1014422,
+          "promptTokens": 2659,
+          "outputTokens": 205,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\editorial-review-994c88f2fdb81a1e738978fb59676e1554e6594b78e850aa781ae688e2bb3800-attempt-c379d4235b71e3eb9dd121ff3833310acab746f1a292035e5402ab06e5e45594.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 53.7791814,
+          "loadSeconds": 0.0232189,
+          "promptTokens": 2695,
+          "outputTokens": 572,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\global-c091a622748619f98fc93c129be83385f4a0e0887a157523829acc1242a24209-attempt-d27ce774eefb5b37c2e477a5447b6e7d1576edd176c2c2223f1a3ca013fd74cf.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 38.7240979,
+          "loadSeconds": 5.6383278,
+          "promptTokens": 1613,
+          "outputTokens": 378,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-0-57b935eeb7ca24d9b18aee864079df0e867245950aa499e0678aa49105924063-attempt-d1675073f149d7ba46a9638430aa730c97e974e802807ecc6574bb36eed00ed6.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 5.9283863,
+          "loadSeconds": 0.0145653,
+          "promptTokens": 632,
+          "outputTokens": 52,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-12-1441c1a70c7ccb1647b14d0354466b63e1598025247d913edf7b3ffd77197c00-attempt-831b473b21064309dbbef51f643fb9921643c59c731f33ff37acae9cdee5ee10.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 5.0197302,
+          "loadSeconds": 0.0239358,
+          "promptTokens": 627,
+          "outputTokens": 50,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-15-24d4757aa2043bb31ef8dc965a15fe8f375d1a31d6726501079028f1ebdd7911-attempt-4b63c7b5f607eedcc113779d8963d2f3b7c79b9e9ebeff9cc1060c74e0064148.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.6953564,
+          "loadSeconds": 0.0160036,
+          "promptTokens": 604,
+          "outputTokens": 32,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-3-62167c28a5205275724199c1ca7fa2c047fad29302651330fcfa1a7f430f1387-attempt-bd35162d1fef776e6aa9511b9e4ad6045f200e84662cb5917c5d9d15b950ef4a.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 3.6574733,
+          "loadSeconds": 0.0237033,
+          "promptTokens": 564,
+          "outputTokens": 36,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-6-f55cbe89042d9fff139550d9b25ece4ce60db6289a0cc2c05c6451dc3f6f32c9-attempt-4f535b3cf1a409e531a2c007d9b9da97d1ccee3068263083a2c113b566c29fa9.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 1.9988826,
+          "loadSeconds": 0.0143866,
+          "promptTokens": 598,
+          "outputTokens": 16,
+          "doneReason": "stop"
+        }
+      ]
+    },
+    {
+      "file": "C:\\SuccessStoryStudio\\success-story-studio\\examples\\phase5-1b\\second-v3-fresh\\generation\\9045ed480b9f4d5fb842a4cf922e315d05520634c4009de3d369ccaf442403fd\\partition-9-2fbbce5ff8ba3f9147db0e428acdcc9d963987e73ce2667af57dbd13375675ea-attempt-96738ebeeeaa30a293a27bd6955a60820f5df7a33803870ec474c8f374f53389.json",
+      "calls": 1,
+      "repairCalls": 0,
+      "samples": [
+        {
+          "totalDurationSeconds": 2.2797733,
+          "loadSeconds": 0.0160259,
+          "promptTokens": 506,
+          "outputTokens": 20,
+          "doneReason": "stop"
+        }
+      ]
+    }
+  ]
+}

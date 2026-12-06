@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "schemaErrors": [],
+  "referenceErrors": [],
+  "capabilityGaps": [],
+  "motion": {
+    "errors": [],
+    "warnings": [
+      {
+        "category": "resolved",
+        "code": "CAMERA_ALREADY_FRAMED",
+        "cue": "Their next version was simpler",
+        "requested": "detail",
+        "resolved": "hold"
+      },
+      {
+        "category": "resolved",
+        "code": "CAMERA_ALREADY_FRAMED",
+        "cue": "Soon, a neighbour joined them",
+        "requested": "follow",
+        "resolved": "hold"
+      }
+    ],
+    "editorial": [
+      "Object recognisability",
+      "Metaphor clarity",
+      "Repetition justified by narration",
+      "Visual implications and causal relationships",
+      "Cinematic quality"
+    ]
+  },
+  "coverage": [],
+  "source": {
+    "audioSha256": "0c390a7f13ea84268195485c5e9d32f07d92cfa155f7b458637c87356acef7d7",
+    "scriptSha256": "3f71364eaf7a7b487995e96a4959c5faccf35695246ca35bdb0b0ef2dccc0c92",
+    "originalScriptFileSha256": "3f71364eaf7a7b487995e96a4959c5faccf35695246ca35bdb0b0ef2dccc0c92",
+    "evidenceSha256": "123f35b6681fcb017ee801950b670ae1845007c958f35fd66d73b21db401d0c8",
+    "reviewPackageSha256": "9f425f8f41058c4896862108ae2b100166609f7f42c4ca38c536b8eee90af9fd"
+  },
+  "sourceDurationSeconds": 60.638666666666666,
+  "wordErrorRate": 0.005780346820809248,
+  "exactMatchRatio": 0.9942196531791907,
+  "timingWarnings": [
+    "ASR word timing is approximate; token-fragment/zero-duration normalization may interpolate boundaries. Not forced alignment.",
+    "Some word spans are shorter than 50 ms; inspect before kinetic word synchronization."
+  ],
+  "authoredDirectionSha256": "499339e9f1f2509d84cb87a0fc3a4da68ed1b8d1d3fcccac8f0de67219569b3f",
+  "authoredAssetsSha256": "b72e34e815e59f5da001724b3e3c7817824722004c12b9157dea56f247d0c787",
+  "modelRequests": 0
+}

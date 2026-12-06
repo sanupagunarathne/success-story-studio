@@ -1,0 +1,161 @@
+{
+  "plannedRequests": [
+    [
+      "physical",
+      "current"
+    ],
+    [
+      "physical",
+      "concept"
+    ],
+    [
+      "collaboration",
+      "concept"
+    ],
+    [
+      "collaboration",
+      "current"
+    ],
+    [
+      "door",
+      "current"
+    ],
+    [
+      "door",
+      "concept"
+    ]
+  ],
+  "maximumRequests": 6,
+  "userMaximumRequests": 8,
+  "deadlineMs": 300000,
+  "perRequestTimeoutMs": 60000,
+  "repairRequests": 0,
+  "settings": {
+    "model": "gemma3:4b",
+    "temperature": 0.25,
+    "seed": 42,
+    "contextLength": 6144,
+    "maxOutputTokens": 600
+  },
+  "method": "Current-style one-beat stage with analyst-prepared valid identities vs a concept-only upstream schema. No global generation, timing inference, compilation, rendering or new resolver. Semantic weaknesses are findings; transport/JSON/schema failures stop the experiment. No prompt changes or retry after failure.",
+  "cases": [
+    {
+      "id": "physical",
+      "source": "scripts/phase5-1-story.mjs",
+      "passage": "The person moved the unfinished lamp closer to the work and turned its head.",
+      "context": "The unfinished object and its design are the lamp already named in the story.",
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "placement": "center",
+          "representation": "literal",
+          "label": "",
+          "purpose": "Subject explicitly grounded in the supplied narration or antecedent context",
+          "prominence": "hero",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white",
+          "claimIds": [
+            "fiction"
+          ]
+        },
+        {
+          "id": "person",
+          "kind": "actor",
+          "placement": "left",
+          "representation": "literal",
+          "label": "",
+          "purpose": "Subject explicitly grounded in the supplied narration or antecedent context",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white",
+          "claimIds": [
+            "fiction"
+          ]
+        }
+      ],
+      "provenance": {
+        "file": "scripts/phase5-1-story.mjs",
+        "narrationSha256": "e8a4a18b8d3a9b93883673f74441747c0237e56472bb61188e9718c0649763a2",
+        "charStart": 425,
+        "charEnd": 501
+      }
+    },
+    {
+      "id": "collaboration",
+      "source": "scripts/phase5-1-story.mjs",
+      "passage": "Their neighbours began sharing suggestions, and the design kept changing.",
+      "context": "The continuing design is the workshop lamp described earlier in the story. Neighbours are a group; an actor icon would be a collective illustration, not evidence of one individual.",
+      "entities": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "placement": "center",
+          "representation": "literal",
+          "label": "",
+          "purpose": "Subject explicitly grounded in the supplied narration or antecedent context",
+          "prominence": "hero",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white",
+          "claimIds": [
+            "fiction"
+          ]
+        },
+        {
+          "id": "neighbours",
+          "kind": "actor",
+          "placement": "left",
+          "representation": "illustrative-metaphor",
+          "label": "",
+          "purpose": "Subject explicitly grounded in the supplied narration or antecedent context",
+          "prominence": "supporting",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white",
+          "claimIds": [
+            "fiction"
+          ]
+        }
+      ],
+      "provenance": {
+        "file": "scripts/phase5-1-story.mjs",
+        "narrationSha256": "e8a4a18b8d3a9b93883673f74441747c0237e56472bb61188e9718c0649763a2",
+        "charStart": 806,
+        "charEnd": 879
+      }
+    },
+    {
+      "id": "door",
+      "source": "scripts/phase5-1b-story.mjs",
+      "passage": "The workshop door opened, but nobody came inside.",
+      "context": "This is the first sentence. No person is stated to be present or to enter.",
+      "entities": [
+        {
+          "id": "door",
+          "kind": "door",
+          "placement": "center",
+          "representation": "literal",
+          "label": "",
+          "purpose": "Subject explicitly grounded in the supplied narration or antecedent context",
+          "prominence": "hero",
+          "depth": "midground",
+          "treatment": "solid",
+          "accent": "white",
+          "claimIds": [
+            "fiction"
+          ]
+        }
+      ],
+      "provenance": {
+        "file": "scripts/phase5-1b-story.mjs",
+        "narrationSha256": "f9d7864e59635ea99571d3675b29c2ca526e99053b4cfc7a9c8d17c57427bc54",
+        "charStart": 0,
+        "charEnd": 49
+      }
+    }
+  ],
+  "systemPromptPolicy": "Same existing generateJson system template with the corresponding schema, same inference settings; each API request is sent exactly once."
+}

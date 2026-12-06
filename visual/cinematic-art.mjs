@@ -2,11 +2,13 @@ import { objectArt } from '../src/visual-objects.js';
 import { staircase, escapeHtml } from '../src/components.js';
 import { characterMarkup } from '../src/character.js';
 import { chartArt, timelineArt } from '../src/visual-data.js';
+import { proceduralArt } from './procedural.mjs';
 
 // Reusable object artwork, never complete scene layouts. Coordinates are local.
 export function cinematicArt(entity) {
   const stroke = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
   switch (entity.kind) {
+    case 'procedural': return proceduralArt(entity.geometry, entity.id);
     case 'actor': return `<g data-rig>${characterMarkup()}</g>`;
     case 'lamp': return `<g ${stroke}>
       <g data-part="0"><ellipse cx="0" cy="145" rx="126" ry="39" fill="#13161b"/><path d="M-126 145v14q126 64 252 0v-14M-89 145q89 31 178 0" opacity=".65"/><ellipse cx="0" cy="145" rx="90" ry="24" stroke-width="1" opacity=".5"/><path data-refinement d="m-28 138 21 18 42-42" stroke="#fff" stroke-width="6" opacity="0"/></g>

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "elapsedSeconds": 11.3536091,
+  "stdout": "✔ real preserved GSAP composition returns serializable finite measurements at every required time (10742.9953ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 11249.2824\n",
+  "stderr": ""
+}

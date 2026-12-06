@@ -222,7 +222,7 @@ test('visual-plan endpoint requires authentication, shares the production slot, 
   const config = loadConfig({ BRIDGE_TOKEN: 'visual-test-token-'.repeat(3) }); let release;
   const held = new Promise(resolve => { release = resolve; }); let entered;
   const started = new Promise(resolve => { entered = resolve; });
-  const server = createBridge(config, { dependencies: async () => ({}), plan: async () => { entered(); await held; return { publicationReady: false }; } });
+  const server = createBridge(config, { lease: async () => async () => {}, dependencies: async () => ({}), plan: async () => { entered(); await held; return { publicationReady: false }; } });
   server.listen(0, '127.0.0.1'); await once(server, 'listening');
   t.after(() => { release(); server.closeAllConnections(); server.close(); });
   const url = `http://127.0.0.1:${server.address().port}`;
