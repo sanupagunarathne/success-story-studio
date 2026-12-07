@@ -1,4 +1,6 @@
-# First native production episode
+# Historical first native production episode
+
+This records Episode001's original fixed adapter. Current reusable operations and run instructions are in [AUTOMATION.md](AUTOMATION.md); do not rerun this historical workflow against the new adapter.
 
 Cleanup checkpoint db878ec remains committed/pushed on feature/direct-hyperframes.
 Episode 001 implementation is delivered on feature/first-native-episode.

@@ -24,6 +24,7 @@ export function loadConfig(env = process.env) {
   if (host.split('.').some(part => Number(part) > 255)) throw new Error('Invalid BRIDGE_HOST');
   return {
     token, host,
+    automationEnabled: env.SSS_MICROVM_ENABLED === '1',
     port: integer(env.BRIDGE_PORT, 3847, 1, 65535, 'BRIDGE_PORT'),
     bodyLimit: integer(env.BRIDGE_BODY_LIMIT_BYTES, 65536, 1024, 1048576, 'BRIDGE_BODY_LIMIT_BYTES'),
     timeoutMs: integer(env.BRIDGE_TTS_TIMEOUT_MS, 360000, 1000, 900000, 'BRIDGE_TTS_TIMEOUT_MS'),

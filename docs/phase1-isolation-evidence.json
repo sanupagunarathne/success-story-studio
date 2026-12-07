@@ -1,0 +1,183 @@
+{
+  "status": "episode003_technical_delivery_owner_approval_pending",
+  "containerProbe": {
+    "checkedAt": "2026-12-07T11:09:03.341Z",
+    "seconds": 0.8066795999999999,
+    "image": "sha256:fabce3e9678a07d2dde83bd8f5124017f3ec457d0a3fc6b63bb4cec465d63861",
+    "checks": {
+      "workspaceReadable": true,
+      "workspaceWritable": true,
+      "outsidePathsUnavailable": true,
+      "noHostSecretsInEnvironment": true,
+      "rootReadOnly": true,
+      "symlinkCannotEscape": true,
+      "networkDenied": true
+    },
+    "passed": true,
+    "mounts": [
+      "dedicated synthetic workspace only"
+    ],
+    "network": "none",
+    "hostCredentialsMounted": false,
+    "dockerSocketMounted": false,
+    "authenticationValidated": false,
+    "codexAuthoringValidated": false,
+    "compositionExecutionValidated": false,
+    "productionReady": false,
+    "limitation": "This proves only the tested bare-container boundary. No authenticated AI worker or isolated HyperFrames runtime was configured."
+  },
+  "bridgeAdmission": {
+    "checkedAt": "2026-12-07T11:12:24.585652+00:00",
+    "unauthenticatedPreflightHTTP": 401,
+    "authenticatedPreflightHTTP": 503,
+    "blocker": "UNATTENDED_WORKER_NOT_CONFIGURED",
+    "newEpisodeDirectoryCreated": false,
+    "protectedEpisodes": [
+      {
+        "episode": "001-twelve-seconds",
+        "approvedInputsUnchanged": true,
+        "mp4Sha256": "11bece00abdafd6ae535f1f45db488784283a9c7b54482778e9ef0534ce1447a"
+      },
+      {
+        "episode": "002-apollo-13",
+        "approvedInputsUnchanged": true,
+        "mp4Sha256": "8cda43b887fb7502cb28efe464b0bc1a8b591a0bdccaa2b2d51acc2cd82449f5"
+      }
+    ],
+    "n8n": {
+      "execution47": {
+        "id": 47,
+        "status": "waiting",
+        "waitTill": "3000-01-01 00:00:00.000"
+      },
+      "active": 0
+    },
+    "newInferenceCalls": 0,
+    "newRenders": 0,
+    "credentialsCopiedToWorker": false
+  },
+  "installedTooling": {
+    "codexCLI": "0.173.0",
+    "dockerDesktopCLI": "4.99.0",
+    "dockerSandboxCommand": "Deprecated and removed; migration message returned",
+    "sbxOnPATH": false,
+    "sbxInDocumentedInstallLocations": false,
+    "onlyExistingImage": "docker.n8n.io/n8nio/n8n:latest",
+    "windowsHypervisorPlatform": "State not determined: read-only feature query requires administrator elevation"
+  },
+  "inferenceUsage": {
+    "gemmaCalls": 0,
+    "codexGenerationCalls": 0,
+    "supervisingSessionTokens": "Not available through task interface",
+    "additionalPaidServicesInvoked": false,
+    "credentialsCopied": false
+  },
+  "episode003Produced": false,
+  "episode002OwnerApproval": false,
+  "measuredAt": "2026-12-07T11:15:16.005003+00:00",
+  "workerSetupContinuation": {
+    "checkedAt": "2026-12-07T11:32:47.536473+00:00",
+    "sbxInstalledVersion": "0.55.0",
+    "installerSha256": "2284f4525c19bf4d2774e76de4aa967cfb785f0fe098d59450c2a56489a6fdd2",
+    "localDaemon": "running in background with deny-all policy",
+    "dockerSignIn": "required; noninteractive sbx ls reports not signed in",
+    "openaiOAuth": "not configured; owner sign-in availability question pending",
+    "nativeImage": {
+      "tag": "sss-native-runtime:hyperframes-0.10.2",
+      "id": "sha256:defbf90d72caacbb1b74a9982625727dc35a26a34b64b3ca3c2a9c5a64bbde17",
+      "reportedSize": "1.9GB",
+      "node": "26.13.1",
+      "hyperframes": "0.10.2",
+      "dependencies": "Copied existing package.json and package-lock.json; host dependencies unchanged",
+      "chromeSandboxRequired": true,
+      "validated": false,
+      "blocker": "Protocol error (Target.setDiscoverTargets): Target closed\nChrome was stopped by SIGABRT when launched on its own.\nstderr:\nThe setuid sandbox is not running as root. Common causes:\n* An unprivileged process using ptrace on it, like a debugger.\n* A parent process set prctl(PR_SET_NO_NEW_PRIVS, ...)\nFailed to move to new namespace: PID namespaces supported, Network namespace supported, but failed: errno = Operation not permitted\n[187:187:1207/112953.442204:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:228] Zygote process exited prematurely with exit code 1\n[1207/112953.446916:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory (2)\n[1207/112953.446987:ERROR:third_party/crashpad/crashpad/util/file/file_io_posix.cc:145] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: No such file or directory (2)"
+    },
+    "securityRelaxed": false,
+    "credentialsCopied": false,
+    "newCreativeInferenceCalls": 0,
+    "newVideosRendered": 0,
+    "episode003Started": false,
+    "liveWorkflowImported": false,
+    "execution47Approved": false,
+    "additionalPaidServicesUsed": false,
+    "retainedTests": "26 tests passed in previous checkpoint; not rerun because application code did not change",
+    "nextAction": "Owner host OAuth, then validate the supported microVM authoring/execution boundary. Do not bypass preflight or disable Chrome sandbox."
+  },
+  "latestMicrovmValidation": {
+    "sandbox": "sss-authoring-validation",
+    "hostMounts": 0,
+    "runtimeMounts": 0,
+    "mcpServers": 0,
+    "auth": "Host OAuth proxy; real credential not copied to guest",
+    "canaryChecks": {
+      "workspaceReadWrite": true,
+      "hostCanaryUnavailable": true,
+      "symlinkCannotEscape": true,
+      "outsideNetworkDenied": true,
+      "hostBridgeEnvironmentAbsent": true,
+      "credentialMode": "oauth"
+    },
+    "chromeSandboxRequired": true,
+    "generatedCodeExecutedOnWindows": false,
+    "nativeNetworkDenied": true,
+    "finalVmState": "stopped",
+    "nativeChecks": {
+      "lint": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 66
+      },
+      "runtime": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 1
+      },
+      "layout": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      "motion": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      "contrast": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      "craft": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 21
+      },
+      "audio": {
+        "ok": true,
+        "errorCount": 0,
+        "warningCount": 0
+      }
+    },
+    "episode003": {
+      "duration": 64.16666666666667,
+      "frames": 1925,
+      "outputSha256": "782872bf1341850e7b60d1e4bdcf91adf6d57f0cce1152b9ea7f0fd547ed9ff1",
+      "technicalPassed": true,
+      "ownerApproval": false,
+      "execution": 52
+    },
+    "execution47": "waiting; untouched",
+    "workflowsActive": false,
+    "knownAIUsage": {
+      "input_tokens": 309058,
+      "cached_input_tokens": 250752,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2639,
+      "reasoning_output_tokens": 190
+    },
+    "compositionTokensKnown": false,
+    "paidFallback": false,
+    "regressionTestsPassed": 29
+  }
+}

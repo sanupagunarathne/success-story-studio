@@ -1,3 +1,7 @@
+# Current Phase 1 status
+
+Episode 003 rendered and passed independent verification; n8n execution 52 is waiting for manual creative approval. Supported microVM OAuth isolation and sandboxed Chromium passed. The workflow is inactive and has no publishing. This resumed integration run required operator recovery; uninterrupted fresh-run acceptance and the creative score remain unverified. See [current security, timing, usage and operating report](docs/PHASE1-AUTOMATION.md). Episodes001/002 and execution47 remain preserved.
+
 # Success Story Studio
 
 Direct native HyperFrames video production with GSAP, local narration and
@@ -50,11 +54,8 @@ npm.cmd run bridge
 ```
 
 The bridge keeps public GET /health (dependency readiness, no secrets) and
-Bearer-authenticated POST /tts. The first-episode production adapter additionally
-provides fixed authenticated /episode/narration, /episode/timing, /episode/render,
-/episode/verify and /episode/review operations. They accept an empty object only
-and require reviewed local input hashes; callers cannot supply paths or commands. Body: topic, narration, voice (am_adam or
-af_nova), speed (0.85-1.15). Output persists a unique job directory containing
+Bearer-authenticated POST /tts. Reusable /episode/{research,narration,timing,composition,render,verify,review} operations accept only `{ "episodeId": "002-apollo-13" }`. They select a contained local episode and require explicit editorial/source approvals before executable work. See [current automation instructions](docs/AUTOMATION.md). The /tts body is topic, narration, voice (am_adam or
+ af_nova), speed (0.85-1.15). Output persists a unique job directory containing
 script, audio and measured duration. Failures retain metadata. Clients must
 inspect health readiness; HTTP 200 alone does not establish tool availability.
 
@@ -106,3 +107,7 @@ actually ran. Research, final script and composition were supervised. n8n execut
 43 rendered/verified the reviewed package. The owner accepted it at 4.20/5; its terminal approval was resumed without publication.
 It reused the episode's prepared native narration and Whisper timing. This is not
 fully unattended AI composition. No publishing occurs automatically.
+
+## Repeatable native episode workflow
+
+Use [native-episode-production.json](workflows/native-episode-production.json), with the existing private n8n bridge credential attached after import. It remains inactive with editorial, supervised composition and owner creative gates. Source-grounded research, strict original-script length admission, fresh native Kokoro/Whisper, native rendering, independent verification and thumbnail/metadata are connected. Composition remains supervised because tested Codex filesystem isolation is unavailable on the installed Windows backend. No animation engine or paid service is added. Episode002 delivery is local under production/episodes/002-apollo-13/.

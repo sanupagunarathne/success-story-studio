@@ -64,7 +64,7 @@ export function createBridge(config, { dependencies = checkDependencies, generat
         const status = await dependencies(config);
         return send(200, { service: 'success-story-studio-bridge', status: 'available', ready: ttsReady(status), busy, dependencies: status });
       }
-      const episodeRoute = /^\/episode\/(narration|timing|render|verify|review)$/.exec(request.url);
+      const episodeRoute = /^\/episode\/(preflight|init|research|script|narration|timing|composition|render|verify|review)$/.exec(request.url);
       if (request.method !== 'POST' || (request.url !== '/tts' && !episodeRoute)) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       if (!timingSafeEqual(hash(request.headers.authorization || ''), expectedAuth)) {
         throw fail(401, 'UNAUTHORIZED', 'Valid bearer authentication required');

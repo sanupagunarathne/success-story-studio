@@ -1,0 +1,185 @@
+"""Thin sbx/Codex/native CLI adapter; generated compositions never execute on Windows."""
+import sys,os,json,pathlib,subprocess,time,tarfile,re,hashlib
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+SBX=pathlib.Path.home()/'AppData/Local/DockerSandboxes/bin/sbx.exe'
+BOX='sss-authoring-validation'
+BASE='/home/agent/sss-episodes'
+NODE='/home/agent/sss-runtime/bin/node'
+HF='/home/agent/sss-runtime/hyperframes/node_modules/hyperframes/bin/hyperframes.mjs'
+STATE=ROOT/'.cache/microvm-runtime'
+STATE.mkdir(parents=True,exist_ok=True)
+class QuotaDeferred(Exception):
+ def __init__(self,reset):self.retryAt=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(reset+10))
+def execute(args,seconds=30):
+ p=subprocess.run([str(SBX),'--no-input']+args,capture_output=True,text=True,encoding='utf-8',timeout=seconds,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+ if p.returncode:
+  error=RuntimeError('SBX_COMMAND_FAILED: '+(p.stderr+p.stdout)[-2200:]);error.returncode=p.returncode;raise error
+ return p.stdout
+def parsed(text):return json.loads(text[text.index('{'):])
+def guest(code,seconds=30):return parsed(execute(['exec',BOX,'python3','-c',code],seconds))
+def offline():
+ marker=STATE/'network-deny-id.txt'
+ if marker.exists():return
+ result=execute(['policy','deny','network','--sandbox',BOX,'**'])
+ match=re.search(r'Added rule ([a-f0-9-]{36})',result)
+ if not match:raise RuntimeError('NETWORK_POLICY_NOT_CONFIRMED')
+ marker.write_text(match.group(1),encoding='utf-8')
+def author_network():
+ marker=STATE/'network-deny-id.txt'
+ if marker.exists():execute(['policy','rm','network','--force','--sandbox',BOX,'--id',marker.read_text().strip()]);marker.unlink()
+def quota():
+ author_network()
+ data=guest("""import urllib.request,json,os
+r=urllib.request.Request('https://chatgpt.com/backend-api/wham/usage',headers={'Authorization':'Bearer '+os.environ.get('OPENAI_API_KEY',''),'User-Agent':'codex-cli'})
+with urllib.request.urlopen(r,timeout=12)as response:d=json.load(response)
+print(json.dumps({'mode':os.environ.get('SBX_CRED_OPENAI_MODE'),'plan':d.get('plan_type'),'limits':d.get('rate_limit'),'credits':d.get('credits')}))""")
+ lim=data.get('limits')or{};credits=data.get('credits')or{}
+ if data.get('mode')!='oauth' or not lim.get('allowed')or lim.get('limit_reached')or credits.get('has_credits')or str(credits.get('balance'))!='0':raise RuntimeError('ORDINARY_ALLOWANCE_REQUIRED_NO_PAID_FALLBACK')
+ for key in ['primary_window','secondary_window']:
+  window=lim.get(key)or{}
+  if window.get('used_percent',100)>=96:
+   reset=window.get('reset_at',0)
+   if reset<=time.time()or reset-time.time()>3600:raise RuntimeError('QUOTA_REVIEW_REQUIRED')
+   raise QuotaDeferred(reset)
+ return data
+def preflight():
+ try:
+  meta=parsed(execute(['inspect',BOX,'--format','json']))
+  if meta.get('host_mounts')or meta.get('runtime_mounts')or meta.get('mcp_servers')or meta.get('mcp_mode')!='static' or 'oauth' not in meta.get('auth_mode',''):raise RuntimeError('UNSAFE_VM_CONFIGURATION')
+  q=quota()
+  result=guest("""import subprocess,json,pathlib
+p=subprocess.run(['unshare','-Ur','true'],capture_output=True)
+print(json.dumps({'namespace':p.returncode==0,'node':pathlib.Path('/home/agent/sss-runtime/bin/node').is_file(),'chromium':pathlib.Path('/usr/bin/chromium').is_file(),'ffmpeg':pathlib.Path('/usr/bin/ffmpeg').is_file()}))""")
+  proof=json.loads((STATE/'native-microvm-check.json').read_text(encoding='utf-8'))
+  if not all(result.values())or proof['exitCode']!=0 or not proof['chromeSandboxRequired']or not proof['networkDenied']:raise RuntimeError('NATIVE_RUNTIME_NOT_VERIFIED')
+  return {'status':'ready','isolated':True,'quota':q,'hostMounts':0,'mcpServers':0,'chromeSandboxRequired':True,'paidFallback':False}
+ finally:offline()
+def upload(ep,remote):
+ archive=STATE/(ep.name+'-input.tar')
+ with tarfile.open(archive,'w')as t:
+  for name in ['brief.json','script.txt','research/sources.json','research/script-agent.json','captions/transcript.json','review/expected-media.json','DESIGN.md']:
+   p=ep/name
+   if p.is_file()and not p.is_symlink():t.add(p,arcname=name)
+  for p in (ep/'assets').rglob('*'):
+   if p.is_symlink():raise RuntimeError('SYMLINK_INPUT_REFUSED')
+   if p.is_file():t.add(p,arcname=p.relative_to(ep).as_posix())
+  if(ep/'skills').exists():
+   for p in (ep/'skills').glob('*.md'):t.add(p,arcname=p.relative_to(ep).as_posix())
+ execute(['cp',str(archive),BOX+':/tmp/sss-input.tar'],60)
+ guest('import pathlib,tarfile,json\np=pathlib.Path('+repr(remote)+');p.mkdir(parents=True,exist_ok=True)\nwith tarfile.open("/tmp/sss-input.tar")as t:\n for m in t.getmembers():\n  if not m.isfile()or pathlib.PurePosixPath(m.name).is_absolute()or ".."in pathlib.PurePosixPath(m.name).parts:raise RuntimeError("INVALID_INPUT_TAR")\n  f=p/m.name;f.parent.mkdir(parents=True,exist_ok=True)\n  if f.resolve()!=f.absolute():raise RuntimeError("SYMLINK_TARGET")\n  f.write_bytes(t.extractfile(m).read())\nprint(json.dumps({"uploaded":True}))')
+def pull_file(remote,local,maximum=80*1024*1024):
+ check=guest('import pathlib,json\np=pathlib.Path('+repr(remote)+')\nprint(json.dumps({"regular":p.is_file()and not p.is_symlink(),"size":p.stat().st_size if p.exists()else 0}))')
+ if not check['regular']or check['size']>maximum:raise RuntimeError('UNSAFE_OUTPUT_FILE')
+ local.parent.mkdir(parents=True,exist_ok=True);execute(['cp',BOX+':'+remote,str(local)],60)
+def ai(ep,remote,stage,prompt,seconds=240):
+ attempts=ep/'review'/('agent-'+stage+'-attempts.json');history=json.loads(attempts.read_text())if attempts.exists()else[]
+ if len(history)>=(2 if stage=='composition'else 1):raise RuntimeError('AI_ATTEMPT_LIMIT')
+ allowed=quota();record={'startedAt':time.time(),'status':'running','allowance':allowed};history.append(record);attempts.write_text(json.dumps(history,indent=2),encoding='utf-8')
+ guest('import pathlib,json\npathlib.Path('+repr(remote+'/agent-request.txt')+').write_text('+repr(prompt)+')\nprint(json.dumps({"ready":True}))')
+ command="export PATH=/home/agent/sss-runtime/bin:$PATH; timeout --signal=TERM --kill-after=5s "+str(seconds)+" codex exec --ephemeral --skip-git-repo-check --sandbox workspace-write --json --disable apps --disable plugins --disable multi_agent --disable browser_use --disable browser_use_external -c 'approval_policy=\"never\"' -c 'web_search=\"disabled\"' -C "+remote+" -o "+remote+'/'+stage+'-last-message.txt < '+remote+'/agent-request.txt'
+ start=time.monotonic()
+ try:
+  output=execute(['exec',BOX,'sh','-lc',command],seconds+25)
+  (ep/'review'/('agent-'+stage+'.jsonl')).write_text(output,encoding='utf-8')
+  usages=[]
+  for line in output.splitlines():
+   try:
+    event=json.loads(line)
+    if event.get('type')=='turn.completed':usages.append(event.get('usage'))
+    if event.get('type')in ['turn.failed','error']:raise RuntimeError('AGENT_FAILED')
+   except json.JSONDecodeError:pass
+  record.update({'status':'completed','seconds':time.monotonic()-start,'usage':usages})
+ except Exception:
+  record.update({'status':'failed','seconds':time.monotonic()-start});raise
+ finally:
+  attempts.write_text(json.dumps(history,indent=2),encoding='utf-8');offline();execute(['stop',BOX],20)
+ return record
+def native(remote,command,args,seconds=180,cwd=None):
+ offline()
+ guest('import pathlib,json\nroot=pathlib.Path('+repr(remote)+')\nfor p in root.rglob("*"):\n if p.is_symlink()or p.name.startswith(".env")or p.name in ["hyperframes.json","package.json"]:raise RuntimeError("UNSAFE_NATIVE_INPUT")\nprint(json.dumps({"nativeInputsAdmitted":True}))')
+ env=['env','-u','OPENAI_API_KEY','-u','CODEX_API_KEY','-u','SBX_CRED_OPENAI_MODE','-u','HTTP_PROXY','-u','HTTPS_PROXY','HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium','HYPERFRAMES_CHROME_SANDBOX=1','HYPERFRAMES_NO_TELEMETRY=1','HYPERFRAMES_FFMPEG_PATH=/usr/bin/ffmpeg','HYPERFRAMES_FFPROBE_PATH=/usr/bin/ffprobe','timeout',str(seconds),NODE,HF,command]+args
+ return execute(['exec','-w',cwd or remote,BOX]+env,seconds+20)
+def composition_files(ep,remote):
+ archive=remote+'/source-package.tar'
+ guest('''import pathlib,tarfile,json
+root=pathlib.Path('''+repr(remote)+''');files=[]
+for name in ['index.html','motion.js','DESIGN.md','assets','thumbnail']:
+ p=root/name
+ for f in ([p]if p.is_file()else p.rglob('*')if p.exists()else[]):
+  if f.is_symlink()or f.resolve()!=f.absolute():raise RuntimeError('LINK_OUTPUT_REFUSED')
+  if f.is_file():files.append(f)
+if len(files)>300 or sum(f.stat().st_size for f in files)>120000000:raise RuntimeError('OUTPUT_LIMIT')
+with tarfile.open('''+repr(archive)+''','w')as t:
+ for f in files:t.add(f,arcname=f.relative_to(root).as_posix())
+print(json.dumps({'files':len(files)}))''')
+ local=ep/'review/source-package.tar';pull_file(archive,local,130000000)
+ with tarfile.open(local)as t:
+  for m in t.getmembers():
+   name=pathlib.PurePosixPath(m.name)
+   if not m.isfile()or name.is_absolute()or '..'in name.parts or any(x.startswith('.')for x in name.parts)or ':'in m.name or '\\'in m.name:raise RuntimeError('INVALID_PROMOTION')
+   target=ep/m.name
+   if target.resolve()!=target.absolute():raise RuntimeError('HOST_OUTPUT_ALIAS')
+   data=t.extractfile(m).read()
+   if target.exists()and m.name.startswith('assets/'):
+    if hashlib.sha256(data).digest()!=hashlib.sha256(target.read_bytes()).digest():raise RuntimeError('TRUSTED_INPUT_CHANGED')
+    continue
+   target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+SCRIPT_PROMPT="""Write the final original English factual short documentary script for brief.json, using ONLY research/sources.json. No internet. 170-195 spoken words. Strong hook, specific problem, concrete solution, earned conclusion. Every factual clause must be supported; no invented dialogue, feelings, chronology, causality or numerical precision. Write research/script-agent.json with narration (spoken text only), title, description, claims (array of {sentence,sourceId,quote}), uncertainClaims (array). Every quote must be a 25-650 character EXACT substring of its supplied source. Cite EVERY factual clause and every spoken sentence. Ground editorial summaries too. List uncertainties rather than asserting unsupported details. Do not copy source paragraphs as narration. Do not create compositions or execute generated code. Do not edit source evidence."""
+REVIEW_PROMPT="""Also assess every uncertainClaims note: add uncertaintyAssessment (array of {note, assertedInNarration, resolution}). A limitation about omitted information is not an unsupported assertion; mark assertedInNarration=false only if no narration/title/description claim relies on it. If any note is asserted or unresolved, supported=false. Review research/script-agent.json against research/sources.json independently of its assertions. Do not edit narration. Check EVERY factual clause, causality, chronology, names and numbers against saved primary source text. Do not accept a quote merely because it mentions the topic. Reject unsupported embellishment, false precision and extractive preview text. Write research/script-review.json containing supported (boolean), issues (array), wordCount (integer). supported must be false if any uncertainty remains. Do not create compositions or execute generated code."""
+def stage(kind,ep,remote):
+ if kind=='script':
+  upload(ep,remote)
+  if not(ep/'research/script-agent.json').exists():
+   ai(ep,remote,'script',SCRIPT_PROMPT,180);pull_file(remote+'/research/script-agent.json',ep/'research/script-agent.json',100000)
+  upload(ep,remote)
+  if not(ep/'research/script-review.json').exists():
+   ai(ep,remote,'fact-review',REVIEW_PROMPT,120);pull_file(remote+'/research/script-review.json',ep/'research/script-review.json',50000)
+  return {'status':'completed','writer':'isolated Codex via host OAuth','manualRewrite':False}
+ if kind=='composition':
+  upload(ep,remote)
+  attempts=ep/'review/agent-composition-attempts.json'
+  def history():return json.loads(attempts.read_text())if attempts.exists()else[]
+  def author(prompt,seconds):
+   try:ai(ep,remote,'composition',prompt,seconds)
+   except Exception as error:
+    # A process timeout can leave valid files. Quota/auth/security failures must still stop.
+    if not isinstance(error,subprocess.TimeoutExpired)and getattr(error,'returncode',None)!=124:raise
+  if not history():author((ep/'composition-instructions.md').read_text(encoding='utf-8'),300)
+  try:out=native(remote,'check',['--json'],180)
+  except Exception as error:
+   (ep/'review/native-check-failure.txt').write_text(str(error),encoding='utf-8')
+   if len(history())>=2:raise
+   author('Finish the existing saved composition in place. This is the final bounded corrective attempt. Do not restart or replan; use direct file patches rather than nested generators. Preserve approved facts, narration, timestamps, trusted assets and security. Complete the dedicated thumbnail too. Do not render or run browsers. Native validation failure: '+str(error)[-1800:]+'\n'+(ep/'composition-instructions.md').read_text(encoding='utf-8'),180)
+   out=native(remote,'check',['--json'],180)
+  report=parsed(out)
+  if not report.get('ok'):raise RuntimeError('NATIVE_VALIDATION_FAILED')
+  (ep/'review/native-check.json').write_text(json.dumps(report,indent=2),encoding='utf-8');composition_files(ep,remote)
+  return {'status':'completed','isolated':True,'nativeCheckPassed':True,'manualCoding':False}
+ if kind=='render':
+  out=native(remote,'render',['--fps','30','--workers','1','--quality','looks','--output',remote+'/episode.mp4','--json'],900)
+  (ep/'review/render-native.log').write_text(out,encoding='utf-8');pull_file(remote+'/episode.mp4',ep/'episode.mp4')
+  return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True}
+ if kind=='thumbnail':
+  report=parsed(native(remote,'snapshot',['--at','0.5','--output',remote+'/review/thumbnail','--json'],60,cwd=remote+'/thumbnail'))
+  path=report['frames'][0]['path']
+  if not path.startswith(remote+'/review/thumbnail/'):raise RuntimeError('UNSAFE_THUMBNAIL_OUTPUT')
+  pull_file(path,ep/'thumbnail.png',15000000);return {'status':'completed','dedicated':True}
+ raise RuntimeError('UNKNOWN_WORKER_STAGE')
+def main():
+ kind,identity=sys.argv[1:]
+ if not re.fullmatch(r'\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*',identity):raise RuntimeError('INVALID_EPISODE')
+ if kind=='preflight':return preflight()
+ if identity.startswith(('001-','002-')):raise RuntimeError('PRESERVED_EPISODE_REFUSED')
+ ep=ROOT/'production/episodes'/identity
+ if not ep.is_dir()or ep.resolve()!=ep.absolute():raise RuntimeError('INVALID_EPISODE_DIRECTORY')
+ return stage(kind,ep,BASE+'/'+identity)
+if __name__=='__main__':
+ try:print(json.dumps(main(),ensure_ascii=True))
+ except QuotaDeferred as error:
+  try:offline();execute(['stop',BOX],20)
+  except Exception:pass
+  print(json.dumps({'status':'quota_wait','retryAt':error.retryAt,'paidFallback':False}));sys.exit(0)
+ except Exception as error:
+  try:offline();execute(['stop',BOX],20)
+  except Exception:pass
+  print(json.dumps({'status':'failed','error':str(error)[-2200:]},ensure_ascii=True));sys.exit(1)

@@ -1,0 +1,506 @@
+{
+  "id": "sssNativeUnattendedV1",
+  "name": "Success Story Studio - native microVM production - manual approval",
+  "active": false,
+  "nodes": [
+    {
+      "id": "sss-native-0",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "sss-native-1",
+      "name": "Choose local episode",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{episodeId:'003-hubble-sharp',topic:'Hubble: correcting the optical flaw without replacing the main mirror',topicKey:'hubble-first-servicing-1993',sources:['https://www.nasa.gov/history/hubble/','https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/'],voice:'am_adam',speed:0.95}}];"
+      }
+    },
+    {
+      "id": "sss-phase1-admission",
+      "name": "Verified microVM and ordinary allowance admission",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/preflight",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "sss-auto-init",
+      "name": "Initialize fresh topic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/init",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Choose local episode').first().json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "sss-native-2",
+      "name": "Collect primary-source evidence - no final Gemma script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/research",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 660000
+        }
+      }
+    },
+    {
+      "id": "sss-auto-script",
+      "name": "Original Codex script and evidence critic",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/script",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 450000
+        }
+      }
+    },
+    {
+      "id": "sss-native-4",
+      "name": "Fresh native Kokoro narration",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/narration",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 360000
+        }
+      }
+    },
+    {
+      "id": "sss-native-5",
+      "name": "Fresh native Whisper timestamps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/timing",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 360000
+        }
+      }
+    },
+    {
+      "id": "sss-auto-composition",
+      "name": "Codex native composition and isolated validation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/composition",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 1050000
+        }
+      }
+    },
+    {
+      "id": "sss-native-8",
+      "name": "Render reviewed native composition",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/render",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 1200000
+        }
+      }
+    },
+    {
+      "id": "sss-native-9",
+      "name": "Independent format decode and sync verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/verify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "sss-native-10",
+      "name": "Thumbnail metadata and review package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "sss-native-11",
+      "name": "WAIT - owner creative approval NO PUBLISHING",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2880,
+        0
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "webhookId": "ec170035-65f9-4f2f-ab3c-0ec519710004"
+    },
+    {
+      "id": "sss-allowance-ready",
+      "name": "Allowance ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        -180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "allowance-ready",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "sss-quota-backoff-bound",
+      "name": "One included-allowance backoff only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        850,
+        220
+      ],
+      "parameters": {
+        "jsCode": "if($runIndex>0||$json.status!=='quota_wait'||!$json.retryAt||Date.parse($json.retryAt)-Date.now()>3600000)throw Error('Quota requires operator review; no paid fallback and no repeated waits'); return $input.all();"
+      }
+    },
+    {
+      "id": "sss-quota-backoff",
+      "name": "Wait for included allowance reset",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $json.retryAt }}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Choose local episode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose local episode": {
+      "main": [
+        [
+          {
+            "node": "Verified microVM and ordinary allowance admission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verified microVM and ordinary allowance admission": {
+      "main": [
+        [
+          {
+            "node": "Allowance ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize fresh topic": {
+      "main": [
+        [
+          {
+            "node": "Collect primary-source evidence - no final Gemma script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect primary-source evidence - no final Gemma script": {
+      "main": [
+        [
+          {
+            "node": "Original Codex script and evidence critic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Original Codex script and evidence critic": {
+      "main": [
+        [
+          {
+            "node": "Fresh native Kokoro narration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fresh native Kokoro narration": {
+      "main": [
+        [
+          {
+            "node": "Fresh native Whisper timestamps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fresh native Whisper timestamps": {
+      "main": [
+        [
+          {
+            "node": "Codex native composition and isolated validation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Codex native composition and isolated validation": {
+      "main": [
+        [
+          {
+            "node": "Render reviewed native composition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render reviewed native composition": {
+      "main": [
+        [
+          {
+            "node": "Independent format decode and sync verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Independent format decode and sync verification": {
+      "main": [
+        [
+          {
+            "node": "Thumbnail metadata and review package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thumbnail metadata and review package": {
+      "main": [
+        [
+          {
+            "node": "WAIT - owner creative approval NO PUBLISHING",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowance ready?": {
+      "main": [
+        [
+          {
+            "node": "Initialize fresh topic",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "One included-allowance backoff only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One included-allowance backoff only": {
+      "main": [
+        [
+          {
+            "node": "Wait for included allowance reset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for included allowance reset": {
+      "main": [
+        [
+          {
+            "node": "Verified microVM and ordinary allowance admission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}

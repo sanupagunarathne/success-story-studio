@@ -1,13 +1,19 @@
+Current Phase 1 workflow `sssNativeUnattendedV1` is imported locally but inactive. It uses verified mountless microVM authoring/native execution, automated source-grounded script/critic and a terminal owner wait. Episode003 execution52 reached owner approval after documented integration retries. No schedule/publishing. See ../docs/PHASE1-AUTOMATION.md for limits and operation; earlier supervised descriptions below are historical. Preserve execution47 in the separate older workflow.
+
 # Workflow status
 
-Supported exports:
+Current production export:
 
-- `first-native-episode.json`: first completed episode, including a real Gemma candidate,
+- `native-episode-production.json`: reusable native operations with strict episode identity, automated source-grounded script/critic, isolated native composition/validation and terminal owner approval. Inactive; no publishing nodes. See `../docs/AUTOMATION.md`.
+
+Retained historical/reference exports:
+
+- `first-native-episode.json`: historical fixed-adapter evidence; do not rerun against the new adapter. First completed episode, including a real Gemma candidate,
   supervised factual/script/composition checkpoints, prepared native audio/timing reuse,
   actual native render/verification, and an owner-approval Wait. Inactive; see
   `../docs/PRODUCTION.md`. It is not an unattended composition generator.
 
-- `research-to-narration.json`: sanitized existing V4.2 research/narration workflow; uses `gemma3:4b`.
+- `research-to-narration.json`: sanitized V4.2 research reference; uses `gemma3:4b`. Its historical extractive-preview fallback is not approved for production. The new workflow has no extractive fallback.
 - `narration.json`: native HyperFrames narration only; no language model dependency.
 
 Both exports are inactive by default. Reattach the n8n Header Auth credential after import.
