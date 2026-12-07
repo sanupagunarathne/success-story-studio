@@ -1,5 +1,7 @@
 # Current delivery
 
+Episode006 operational acceptance stopped safely at caption word alignment before rendering (execution58). See [measured result and exact blocker](docs/EPISODE006.md) and [daily operation](docs/DAILY-OPERATIONS.md). No finished006 video is claimed.
+
 Episode005 now includes synchronized native narration captions. The corrected MP4 is technically verified and awaits owner review in execution57; execution56 cannot approve the replacement. Previous episodes, backups and pending executions are preserved. See [operating instructions](docs/CAPTION-OPERATIONS.md) and production/episodes/005-physics-clarke/DELIVERY.md. Scheduling/publishing remain disabled.
 
 # Success Story Studio

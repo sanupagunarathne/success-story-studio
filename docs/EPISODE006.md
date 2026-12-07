@@ -1,0 +1,13 @@
+# Operational acceptance: Episode006 blocked
+
+Execution58 stopped before rendering with CAPTION_ALIGNMENT. Automatically selected Omar Yaghi / 2025 chemistry; two official Nobel sources; 173-word original script accepted by independent critic, with no factual corrections. Kokoro narration65.588s and Whisper timing completed. Native source and dedicated thumbnail composition were saved after the normal300s+180s composition turns timed out; final saved main native check passed. No extra retry authorization, manual creative changes or execution restarts occurred.
+
+Actual n8n elapsed: **794.414s (13m14.4s)**, including waits/recovery, to failure; not a completed-video benchmark. No quota waits. Reported writer/critic usage:180,276 input tokens (141,824 cached),3,753 output; composition timeout accounting unavailable, so total AI usage is incomplete. Four bounded calls, no additional paid services or credit purchase.
+
+Blocker: strict caption admission requires equal script/Whisper word counts. Whisper produced174 intervals for173 script words, splitting metal-organic twice and merging Susumu Kitagawa. It also made ordinary orthographic errors. The gate correctly refused positional substitution; no source/timestamps were edited. No MP4 or captured thumbnail exists; captioned/native-thumbnail admission, render and independent output verification were not reached. Creative score/rights clearance/owner acceptance are not claimed.
+
+Simplest practical correction is split/merge-aware deterministic caption alignment that preserves every measured interval and displays approved spelling, with ambiguity still stopping safely. Then validate the saved native composition/thumbnail and render; no new AI composition, research, script, narration or transcription is needed. This cycle stops at the reported limitation, without another execution or ad hoc source patch.
+
+51 regressions passed (39 Node+12 Python); git diff --check clean. Preserved001/002/003/corrected005 video hashes match. D backups remain present with their earlier full hash verification record unchanged. Executions47/52/56/57 still wait; owner's005 decision in57 remains pending.58 is error. Native VM stopped with deny-all retained. Workflow inactive, daily trigger disabled, no publishing.
+
+Use DAILY-OPERATIONS.md for startup/shutdown, manual trigger, timezone/schedule, notifications, owner controls and recovery limits; MEDIA-PROVENANCE.md records retained licenses/original score. Fully automatic laptop reboot recovery remains unproven; service startup is manual. Do not use a fresh trigger to skip this failed episode. Preserved local evidence: production/episodes/006-chemistry-yaghi/review/operational-acceptance-report.json and production/automation durable job files.
