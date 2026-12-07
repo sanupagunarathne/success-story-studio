@@ -1,4 +1,4 @@
-﻿import {test} from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 test('production workflow has disabled daily schedule, manual entry and private credentials',async()=>{
@@ -17,4 +17,8 @@ test('workflow discovers topics automatically and uses durable bounded wait loop
  assert.equal(w.connections['Bounded persistent wait'].main[0][0].node,step.name);
  assert.equal(w.nodes.find(n=>n.name==='Bounded persistent wait').parameters.resume,'specificTime');
  assert.ok(w.nodes.some(n=>n.type.endsWith('.stopAndError')));
+});
+
+test('owner controls carry immutable review ID and video hash',async()=>{
+ const w=JSON.parse(await readFile(new URL('../workflows/native-episode-production.json',import.meta.url),'utf8'));const form=w.nodes.find(n=>n.name==='Owner creative decision - NO PUBLISHING');for(const key of ['reviewId','outputSha256'])assert.ok(form.parameters.formFields.values.some(f=>f.fieldName===key&&f.fieldType==='hiddenField'));const decision=w.nodes.find(n=>n.name==='Record immutable owner decision');assert.match(decision.parameters.jsonBody,/reviewId/);assert.match(decision.parameters.jsonBody,/outputSha256/);
 });

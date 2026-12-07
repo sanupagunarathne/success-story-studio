@@ -9,10 +9,12 @@ import { createTtsJob } from './jobs.mjs';
 import { checkDependencies,ttsReady } from './dependencies.mjs';
 import { transcriptionReady } from './whisper.mjs';
 import { researchEpisode,validateNarration,admittedSource } from './research.mjs';
+import {randomUUID} from 'node:crypto';
+import {admitNative,requirePreRender} from './pre-render.mjs';
 import { microvmStage } from './microvm.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
 export function episodeId(body) {
- if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==1||typeof body.episodeId!=='string'||!/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.episodeId)||body.episodeId.length>80)throw failure('INVALID_REQUEST','Supply only a local episodeId such as 002-apollo-13');
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==1||typeof body.episodeId!=='string'||!/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.episodeId)||body.episodeId.length>80)throw failure('INVALID_REQUEST','Supply only a local episodeId in NNN-topic form');
  return body.episodeId;
 }
 export function rendererEnvironment(config) {
@@ -42,8 +44,8 @@ export async function episodeStage(stage,body,config) {
   const ledger=JSON.parse(await readFile(resolve(root,'topics.json'),'utf8'));if(ledger.some(e=>e.topicKey===body.topicKey))throw failure('DUPLICATE_TOPIC','Topic already reserved',409);
   await mkdir(directory);for(const name of ['research','review','captions','assets','skills'])await mkdir(resolve(directory,name));
   await writeFile(resolve(directory,'brief.json'),JSON.stringify(body,null,2));
-  for(const name of ['barlow.woff2','OFL-Barlow.txt','gsap.min.js'])await copyFile(resolve(root,'001-twelve-seconds/assets',name),resolve(directory,'assets',name));
-  const skills=resolve('C:/Users/Sanupa/.codex/plugins/cache/openai-curated-remote/hyperframes/0.1.2/skills');
+  for(const name of ['barlow.woff2','OFL-Barlow.txt','gsap.min.js'])await copyFile(resolve(projectRoot,name==='barlow.woff2'?'assets/fonts/barlow-condensed-900.woff2':name==='OFL-Barlow.txt'?'assets/fonts/OFL-Barlow.txt':'assets/vendor/gsap.min.js'),resolve(directory,'assets',name));
+  const skills=config.skillsRoot;
   for(const [source,name]of [['hyperframes/SKILL.md','hyperframes.md'],['hyperframes/house-style.md','house-style.md'],['gsap/SKILL.md','gsap.md']])await copyFile(resolve(skills,source),resolve(directory,'skills',name));
   return {episodeId:id,status:'initialized',manualCreativeWork:false};
  }
@@ -80,7 +82,8 @@ export async function episodeStage(stage,body,config) {
    if(!ledger.some(e=>e.episodeId===id)){ledger.push({episodeId:id,topicKey:brief.topicKey,status:'research-reserved'});await writeFile(resolve(episodes,'topics.json'),JSON.stringify(ledger,null,2));}
   }else if(stage==='script'){
    if(await stat(file('script.txt')).catch(()=>null)){const approval=await json('research/editorial-approval.json');if(approval.approved&&sha(await readFile(file('script.txt')))===approval.scriptSha256&&sha(await readFile(file('research/candidate.json')))===approval.candidateSha256)return {episodeId:id,stage,status:'completed',cached:true};throw failure('SCRIPT_EXISTS','Existing script does not match its admission record',409);}
-   await microvmStage('script',id,config);
+   const worker=await microvmStage('script',id,config);
+   if(worker.status==='script_correction_pending'||worker.status==='script_corrections_exhausted')throw Object.assign(failure(worker.status==='script_correction_pending'?'SCRIPT_CORRECTION_PENDING':'SCRIPT_CORRECTIONS_EXHAUSTED','Independent factual review requires correction; unsupported content remains blocked',409),{correctionAttemptsUsed:worker.correctionAttemptsUsed});
    const draft=await json('research/script-agent.json'),review=await json('research/script-review.json'),sources=await json('research/sources.json');
    const checked=validateNarration(draft.narration,'stop');
    if(!Array.isArray(draft.uncertainClaims)||draft.uncertainClaims.some(note=>!review.uncertaintyAssessment?.some(a=>a.note===note&&a.assertedInNarration===false&&typeof a.resolution==='string'&&a.resolution.length>10))||review.supported!==true||!Array.isArray(review.issues)||review.issues.length)throw failure('FACT_REVIEW_REQUIRED','Isolated evidence critic did not accept the script',409);
@@ -91,7 +94,7 @@ export async function episodeStage(stage,body,config) {
    await save('research/candidate.json',{...draft,...checked,semanticApproval:'Separate isolated Codex critic accepted; final owner approval pending',publicationReady:false});
    await save('research/editorial-approval.json',{approved:true,method:'Automated source-grounded writing and separate evidence critic',candidateSha256:sha(await readFile(file('research/candidate.json'))),scriptSha256:sha(draft.narration),ownerApproval:false});
    const brief=await json('brief.json');await save('brief.json',{...brief,title:draft.title,description:draft.description});
-   result={status:'completed',wordCount:checked.wordCount,manualRewrite:false,writer:'isolated Codex',evidenceCriticPassed:true};
+   result={status:'completed',wordCount:checked.wordCount,manualRewrite:false,writer:'isolated Codex',evidenceCriticPassed:true,correctionAttemptsUsed:worker.correctionAttemptsUsed||0};
   }else if(stage==='narration'){
    const review=await json('research/editorial-approval.json').catch(()=>{throw failure('EDITORIAL_REVIEW_REQUIRED','Review script and every factual clause against the retrieved sources first',409);});
    if(!review.approved||sha(await readFile(file('research/candidate.json')))!==review.candidateSha256||sha(await readFile(file('script.txt')))!==review.scriptSha256)throw failure('EDITORIAL_REVIEW_REQUIRED','Editorial approval does not match current script/candidate',409);
@@ -111,21 +114,18 @@ export async function episodeStage(stage,body,config) {
    const transcript=await json('captions/transcript.json');if(!Array.isArray(transcript)||transcript.length<80||transcript.some(w=>!Number.isFinite(w.start)||w.end<w.start))throw failure('INVALID_TIMING','Native word timestamps require inspection',409);
    result={status:'completed',words:transcript.length,method:'native Whisper tiny.en',audioSha256:sha(await readFile(file('assets/narration.wav'))),transcriptSha256:sha(await readFile(file('captions/transcript.json'))),captionReview:'Isolated composition agent checks text against script without changing measured spans'};
   }else if(stage==='composition'){
-   if(await stat(file('review/approved-inputs.json')).catch(()=>null)){await approvedInputs();return {episodeId:id,stage,status:'completed',cached:true};}
+   if(await stat(file('review/approved-inputs.json')).catch(()=>null)){await approvedInputs();await requirePreRender(directory);return {episodeId:id,stage,status:'completed',cached:true};}
    const job=await json('review/narration-job.json'),duration=Math.ceil((job.durationSeconds+1.2)*30)/30;
    await save('review/expected-media.json',{width:1080,height:1920,fps:30,frameCount:Math.round(duration*30),duration});
-   if(!await stat(file('assets/music.wav')).catch(()=>null))await runProcess(config.ffmpeg,['-y','-i',resolve(projectRoot,'production/episodes/002-apollo-13/assets/score-original.wav'),'-t',String(duration),'-af',`afade=t=out:st=${duration-3}:d=3`,file('assets/music.wav')],{env,timeoutMs:30000});
+   if(!await stat(file('assets/music.wav')).catch(()=>null))await runProcess(config.ffmpeg,['-y','-i',config.productionMusic,'-t',String(duration),'-af',`afade=t=out:st=${duration-3}:d=3`,file('assets/music.wav')],{env,timeoutMs:30000});
    await writeFile(file('composition-instructions.md'),await readFile(resolve(projectRoot,'docs/NATIVE-AGENT.md'),'utf8'));
    result=await microvmStage('composition',id,config);
-   const hashes={};
-   async function add(name){hashes[name]=sha(await readFile(file(name)));}
-   for(const name of ['index.html','motion.js','script.txt','brief.json','captions/transcript.json','review/expected-media.json'])await add(name);
-   for(const entry of await readdir(file('assets'),{withFileTypes:true})){if(!entry.isFile())throw failure('INVALID_ASSET','Only regular local assets are admitted',409);await add('assets/'+entry.name);}
-   await save('review/approved-inputs.json',{method:'Isolated native validation; source not executed on Windows',ownerApproval:false,files:hashes});
+   result=await admitNative(directory,id,config);
   }else if(stage==='render'){
-   await approvedInputs();
-   if(await stat(file('episode.mp4')).catch(()=>null)){const hash=sha(await readFile(file('episode.mp4'))),receipt=await json('review/render-receipt.json').catch(()=>null);if(receipt&&receipt.outputSha256!==hash)throw failure('INPUT_CHANGED','Rendered output changed',409);if(receipt)return {...receipt,cached:true};result={status:'completed',outputSha256:hash,recovered:true,independentVerificationPending:true};}else
-   result=await microvmStage('render',id,config);result.outputSha256=sha(await readFile(file('episode.mp4')));
+   await approvedInputs();await requirePreRender(directory);
+   const inputApprovalSha256=sha(await readFile(file('review/approved-inputs.json')));
+   if(await stat(file('episode.mp4')).catch(()=>null)){const hash=sha(await readFile(file('episode.mp4'))),receipt=await json('review/render-receipt.json').catch(()=>null);if(receipt&&receipt.inputApprovalSha256!==inputApprovalSha256)throw failure('RENDER_VERSION_CHANGED','Preserve the old render before replacing changed source',409);if(receipt&&receipt.outputSha256!==hash)throw failure('INPUT_CHANGED','Rendered output changed',409);if(receipt)return {...receipt,cached:true};result={status:'completed',outputSha256:hash,recovered:true,independentVerificationPending:true};}else
+   result=await microvmStage('render',id,config);result.outputSha256=sha(await readFile(file('episode.mp4')));result.inputApprovalSha256=inputApprovalSha256;
   }else if(stage==='verify'){
    const approval=await approvedInputs(), resultMedia=await verifyVideo(file('episode.mp4'),file('assets/narration.wav'),await json('review/expected-media.json'),{...config,env},approval.files['assets/narration.wav']);
    await save('review/media-verification.json',resultMedia);result={status:'completed',technicalPassed:resultMedia.technicalPassed,outputSha256:resultMedia.outputSha256,publicationReady:false};
@@ -135,7 +135,10 @@ export async function episodeStage(stage,body,config) {
    await microvmStage('thumbnail',id,config);
    await runProcess(config.ffmpeg,['-y','-i',file('thumbnail.png'),'-frames:v','1','-q:v','2',file('thumbnail.jpg')],{env,timeoutMs:30000});
    const brief=await json('brief.json');await save('publication.json',{title:brief.title||brief.topic,description:brief.description||brief.topic,sources:(await json('research/sources.json')).map(s=>s.url),publicationApproved:false});
-   result={status:'awaiting_owner_review',episodeId:id,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),publicationReady:false};
+   let binding=await json('review/review-binding.json').catch(()=>null);
+   if(!binding||binding.outputSha256!==verified.outputSha256||binding.revoked)binding={reviewId:randomUUID(),outputSha256:verified.outputSha256,createdAt:new Date().toISOString()};
+   await save('review/review-binding.json',binding);
+   result={status:'awaiting_owner_review',episodeId:id,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),reviewId:binding.reviewId,outputSha256:binding.outputSha256,publicationReady:false};
   }
   const receipt={episodeId:id,stage,...result,startedAt,completedAt:new Date().toISOString(),seconds:(performance.now()-start)/1000};await save('review/'+stage+'-receipt.json',receipt);return receipt;
  }catch(error){await save('review/'+stage+'-failure.json',{stage,status:'failed',code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,1000),startedAt,completedAt:new Date().toISOString()}).catch(()=>{});throw error;}

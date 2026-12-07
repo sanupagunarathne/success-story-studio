@@ -1,6 +1,6 @@
-# Production readiness status
+# Current delivery
 
-The reusable inactive workflow now includes automatic non-space discovery, durable stage checkpoints, bounded retries/waits, local failure notifications and native owner decision controls. Episode004 execution53 stopped at factual review of its generated description; no video or thumbnail was produced. Full acceptance remains blocked. See [short operating/result notes](docs/PRODUCTION-READINESS.md). Episodes001-003 and waiting executions47/52 remain preserved.
+Episode005 now includes synchronized native narration captions. The corrected MP4 is technically verified and awaits owner review in execution57; execution56 cannot approve the replacement. Previous episodes, backups and pending executions are preserved. See [operating instructions](docs/CAPTION-OPERATIONS.md) and production/episodes/005-physics-clarke/DELIVERY.md. Scheduling/publishing remain disabled.
 
 # Success Story Studio
 

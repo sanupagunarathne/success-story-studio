@@ -1,5 +1,5 @@
 """Thin sbx/Codex/native CLI adapter; generated compositions never execute on Windows."""
-import sys,os,json,pathlib,subprocess,time,tarfile,re,hashlib
+import sys,os,json,pathlib,subprocess,time,tarfile,re,hashlib,shutil
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 SBX=pathlib.Path.home()/'AppData/Local/DockerSandboxes/bin/sbx.exe'
 BOX='sss-authoring-validation'
@@ -13,7 +13,7 @@ class QuotaDeferred(Exception):
 def execute(args,seconds=30):
  p=subprocess.run([str(SBX),'--no-input']+args,capture_output=True,text=True,encoding='utf-8',timeout=seconds,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
  if p.returncode:
-  error=RuntimeError('SBX_COMMAND_FAILED: '+(p.stderr+p.stdout)[-2200:]);error.returncode=p.returncode;raise error
+  error=RuntimeError('SBX_COMMAND_FAILED: '+(p.stderr+p.stdout)[-2200:]);error.returncode=p.returncode;error.stdout=p.stdout;raise error
  return p.stdout
 def parsed(text):return json.loads(text[text.index('{'):])
 def guest(code,seconds=30):return parsed(execute(['exec',BOX,'python3','-c',code],seconds))
@@ -41,6 +41,7 @@ print(json.dumps({'mode':os.environ.get('SBX_CRED_OPENAI_MODE'),'plan':d.get('pl
    reset=window.get('reset_at',0)
    if reset<=time.time()or reset-time.time()>3600:raise RuntimeError('QUOTA_REVIEW_REQUIRED')
    raise QuotaDeferred(reset)
+ if not lim.get('allowed')or lim.get('limit_reached'):raise RuntimeError('QUOTA_REVIEW_REQUIRED')
  return data
 def preflight():
  try:
@@ -54,16 +55,22 @@ print(json.dumps({'namespace':p.returncode==0,'node':pathlib.Path('/home/agent/s
   if not all(result.values())or proof['exitCode']!=0 or not proof['chromeSandboxRequired']or not proof['networkDenied']:raise RuntimeError('NATIVE_RUNTIME_NOT_VERIFIED')
   return {'status':'ready','isolated':True,'quota':q,'hostMounts':0,'mcpServers':0,'chromeSandboxRequired':True,'paidFallback':False}
  finally:offline()
-def upload(ep,remote,kind="composition"):
+def upload(ep,remote,kind="composition",draft=None):
  archive=STATE/(ep.name+'-input.tar')
  with tarfile.open(archive,'w')as t:
-  names=['brief.json','research/sources.json']if kind=='script'else ['brief.json','research/sources.json','research/script-agent.json']if kind=='fact-review'else ['brief.json','script.txt','captions/transcript.json','review/expected-media.json','DESIGN.md']
+  names=['brief.json','research/sources.json','research/script-agent.json','research/script-review.json']if kind=='correction'else ['brief.json','research/sources.json']if kind=='script'else ['brief.json','research/sources.json','research/script-agent.json']if kind=='fact-review'else ['brief.json','script.txt','captions/transcript.json','review/expected-media.json','DESIGN.md']
+  if kind=='native-validation':names=['index.html','motion.js','DESIGN.md','script.txt','brief.json','captions/transcript.json','captions/native-captions.json','review/expected-media.json','review/pre-render-inputs.json']
   for name in names:
-   p=ep/name
+   p=draft if name=='research/script-agent.json'and draft is not None else ep/name
    if p.is_file()and not p.is_symlink():t.add(p,arcname=name)
-  for p in ((ep/'assets').rglob('*')if kind=='composition'else []):
+  for p in ((ep/'assets').rglob('*')if kind in ['composition','native-validation']else []):
    if p.is_symlink():raise RuntimeError('SYMLINK_INPUT_REFUSED')
    if p.is_file():t.add(p,arcname=p.relative_to(ep).as_posix())
+  if kind=='native-validation':
+   for p in (ep/'thumbnail').rglob('*'):
+    if any(part.startswith('.')for part in p.relative_to(ep/'thumbnail').parts):continue
+    if p.is_symlink():raise RuntimeError('SYMLINK_INPUT_REFUSED')
+    if p.is_file():t.add(p,arcname=p.relative_to(ep).as_posix())
   if kind=='composition'and(ep/'skills').exists():
    for p in (ep/'skills').glob('*.md'):t.add(p,arcname=p.relative_to(ep).as_posix())
  execute(['cp',str(archive),BOX+':/tmp/sss-input.tar'],60)
@@ -99,7 +106,19 @@ def native(remote,command,args,seconds=180,cwd=None):
  offline()
  guest('import pathlib,json\nroot=pathlib.Path('+repr(remote)+')\nfor p in root.rglob("*"):\n if p.is_symlink()or p.name.startswith(".env")or p.name in ["hyperframes.json","package.json"]:raise RuntimeError("UNSAFE_NATIVE_INPUT")\nprint(json.dumps({"nativeInputsAdmitted":True}))')
  env=['env','-u','OPENAI_API_KEY','-u','CODEX_API_KEY','-u','SBX_CRED_OPENAI_MODE','-u','HTTP_PROXY','-u','HTTPS_PROXY','HYPERFRAMES_BROWSER_PATH=/usr/bin/chromium','HYPERFRAMES_CHROME_SANDBOX=1','HYPERFRAMES_NO_TELEMETRY=1','HYPERFRAMES_FFMPEG_PATH=/usr/bin/ffmpeg','HYPERFRAMES_FFPROBE_PATH=/usr/bin/ffprobe','timeout',str(seconds),NODE,HF,command]+args
- return execute(['exec','-w',cwd or remote,BOX]+env,seconds+20)
+ try:return execute(['exec','-w',cwd or remote,BOX]+env,seconds+20)
+ except RuntimeError as error:
+  if command=='check':
+   try:report=parsed(getattr(error,'stdout',''))
+   except (ValueError,TypeError):raise error
+   findings=[]
+   for section,result in report.items():
+    if isinstance(result,dict):
+     for finding in result.get('findings',result.get('issues',[])):
+      if finding.get('severity')=='error':findings.append({'section':section,'code':finding.get('code'),'message':str(finding.get('message',''))[:300]})
+   if findings:raise RuntimeError('NATIVE_VALIDATION_ERRORS: '+json.dumps(findings[:12]))from error
+  raise
+
 def composition_files(ep,remote):
  archive=remote+'/source-package.tar'
  guest('''import pathlib,tarfile,json
@@ -107,6 +126,7 @@ root=pathlib.Path('''+repr(remote)+''');files=[]
 for name in ['index.html','motion.js','DESIGN.md','assets','thumbnail']:
  p=root/name
  for f in ([p]if p.is_file()else p.rglob('*')if p.exists()else[]):
+  if any(part.startswith('.')for part in f.relative_to(root).parts):continue
   if f.is_symlink()or f.resolve()!=f.absolute():raise RuntimeError('LINK_OUTPUT_REFUSED')
   if f.is_file():files.append(f)
 if len(files)>300 or sum(f.stat().st_size for f in files)>120000000:raise RuntimeError('OUTPUT_LIMIT')
@@ -126,21 +146,70 @@ print(json.dumps({'files':len(files)}))''')
     continue
    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
 SCRIPT_PROMPT="""Read each evidence file once; only use this small workspace. Do not search unrelated files. Write the final original English factual short documentary script for brief.json, using ONLY research/sources.json. No internet. 170-195 spoken words. Strong hook, specific problem, concrete solution, earned conclusion. Every factual clause must be supported; no invented dialogue, feelings, chronology, causality or numerical precision. Write research/script-agent.json with narration (spoken text only), title, description (one or two COMPLETE sentences copied VERBATIM from your own original narration, never a new scientific or causal summary), claims (array of {sentence,sourceId,quote}), uncertainClaims (array). Every quote must be a 25-650 character EXACT substring of its supplied source. Cite EVERY factual clause and every spoken sentence. Ground editorial summaries too. List uncertainties rather than asserting unsupported details. Do not copy source paragraphs as narration. Do not create compositions or execute generated code. Do not edit source evidence."""
-REVIEW_PROMPT="""Read the two evidence/claim files once; do not inspect unrelated files. Also assess every uncertainClaims note: add uncertaintyAssessment (array of {note, assertedInNarration, resolution}). A limitation about omitted information is not an unsupported assertion; mark assertedInNarration=false only if no narration/title/description claim relies on it. If any note is asserted or unresolved, supported=false. Review research/script-agent.json against research/sources.json independently of its assertions. Do not edit narration. Check EVERY factual clause, causality, chronology, names and numbers against saved primary source text. Do not accept a quote merely because it mentions the topic. Reject unsupported embellishment, false precision and extractive preview text. Write research/script-review.json containing supported (boolean), issues (array), wordCount (integer). supported must be false if any uncertainty remains. Do not create compositions or execute generated code."""
+REVIEW_PROMPT="""Read the two evidence/claim files once; do not inspect unrelated files. Also assess every uncertainClaims note: add uncertaintyAssessment (array of {note, assertedInNarration, resolution}). A limitation about omitted information is not an unsupported assertion; mark assertedInNarration=false only if no narration/title/description claim relies on it. For every rejection, also include issueEvidence (array of {issue,sourceId,quote,explanation}) with exact relevant source passages. If any note is asserted or unresolved, supported=false. Review research/script-agent.json against research/sources.json independently of its assertions. Do not edit narration. Check EVERY factual clause, causality, chronology, names and numbers against saved primary source text. Do not accept a quote merely because it mentions the topic. Reject unsupported embellishment, false precision and source-extracted preview text used as final narration. Metadata may reuse the writer's own original narrated sentences: that is not source extraction and is not a factual defect. Verify every such sentence against primary evidence exactly as before. Write research/script-review.json containing supported (boolean), issues (array), wordCount (integer). supported must be false if any uncertainty remains. Do not create compositions or execute generated code."""
+
+CORRECTION_PROMPT="""Correct the existing draft in research/script-agent.json using the SPECIFIC independent rejection in research/script-review.json and the saved primary evidence in research/sources.json. Read these small files once. Do not research again or rewrite valid material unnecessarily. Correct or remove every unsupported/overstated claim; never soften the critic or invent an explanation. If rejection concerns metadata only, preserve narration EXACTLY and fix only title/description and their claim entries. Description may reuse one concise complete sentence from your own original narration; avoid a multi-sentence preview dump. Reusing your own narration is distinct from copying source prose, but every metadata claim still needs primary evidence. Correct all actual factual problems in the critic feedback. Retain 170-195 spoken words and exact source quotes for every factual clause, narration sentence and metadata claim. Write the full corrected research/script-agent.json in the same schema. Do not change source evidence, create compositions or execute generated code. A separate critic will check the entire corrected draft from primary evidence independently."""
+
+def correction_count(ep):
+ return sum((ep/('review/agent-script-correction-'+str(i)+'-attempts.json')).exists()for i in [1,2])
+
+def script_cycle(ep,remote):
+ draft=ep/'research/script-agent.json';review=ep/'research/script-review.json'
+ initial_missing=not draft.exists()or not review.exists()
+ if not draft.exists():
+  writing=remote+'/writing';upload(ep,writing,'script')
+  if not(ep/'review/agent-script-attempts.json').exists():ai(ep,writing,'script',SCRIPT_PROMPT,180)
+  pull_file(writing+'/research/script-agent.json',draft,100000)
+ if not review.exists():
+  critique=remote+'/critique';upload(ep,critique,'fact-review')
+  if not(ep/'review/agent-fact-review-attempts.json').exists():ai(ep,critique,'fact-review',REVIEW_PROMPT,120)
+  pull_file(critique+'/research/script-review.json',review,50000)
+ def accepted():
+  result=json.loads(review.read_text(encoding='utf-8'))
+  return result.get('supported')is True and result.get('issues')==[]
+ def result(status):return {'status':status,'writer':'isolated Codex via host OAuth','manualRewrite':False,'correctionAttemptsUsed':correction_count(ep)}
+ if accepted():return result('completed')
+ policy=ep/'research/script-policy.json';limit=json.loads(policy.read_text()).get('maxCorrections',2)if policy.exists()else 2
+ if type(limit)is not int or not 0<=limit<=2:raise RuntimeError('INVALID_CORRECTION_POLICY')
+ revision_root=ep/'research/script-revisions';original=revision_root/'0';original.mkdir(parents=True,exist_ok=True)
+ for source,name in [(draft,'script-agent.json'),(review,'script-review.json')]:
+  if not(original/name).exists():shutil.copyfile(source,original/name)
+ # Each invocation stays within the existing script-stage timeout; n8n continues the next correction.
+ if initial_missing and limit:return result('script_correction_pending')
+ for number in range(1,limit+1):
+  revision=revision_root/str(number);revision.mkdir(parents=True,exist_ok=True)
+  revised=revision/'script-agent.json';checked=revision/'script-review.json'
+  if not revised.exists():
+   writing=remote+'/correction-'+str(number);upload(ep,writing,'correction')
+   name='script-correction-'+str(number)
+   if not(ep/('review/agent-'+name+'-attempts.json')).exists():ai(ep,writing,name,CORRECTION_PROMPT,180)
+   pull_file(writing+'/research/script-agent.json',revised,100000)
+  if not checked.exists():
+   critique=remote+'/independent-review-'+str(number);upload(ep,critique,'fact-review',draft=revised)
+   name='fact-review-correction-'+str(number)
+   if not(ep/('review/agent-'+name+'-attempts.json')).exists():ai(ep,critique,name,REVIEW_PROMPT,120)
+   pull_file(critique+'/research/script-review.json',checked,50000)
+   shutil.copyfile(revised,draft);shutil.copyfile(checked,review)
+   (ep/'research/correction-state.json').write_text(json.dumps({'completedCorrection':number,'accepted':accepted()}),encoding='utf-8')
+   if accepted():return result('completed')
+   return result('script_correction_pending'if number<limit else'script_corrections_exhausted')
+  # Reuse an already-reviewed revision after a quota/transport interruption.
+  shutil.copyfile(revised,draft);shutil.copyfile(checked,review)
+  if accepted():return result('completed')
+ return result('script_corrections_exhausted')
+
+
+
+def caption_readability_errors(report):
+ findings=[]
+ for name,section in report.items():
+  if name not in ['layout','craft','contrast','runtime']or not isinstance(section,dict):continue
+  for issue in section.get('findings',section.get('issues',[])):
+   if 'sss-caption'in str(issue.get('selector',''))and issue.get('severity')in ['warning','error']:findings.append(issue)
+ return findings
+
 def stage(kind,ep,remote):
- if kind=='script':
-  writing=remote+'/writing';critique=remote+'/critique'
-  upload(ep,writing,'script')
-  if not(ep/'research/script-agent.json').exists():
-   attempts=ep/'review/agent-script-attempts.json'
-   if not attempts.exists():ai(ep,writing,'script',SCRIPT_PROMPT,180)
-   pull_file(writing+'/research/script-agent.json',ep/'research/script-agent.json',100000)
-  upload(ep,critique,'fact-review')
-  if not(ep/'research/script-review.json').exists():
-   attempts=ep/'review/agent-fact-review-attempts.json'
-   if not attempts.exists():ai(ep,critique,'fact-review',REVIEW_PROMPT,120)
-   pull_file(critique+'/research/script-review.json',ep/'research/script-review.json',50000)
-  return {'status':'completed','writer':'isolated Codex via host OAuth','manualRewrite':False}
+ if kind=='script':return script_cycle(ep,remote)
  if kind=='composition':
   upload(ep,remote)
   attempts=ep/'review/agent-composition-attempts.json'
@@ -161,16 +230,34 @@ def stage(kind,ep,remote):
   if not report.get('ok'):raise RuntimeError('NATIVE_VALIDATION_FAILED')
   (ep/'review/native-check.json').write_text(json.dumps(report,indent=2),encoding='utf-8');composition_files(ep,remote)
   return {'status':'completed','isolated':True,'nativeCheckPassed':True,'manualCoding':False}
+ if kind=='validate':
+  spec=json.loads((ep/'review/pre-render-inputs.json').read_text(encoding='utf-8'));upload(ep,remote,'native-validation')
+  verified=guest('import pathlib,json,hashlib\np=pathlib.Path('+repr(remote)+')\ns=json.loads((p/"review/pre-render-inputs.json").read_text())\nprint(json.dumps({"matches":all(hashlib.sha256((p/name).read_bytes()).hexdigest()==value for name,value in s["files"].items())}))')
+  if not verified['matches']:raise RuntimeError('STAGED_SOURCE_CHANGED')
+  main=parsed(native(remote,'check',['--json'],180));thumb=parsed(native(remote,'check',['--json'],60,cwd=remote+'/thumbnail'))
+  (ep/'review/native-check.json').write_text(json.dumps(main,indent=2),encoding='utf-8');(ep/'review/thumbnail-check.json').write_text(json.dumps(thumb,indent=2),encoding='utf-8')
+  caption_errors=caption_readability_errors(main)
+  if caption_errors:raise RuntimeError('CAPTION_BROWSER_READABILITY: '+str(caption_errors[0].get('message')))
+  if not main.get('ok')or not thumb.get('ok'):raise RuntimeError('PRE_RENDER_VALIDATION_FAILED')
+  (ep/'review/native-check.json').write_text(json.dumps(main,indent=2),encoding='utf-8');(ep/'review/thumbnail-check.json').write_text(json.dumps(thumb,indent=2),encoding='utf-8')
+  cues=json.loads((ep/'captions/native-captions.json').read_text())['cues'];sample_cues=[cues[0],cues[len(cues)//5],cues[len(cues)//2],cues[-1]];times=[round((c['start']+c['end'])/2,3)for c in sample_cues]
+  snapshots=parsed(native(remote,'snapshot',['--at',','.join(map(str,times)),'--output',remote+'/review/caption-check','--json'],90))
+  for i,frame in enumerate(snapshots['frames']):
+   if not frame['path'].startswith(remote+'/review/caption-check/'):raise RuntimeError('UNSAFE_SNAPSHOT_PATH')
+   pull_file(frame['path'],ep/('review/caption-check-'+str(i)+'.png'),15000000)
+  (ep/'review/pre-render-validation.json').write_text(json.dumps({'ok':True,'sourceHash':spec['sourceHash'],'captionCues':spec['captions']['cues'],'mainOk':True,'thumbnailOk':True,'networkDenied':True,'credentialEnvironmentRemoved':True,'checkedAt':time.time()},indent=2),encoding='utf-8')
+  return {'status':'completed','nativeCheckPassed':True,'isolated':True}
  if kind=='render':
+  approval_hash=hashlib.sha256((ep/'review/approved-inputs.json').read_bytes()).hexdigest();output=remote+'/episode-'+approval_hash[:16]+'.mp4'
   expected=json.loads((ep/'review/expected-media.json').read_text())
-  cached=guest('import pathlib,json,subprocess\np=pathlib.Path('+repr(remote+'/episode.mp4')+')\nd={"exists":p.exists(),"regular":p.is_file()and not p.is_symlink()}\nif d["exists"]:\n r=subprocess.run(["/usr/bin/ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=nb_frames,width,height","-of","json",str(p)],capture_output=True,text=True);d["probe"]=json.loads(r.stdout)if r.returncode==0 else None\nprint(json.dumps(d))')
+  cached=guest('import pathlib,json,subprocess\np=pathlib.Path('+repr(output)+')\nd={"exists":p.exists(),"regular":p.is_file()and not p.is_symlink()}\nif d["exists"]:\n r=subprocess.run(["/usr/bin/ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=nb_frames,width,height","-of","json",str(p)],capture_output=True,text=True);d["probe"]=json.loads(r.stdout)if r.returncode==0 else None\nprint(json.dumps(d))')
   if cached['exists']:
    streams=(cached.get('probe')or{}).get('streams')or[]
    if not cached['regular']or not streams or int(streams[0].get('nb_frames',0))!=expected['frameCount']or streams[0].get('width')!=expected['width']or streams[0].get('height')!=expected['height']:raise RuntimeError('PARTIAL_RENDER_REVIEW_REQUIRED')
-   pull_file(remote+'/episode.mp4',ep/'episode.mp4');return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True,'recovered':True}
-  out=native(remote,'render',['--fps','30','--workers','1','--quality','looks','--output',remote+'/episode.mp4','--json'],900)
-  (ep/'review/render-native.log').write_text(out,encoding='utf-8');pull_file(remote+'/episode.mp4',ep/'episode.mp4')
-  return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True}
+   pull_file(output,ep/'episode.mp4');return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True,'recovered':True,'inputApprovalSha256':approval_hash}
+  out=native(remote,'render',['--fps','30','--workers','1','--quality','looks','--output',output,'--json'],900)
+  (ep/'review/render-native.log').write_text(out,encoding='utf-8');pull_file(output,ep/'episode.mp4')
+  return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True,'inputApprovalSha256':approval_hash}
  if kind=='thumbnail':
   report=parsed(native(remote,'snapshot',['--at','0.5','--output',remote+'/review/thumbnail','--json'],60,cwd=remote+'/thumbnail'))
   path=report['frames'][0]['path']

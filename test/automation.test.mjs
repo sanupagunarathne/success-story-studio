@@ -1,6 +1,6 @@
-﻿import {test} from 'node:test';import assert from 'node:assert/strict';
+import {test} from 'node:test';import assert from 'node:assert/strict';
 import {admittedSource,discoverStory,primaryResponse} from '../bridge/research.mjs';
-import {retryPlan} from '../bridge/automation.mjs';
+import {retryPlan,scriptRecovery} from '../bridge/automation.mjs';
 test('public source policy rejects credentials, internal addresses and unsafe redirects',async t=>{
  for(const u of ['http://www.nobelprize.org/a','https://127.0.0.1/a','https://www.nobelprize.org.evil.test/a','https://user:pass@www.nobelprize.org/a','https://news.mit.edu:8443/a'])assert.throws(()=>admittedSource(u));
  let requests=0;t.mock.method(globalThis,'fetch',async()=>{requests++;return new Response(null,{status:302,headers:{location:'https://127.0.0.1/private'}});});
@@ -33,4 +33,11 @@ test('automation refuses caller paths/commands and retained-episode decisions be
  await assert.rejects(automationStage('decision',{episodeId:'003-hubble-sharp',decision:'approve',notes:''},{automationEnabled:true}),{code:'PRESERVED_REVIEW'});
  await assert.rejects(automationStage('decision',{episodeId:'../../private',decision:'approve',notes:''},{automationEnabled:true}),{code:'INVALID_REQUEST'});
  assert.equal(retryPlan({code:'MICROVM_STAGE_FAILED',message:'fetch failed'},{index:2,attempts:{},quotaWaits:0,waitedSeconds:0},{},Date.now()),null);
+});
+
+test('script correction recovery permits one alternative and never reclassifies security failures',()=>{
+ assert.equal(scriptRecovery({}, {code:'SCRIPT_CORRECTION_PENDING'}),'correct');
+ assert.equal(scriptRecovery({}, {code:'SCRIPT_CORRECTIONS_EXHAUSTED'}),'alternative');
+ assert.equal(scriptRecovery({alternativeUsed:true}, {code:'SCRIPT_CORRECTIONS_EXHAUSTED'}),null);
+ for(const code of ['UNAUTHORIZED','UNSAFE_COMPOSITION','MICROVM_STAGE_FAILED'])assert.equal(scriptRecovery({}, {code}),null);
 });

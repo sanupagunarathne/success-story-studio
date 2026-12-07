@@ -1,6 +1,6 @@
 {
-  "id": "sssProductionReadyV1",
-  "name": "Success Story Studio - automatic discovery and native production",
+  "id": "sssCaptionVerifiedV1",
+  "name": "Success Story Studio - caption-verified native production",
   "active": false,
   "nodes": [
     {
@@ -45,7 +45,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "return [{json:{requestKey:String($execution.id)}}];"
+        "jsCode": "return [{json:{requestKey:String($execution.id),resumeOnly:false}}];"
       }
     },
     {
@@ -64,7 +64,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({requestKey:$('Execution configuration').first().json.requestKey}) }}",
+        "jsonBody": "={{ JSON.stringify({requestKey:$('Execution configuration').first().json.requestKey,resumeOnly:$('Execution configuration').first().json.resumeOnly}) }}",
         "options": {
           "timeout": 60000
         }
@@ -249,6 +249,16 @@
             {
               "fieldLabel": "notes",
               "fieldType": "textarea"
+            },
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "reviewId",
+              "fieldValue": "={{$json.reviewId}}"
+            },
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "outputSha256",
+              "fieldValue": "={{$json.outputSha256}}"
             }
           ]
         },
@@ -273,7 +283,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$json.episodeId,decision:$json.decision,notes:$json.notes||''}) }}",
+        "jsonBody": "={{ JSON.stringify({episodeId:$json.episodeId,decision:$json.decision,notes:$json.notes||'',reviewId:$json.reviewId,outputSha256:$json.outputSha256}) }}",
         "options": {
           "timeout": 30000
         }

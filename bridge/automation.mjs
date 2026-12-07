@@ -12,7 +12,7 @@ const root=resolve(projectRoot,'production/automation');
 async function setup(){await mkdir(root,{recursive:true});if(await realpath(root)!==root)throw failure('INVALID_PATH','Automation directory alias refused',409);}
 async function read(path,fallback){try{return JSON.parse(await readFile(path,'utf8'));}catch(e){if(e.code==='ENOENT')return fallback;throw e;}}
 async function save(path,value){const temp=path+'.pending';await writeFile(temp,JSON.stringify(value,null,2));await rename(temp,path);}
-function publicState(job,requestKey){return {jobKey:job.jobKey,requestKey,episodeId:job.episodeId,status:job.status,stage:stages[job.index],retryAt:job.retryAt,error:job.error,startedAt:job.startedAt,elapsedSeconds:(Date.now()-Date.parse(job.startedAt))/1000,review:job.review};}
+function publicState(job,requestKey){return {jobKey:job.jobKey,requestKey,episodeId:job.episodeId,status:job.status,stage:stages[job.index],retryAt:job.retryAt,error:job.error,startedAt:job.startedAt,elapsedSeconds:(Date.now()-Date.parse(job.startedAt))/1000,review:job.review,reviewId:job.review?.reviewId,outputSha256:job.review?.outputSha256};}
 function fields(body,names){if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!names.includes(k)))throw failure('INVALID_REQUEST','Unexpected automation input');}
 function requestKey(value){if(typeof value!=='string'||!/^[A-Za-z0-9-]{1,80}$/.test(value))throw failure('INVALID_REQUEST','Valid execution request key required');return value;}
 function jobFile(key){if(typeof key!=='string'||! /^[a-f0-9-]{36}$/.test(key))throw failure('INVALID_REQUEST','Invalid local job identity');return resolve(root,key+'.json');}
@@ -24,11 +24,32 @@ export function retryPlan(error,job,config,now=Date.now()){
  const stage=stages[job.index];if(recoverable(error)&&(job.attempts[stage]||0)<2)return {status:'waiting',retryAt:new Date(now+15000*((job.attempts[stage]||0)+1)).toISOString(),attempts:{...job.attempts,[stage]:(job.attempts[stage]||0)+1}};
  return null;
 }
+export function scriptRecovery(job,error){
+ if(error.code==='SCRIPT_CORRECTION_PENDING')return 'correct';
+ if(error.code==='SCRIPT_CORRECTIONS_EXHAUSTED'&&!job.alternativeUsed)return 'alternative';
+ return null;
+}
 async function checkpoint(job){job.updatedAt=new Date().toISOString();await save(jobFile(job.jobKey),job);}
 async function begin(body){
- fields(body,['requestKey']);const key=requestKey(body.requestKey);await setup();
+ fields(body,['requestKey','resumeOnly']);if(body.resumeOnly!==undefined&&typeof body.resumeOnly!=='boolean')throw failure('INVALID_REQUEST','resumeOnly must be boolean');const key=requestKey(body.requestKey);await setup();
  const pointer=await read(resolve(root,'current.json'),null);const current=pointer&&await read(jobFile(pointer.jobKey),null);
+ if(current?.status==='failed'&&current.error?.code==='FACT_REVIEW_REQUIRED'&&current.index===2&&!current.scriptCorrectionRecoveryEnabled){
+  const archive=resolve(root,current.jobKey+'.before-script-corrections.json');if(!await read(archive,null))await save(archive,current);
+  current.status='progress';current.scriptCorrectionRecoveryEnabled=true;current.resumedAt=new Date().toISOString();current.correctionCounts={};delete current.failedAt;delete current.error;
+  await checkpoint(current);await event('resumed_for_bounded_script_correction',{jobKey:current.jobKey,episodeId:current.episodeId});return publicState(current,key);
+ }
+ if(current?.status==='awaiting_owner_review'){
+  const request=await read(resolve(projectRoot,'production/episodes',current.episodeId,'review/correction-request.json'),null);
+  if(request?.pending){
+   const prior=await read(resolve(projectRoot,'production/episodes',current.episodeId,'review/media-verification.json'),null);
+   if(request.kind!=='caption-only'||request.fromOutputSha256!==prior?.outputSha256)throw failure('INVALID_REVISION','Correction request does not bind the previous verified video',409);
+   const archive=resolve(root,current.jobKey+'.before-caption-revision.json');if(!await read(archive,null))await save(archive,current);
+   current.previousDeliveries=[...(current.previousDeliveries||[]),{...current.review,outputSha256:prior.outputSha256}];current.status='progress';current.index=6;current.captionRevisionStartedAt=new Date().toISOString();delete current.completedAt;delete current.review;
+   request.pending=false;request.consumedAt=new Date().toISOString();await save(resolve(projectRoot,'production/episodes',current.episodeId,'review/correction-request.json'),request);await checkpoint(current);return publicState(current,key);
+  }
+ }
  if(current&&(!finished.has(current.status)||current.initialRequestKey===key))return publicState(current,key);
+ if(body.resumeOnly)throw failure('NO_RESUMABLE_JOB','No authorized unfinished or correction checkpoint exists',409);
  const job={jobKey:randomUUID(),initialRequestKey:key,status:'progress',index:0,startedAt:new Date().toISOString(),attempts:{},quotaWaits:0,waitedSeconds:0,history:[]};
  await checkpoint(job);await save(resolve(root,'current.json'),{jobKey:job.jobKey});await event('started',{jobKey:job.jobKey});return publicState(job,key);
 }
@@ -60,7 +81,19 @@ async function step(body,config){
  try{
   let result;
   if(stage==='discover'){if(job.selection)await initializeSelection(job,config);else await discover(job,config);result={automaticTopic:true,automaticSources:true};}
-  else result=await episodeStage(stage,{episodeId:job.episodeId},config);
+  else {
+   if(stage==='script'){
+    if(!job.scriptPreflightChecked){
+     const admission=await episodeStage('preflight',{episodeId:job.episodeId},config);
+     if(admission.status==='quota_wait')throw Object.assign(failure('QUOTA_WAIT','Ordinary subscription allowance reset required',503),{retryAt:admission.retryAt});
+     job.scriptPreflightChecked=true;await checkpoint(job);
+    }
+    const usedOthers=Object.entries(job.correctionCounts||{}).filter(([id])=>id!==job.episodeId).reduce((total,[,used])=>total+used,0);
+    await save(resolve(projectRoot,'production/episodes',job.episodeId,'research/script-policy.json'),{maxCorrections:Math.max(0,2-usedOthers)});
+   }
+   result=await episodeStage(stage,{episodeId:job.episodeId},config);
+   if(stage==='script')job.correctionCounts={...job.correctionCounts,[job.episodeId]:result.correctionAttemptsUsed||0};
+  }
   job.history.push({stage,startedAt:new Date(began).toISOString(),completedAt:new Date().toISOString(),seconds:(Date.now()-began)/1000,cached:!!result?.cached});delete job.inFlight;delete job.error;job.index++;
   if(stage==='review'){
    job.status='awaiting_owner_review';job.review=result;job.completedAt=new Date().toISOString();
@@ -70,19 +103,38 @@ async function step(body,config){
   }
  }catch(error){
   delete job.inFlight;job.error={code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,700),stage};
-  const retry=retryPlan(error,job,config);
-  if(retry)Object.assign(job,retry);
-  else {job.status='failed';job.failedAt=new Date().toISOString();await event('failed',{jobKey:job.jobKey,episodeId:job.episodeId,error:job.error});}
+  const scriptAction=stage==='script'?scriptRecovery(job,error):null;
+  if(scriptAction){
+   job.correctionCounts={...job.correctionCounts,[job.episodeId]:error.correctionAttemptsUsed||0};
+   job.history.push({stage:'script_factual_correction',at:new Date().toISOString(),seconds:(Date.now()-began)/1000,status:error.code,correctionsUsed:error.correctionAttemptsUsed||0});
+   job.status='progress';
+   if(scriptAction==='alternative'){
+    const ledgerPath=resolve(projectRoot,'production/episodes/topics.json'),ledger=await read(ledgerPath,[]);
+    const entry=ledger.find(x=>x.episodeId===job.episodeId);if(entry){entry.status='deferred';entry.reason='Two bounded factual corrections exhausted';await save(ledgerPath,ledger);}
+    job.deferredEpisodes=[...(job.deferredEpisodes||[]),{episodeId:job.episodeId,at:new Date().toISOString(),reason:error.code}];
+    await event('topic_deferred',{jobKey:job.jobKey,episodeId:job.episodeId});job.alternativeUsed=true;job.index=0;delete job.selection;delete job.episodeId;delete job.scriptPreflightChecked;
+   }
+  }else {
+   const retry=retryPlan(error,job,config);
+   if(retry)Object.assign(job,retry);
+   else {job.status='failed';job.failedAt=new Date().toISOString();await event('failed',{jobKey:job.jobKey,episodeId:job.episodeId,error:job.error});}
+  }
  }
  await checkpoint(job);return publicState(job,key);
 }
+export function requireReviewVersion(body,binding,actualHash){
+ if(typeof body.outputSha256!=='string'||! /^[a-f0-9]{64}$/.test(body.outputSha256)||typeof body.reviewId!=='string'||! /^[a-f0-9-]{36}$/.test(body.reviewId))throw failure('REVIEW_VERSION_REQUIRED','This review is obsolete; open the current version-bound owner review',409);
+ if(binding&&(body.outputSha256!==binding.outputSha256||body.reviewId!==binding.reviewId||body.outputSha256!==actualHash||binding.revoked))throw failure('STALE_REVIEW','This owner review does not match the current video',409);
+}
 async function decision(body){
- fields(body,['episodeId','decision','notes']);const id=episodeId({episodeId:body.episodeId});if(!['approve','reject','request_correction'].includes(body.decision)||typeof body.notes!=='string'||body.notes.length>3000)throw failure('INVALID_REQUEST','Valid owner decision and bounded notes required');
+ fields(body,['episodeId','decision','notes','outputSha256','reviewId']);const id=episodeId({episodeId:body.episodeId});if(!['approve','reject','request_correction'].includes(body.decision)||typeof body.notes!=='string'||body.notes.length>3000)throw failure('INVALID_REQUEST','Valid owner decision and bounded notes required');
  if(id.startsWith('001-')||id.startsWith('002-')||id.startsWith('003-'))throw failure('PRESERVED_REVIEW','Historical approvals are not controlled by this workflow',409);
- const dir=resolve(projectRoot,'production/episodes',id);if(await realpath(dir)!==dir)throw failure('INVALID_PATH','Episode alias refused',409);
+ requireReviewVersion(body);const dir=resolve(projectRoot,'production/episodes',id);if(await realpath(dir)!==dir)throw failure('INVALID_PATH','Episode alias refused',409);
  const verified=await read(resolve(dir,'review/media-verification.json'),null);if(!verified?.technicalPassed||sha(await readFile(resolve(dir,'episode.mp4')))!==verified.outputSha256)throw failure('NOT_VERIFIED','Current delivery is not verified',409);
- const path=resolve(dir,'review/owner-decision.json');if(await read(path,null))throw failure('DECISION_EXISTS','Existing owner decision is immutable; preserve it',409);
- const result={episodeId:id,decision:body.decision,notes:body.notes,outputSha256:verified.outputSha256,at:new Date().toISOString(),publicationApproved:false,correctionRequested:body.decision==='request_correction'};await save(path,result);await event('owner_decision',result);return result;
+ const binding=await read(resolve(dir,'review/review-binding.json'),null);if(!binding)throw failure('STALE_REVIEW','No current version-bound review exists',409);requireReviewVersion(body,binding,verified.outputSha256);
+ const decisions=resolve(dir,'review/owner-decisions');await mkdir(decisions,{recursive:true});if(await realpath(decisions)!==decisions)throw failure('INVALID_PATH','Owner decision directory alias refused',409);
+ const path=resolve(decisions,body.reviewId+'.json');if(await read(path,null))throw failure('DECISION_EXISTS','Existing owner decision is immutable; preserve it',409);
+ const result={episodeId:id,decision:body.decision,notes:body.notes,reviewId:body.reviewId,outputSha256:verified.outputSha256,at:new Date().toISOString(),publicationApproved:false,correctionRequested:body.decision==='request_correction'};await save(path,result);await event('owner_decision',result);return result;
 }
 export async function automationStage(action,body,config){
  if(!config.automationEnabled)throw failure('UNATTENDED_WORKER_NOT_CONFIGURED','Verified microVM integration required',503);
