@@ -1,0 +1,57 @@
+{
+  "name": "Success Story Studio \u2014 native narration",
+  "active": false,
+  "nodes": [
+    {
+      "id": "narration-input",
+      "name": "Reviewed narration",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "native-tts",
+      "name": "Native HyperFrames narration",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/tts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: $json.topic, narration: $json.narration, voice: $json.voice, speed: $json.speed }) }}",
+        "options": {
+          "timeout": 420000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Reviewed narration": {
+      "main": [
+        [
+          {
+            "node": "Native HyperFrames narration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

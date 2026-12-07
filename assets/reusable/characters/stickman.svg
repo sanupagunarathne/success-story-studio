@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -330 300 380" style="--ink:#080808;--black:#080808;--prop-ink:#080808;color:#080808"><g class="actor-enter"><g data-actor="" class="actor" fill="none" stroke="var(--black)" stroke-linecap="round">
+    <g class="far-limbs">
+      <line stroke-width="12" x1="-10" y1="-175.8" x2="-15.805331257452897" y2="-133.19368440018266"/><line stroke-width="10" x1="-15.805331257452897" y1="-133.19368440018266" x2="-22.9072540869131" y2="-90.78421974753239"/><line stroke-width="15" x1="-5.5" y1="-109" x2="-26.502232241079895" y2="-60.33886313605337"/><line stroke-width="12" x1="-26.502232241079895" y1="-60.33886313605337" x2="-18" y2="-6"/><line stroke-width="10" x1="-14" y1="-5" x2="-18" y2="-6"/><line stroke-width="10" x1="-18" y1="-6" x2="-31.545454545454547" y2="-5"/>
+    </g>
+    <line stroke-width="13" x1="0" y1="-184" x2="0" y2="-174"/><line stroke-width="20" x1="0" y1="-174" x2="0" y2="-109"/>
+    <circle cx="0" cy="-217" data-head="" r="30" fill="var(--black)" stroke="none"/>
+    <line stroke-width="16" x1="5.5" y1="-109" x2="26.99299379629683" y2="-60.55362534025538"/><line stroke-width="13" x1="26.99299379629683" y1="-60.55362534025538" x2="20" y2="-6"/><line stroke-width="11" x1="16" y1="-5" x2="20" y2="-6"/><line stroke-width="11" x1="20" y1="-6" x2="33.54545454545455" y2="-5"/><line stroke-width="13" x1="10" y1="-172.2" x2="15.60676681021977" y2="-129.56709995864907"/><line stroke-width="11" x1="15.60676681021977" y1="-129.56709995864907" x2="22.511028242650546" y2="-87.12500794997626"/>
+  </g></g></svg>

@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import { stat, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { runProcess } from './process.mjs';
+import { transcriptionReady } from './whisper.mjs';
 
 // Pins from the installed HyperFrames 0.10.2 TTS manager. Refuse missing or
 // damaged caches before invoking its CLI, which otherwise downloads models.
@@ -31,12 +32,12 @@ export async function checkDependencies(config) {
   const [hyperframes, pythonKokoro, cachedModels, ffprobe, ffmpeg] = await Promise.all([
     available(async () => (await stat(config.cli)).isFile()
       && JSON.parse(await readFile(resolve(config.cli, '../../package.json'), 'utf8')).version === '0.10.2'),
-    available(() => command(config.python, ['-c', 'import kokoro_onnx, soundfile'])),
+    available(() => command(config.python, ['-B', '-c', 'import kokoro_onnx, soundfile'])),
     available(() => cacheValid(config.cacheRoot)),
     available(() => command(config.ffprobe, ['-version'])),
     available(() => command(config.ffmpeg, ['-version'])),
   ]);
-  return { hyperframes, pythonKokoro, cachedModels, ffprobe, ffmpeg };
+  return { hyperframes, pythonKokoro, cachedModels, ffprobe, ffmpeg, whisper: await transcriptionReady(config) };
 }
 
 export function ttsReady(dependencies) {

@@ -29,3 +29,34 @@ voice-tests/
 *.wav
 __pycache__/
 .venv/
+
+# Preserved local experiments and generated/reference media (never delete locally).
+/examples/
+/media/
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.webm
+*.mov
+*.avi
+**/node-compile-cache/
+.npm-cache/
+
+# Machine-specific cleanup evidence and preservation copies.
+/docs/cleanup-inventory.json
+/backup/
+/backups/
+/SuccessStoryStudio-preservation/
+/n8n-readonly-audit/
+/preservation-manifest.json
+/n8n-preserved.tar
+/n8n-dependency-audit.json
+/n8n-health-verification.json
+*.bak
+*.backup
+*backup*.zip
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.pem

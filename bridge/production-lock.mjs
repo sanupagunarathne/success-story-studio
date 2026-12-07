@@ -2,9 +2,9 @@ import { mkdir, open, readFile, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { failure } from '../visual/common.mjs';
+import { failure } from './common.mjs';
 
-// OS-visible lease shared by legacy requests and production workers. A live owner
+// OS-visible lease shared by narration requests. A live owner
 // is never evicted on elapsed time alone: rendering can outlast an HTTP connection.
 export async function acquireProduction(config, owner = 'request') {
   await mkdir(config.jobsRoot, { recursive: true });
