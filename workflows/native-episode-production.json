@@ -1,11 +1,11 @@
 {
-  "id": "sssNativeUnattendedV1",
-  "name": "Success Story Studio - native microVM production - manual approval",
+  "id": "sssProductionReadyV1",
+  "name": "Success Story Studio - automatic discovery and native production",
   "active": false,
   "nodes": [
     {
-      "id": "sss-native-0",
-      "name": "Manual start",
+      "id": "41520e7a-cbc4-49de-b273-f4021afe40ce",
+      "name": "Manual production",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
@@ -15,275 +15,107 @@
       "parameters": {}
     },
     {
-      "id": "sss-native-1",
-      "name": "Choose local episode",
+      "id": "be27892a-8b02-414f-8ffe-399d92a1c7ef",
+      "name": "Daily production - DISABLED until owner acceptance",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "1fa918fd-9a44-4303-930c-43137a587a70",
+      "name": "Execution configuration",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        240,
+        560,
         0
       ],
       "parameters": {
-        "jsCode": "return [{json:{episodeId:'003-hubble-sharp',topic:'Hubble: correcting the optical flaw without replacing the main mirror',topicKey:'hubble-first-servicing-1993',sources:['https://www.nasa.gov/history/hubble/','https://www.nasa.gov/history/30-years-ago-sts-61-the-first-hubble-servicing-mission/'],voice:'am_adam',speed:0.95}}];"
+        "jsCode": "return [{json:{requestKey:String($execution.id)}}];"
       }
     },
     {
-      "id": "sss-phase1-admission",
-      "name": "Verified microVM and ordinary allowance admission",
+      "id": "2d9d1bc4-7b7b-4c07-872e-e2706bd442ac",
+      "name": "Start or resume durable production",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
+        840,
         0
       ],
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/preflight",
+        "url": "http://host.docker.internal:3847/automation/start",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 10000
-        }
-      }
-    },
-    {
-      "id": "sss-auto-init",
-      "name": "Initialize fresh topic",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        720,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/init",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($('Choose local episode').first().json) }}",
-        "options": {
-          "timeout": 120000
-        }
-      }
-    },
-    {
-      "id": "sss-native-2",
-      "name": "Collect primary-source evidence - no final Gemma script",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        960,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/research",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 660000
-        }
-      }
-    },
-    {
-      "id": "sss-auto-script",
-      "name": "Original Codex script and evidence critic",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1200,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/script",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 450000
-        }
-      }
-    },
-    {
-      "id": "sss-native-4",
-      "name": "Fresh native Kokoro narration",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1440,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/narration",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 360000
-        }
-      }
-    },
-    {
-      "id": "sss-native-5",
-      "name": "Fresh native Whisper timestamps",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1680,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/timing",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 360000
-        }
-      }
-    },
-    {
-      "id": "sss-auto-composition",
-      "name": "Codex native composition and isolated validation",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1920,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/composition",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 1050000
-        }
-      }
-    },
-    {
-      "id": "sss-native-8",
-      "name": "Render reviewed native composition",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2160,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/render",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 1200000
-        }
-      }
-    },
-    {
-      "id": "sss-native-9",
-      "name": "Independent format decode and sync verification",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2400,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/verify",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
-        "options": {
-          "timeout": 300000
-        }
-      }
-    },
-    {
-      "id": "sss-native-10",
-      "name": "Thumbnail metadata and review package",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2640,
-        0
-      ],
-      "parameters": {
-        "method": "POST",
-        "url": "http://host.docker.internal:3847/episode/review",
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({episodeId:$('Choose local episode').first().json.episodeId}) }}",
+        "jsonBody": "={{ JSON.stringify({requestKey:$('Execution configuration').first().json.requestKey}) }}",
         "options": {
           "timeout": 60000
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
-      "id": "sss-native-11",
-      "name": "WAIT - owner creative approval NO PUBLISHING",
-      "type": "n8n-nodes-base.wait",
-      "typeVersion": 1.1,
+      "id": "34abd16f-a0fc-4fc2-adbc-c84e8de12852",
+      "name": "Run one checkpointed stage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
-        2880,
+        1120,
         0
       ],
       "parameters": {
-        "resume": "webhook",
-        "httpMethod": "POST",
-        "options": {}
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/automation/step",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jobKey:$('Start or resume durable production').first().json.jobKey,requestKey:$('Execution configuration').first().json.requestKey}) }}",
+        "options": {
+          "timeout": 1000000
+        }
       },
-      "webhookId": "ec170035-65f9-4f2f-ab3c-0ec519710004"
+      "onError": "continueErrorOutput"
     },
     {
-      "id": "sss-allowance-ready",
-      "name": "Allowance ready?",
+      "id": "ec974458-d061-450a-b37a-05153f9b8a3c",
+      "name": "Ready for owner?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        660,
-        -180
+        0,
+        220
       ],
       "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
+            "leftValue": "",
             "typeValidation": "strict",
             "version": 2
           },
           "conditions": [
             {
-              "id": "allowance-ready",
-              "leftValue": "={{ $json.status }}",
-              "rightValue": "ready",
+              "id": "6c333bc8-70c4-49ea-aa8a-2f12c0e5f7ad",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "awaiting_owner_review",
               "operator": {
                 "type": "string",
                 "operation": "equals"
@@ -296,200 +128,518 @@
       }
     },
     {
-      "id": "sss-quota-backoff-bound",
-      "name": "One included-allowance backoff only",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "ebb0913e-f533-4514-8142-6f1014d14f4b",
+      "name": "Waiting for allowance or interruption?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
       "position": [
-        850,
+        280,
         220
       ],
       "parameters": {
-        "jsCode": "if($runIndex>0||$json.status!=='quota_wait'||!$json.retryAt||Date.parse($json.retryAt)-Date.now()>3600000)throw Error('Quota requires operator review; no paid fallback and no repeated waits'); return $input.all();"
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6fb515c4-512a-453e-a9a3-be81ee505928",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "waiting",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
-      "id": "sss-quota-backoff",
-      "name": "Wait for included allowance reset",
+      "id": "5b6fabcd-645e-4777-97b0-aa2264e4de1c",
+      "name": "More stages?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "890900c7-69aa-4284-a9a4-0c8dd454099c",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "progress",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3530d815-d6db-4538-bdd8-553ff5b711fc",
+      "name": "Bounded persistent wait",
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1100,
+        840,
         220
       ],
       "parameters": {
         "resume": "specificTime",
-        "dateTime": "={{ $json.retryAt }}"
+        "dateTime": "={{$json.retryAt}}"
+      },
+      "webhookId": "083c26cd-c47a-49db-80c9-d20cc10dd288"
+    },
+    {
+      "id": "b076ad11-80d8-463b-a778-5ed4b244720e",
+      "name": "Owner creative decision - NO PUBLISHING",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        220
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Success Story Studio - owner creative approval",
+        "formDescription": "Review the verified MP4, dedicated thumbnail and sources in the preceding stage output. Approve, reject or request a correction. No decision publishes anything. Keep this signed form link private.",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "episodeId",
+              "fieldValue": "={{$json.episodeId}}"
+            },
+            {
+              "fieldLabel": "decision",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "approve"
+                  },
+                  {
+                    "option": "reject"
+                  },
+                  {
+                    "option": "request_correction"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "notes",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "ed4501ea-0c47-4248-8fe8-395f22b8fee1"
+    },
+    {
+      "id": "d5e38901-999f-445c-ad18-86a5ee384da3",
+      "name": "Record immutable owner decision",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/automation/decision",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({episodeId:$json.episodeId,decision:$json.decision,notes:$json.notes||''}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "d4f404c5-c1bc-40e0-ae99-893e473d4989",
+      "name": "Classify transport interruption",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const text=String($json.error?.message||$json.message||$json.error||'Transport interruption'); let start; try{start=$('Start or resume durable production').first().json;}catch{} const recoverable=!/401|403|unauthoriz|authenticat|security|unsafe/i.test(text)&&/ECONN|ETIMEDOUT|timeout|timed out|429|502|503|504|socket|connection/i.test(text); return [{json:{status:recoverable&&$runIndex<2?'waiting':'failed',retryAt:new Date(Date.now()+15000).toISOString(),retryTarget:start?.jobKey?'step':'start',error:{message:text.slice(0,400)}}}];"
+      }
+    },
+    {
+      "id": "0b7cdd47-4203-4897-9849-07060b82dc57",
+      "name": "Transport retry allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7ec8ab4e-862c-4058-a1f3-de6a02500bbd",
+              "leftValue": "={{$json.status}}",
+              "rightValue": "waiting",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b6449d5a-f8c1-4ea4-b862-9c256d965f58",
+      "name": "Bounded transport backoff",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        440
+      ],
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{$json.retryAt}}"
+      },
+      "webhookId": "64eee032-c844-438f-8c29-2ceabd494c0a"
+    },
+    {
+      "id": "bf15802f-c23d-42f3-bef1-9a0eb64800de",
+      "name": "Retry start?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d62b9e17-ac9a-4ed6-bda5-2c56ad3f7601",
+              "leftValue": "={{$json.retryTarget}}",
+              "rightValue": "start",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9570b0ca-d421-4686-aed1-f453ae155559",
+      "name": "Persist failure notification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        660
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/automation/notify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({requestKey:$('Execution configuration').first().json.requestKey,message:$json.error?.message||'Production stopped; inspect n8n execution'}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "f62b8258-9acb-4789-ad7b-223b453e49ce",
+      "name": "Stop failed production",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        280,
+        660
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "Production stopped safely. Inspect the failed stage and production/automation/latest-notification.json. No publishing."
       }
     }
   ],
   "connections": {
-    "Manual start": {
+    "Manual production": {
       "main": [
         [
           {
-            "node": "Choose local episode",
+            "node": "Execution configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Choose local episode": {
+    "Daily production - DISABLED until owner acceptance": {
       "main": [
         [
           {
-            "node": "Verified microVM and ordinary allowance admission",
+            "node": "Execution configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Verified microVM and ordinary allowance admission": {
+    "Execution configuration": {
       "main": [
         [
           {
-            "node": "Allowance ready?",
+            "node": "Start or resume durable production",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Initialize fresh topic": {
+    "Start or resume durable production": {
       "main": [
         [
           {
-            "node": "Collect primary-source evidence - no final Gemma script",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Collect primary-source evidence - no final Gemma script": {
-      "main": [
-        [
-          {
-            "node": "Original Codex script and evidence critic",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Original Codex script and evidence critic": {
-      "main": [
-        [
-          {
-            "node": "Fresh native Kokoro narration",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fresh native Kokoro narration": {
-      "main": [
-        [
-          {
-            "node": "Fresh native Whisper timestamps",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Fresh native Whisper timestamps": {
-      "main": [
-        [
-          {
-            "node": "Codex native composition and isolated validation",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Codex native composition and isolated validation": {
-      "main": [
-        [
-          {
-            "node": "Render reviewed native composition",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Render reviewed native composition": {
-      "main": [
-        [
-          {
-            "node": "Independent format decode and sync verification",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Independent format decode and sync verification": {
-      "main": [
-        [
-          {
-            "node": "Thumbnail metadata and review package",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Thumbnail metadata and review package": {
-      "main": [
-        [
-          {
-            "node": "WAIT - owner creative approval NO PUBLISHING",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Allowance ready?": {
-      "main": [
-        [
-          {
-            "node": "Initialize fresh topic",
+            "node": "Run one checkpointed stage",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "One included-allowance backoff only",
+            "node": "Classify transport interruption",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "One included-allowance backoff only": {
+    "Run one checkpointed stage": {
       "main": [
         [
           {
-            "node": "Wait for included allowance reset",
+            "node": "Ready for owner?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Classify transport interruption",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Wait for included allowance reset": {
+    "Ready for owner?": {
       "main": [
         [
           {
-            "node": "Verified microVM and ordinary allowance admission",
+            "node": "Owner creative decision - NO PUBLISHING",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Waiting for allowance or interruption?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting for allowance or interruption?": {
+      "main": [
+        [
+          {
+            "node": "Bounded persistent wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "More stages?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bounded persistent wait": {
+      "main": [
+        [
+          {
+            "node": "Run one checkpointed stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "More stages?": {
+      "main": [
+        [
+          {
+            "node": "Run one checkpointed stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Persist failure notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner creative decision - NO PUBLISHING": {
+      "main": [
+        [
+          {
+            "node": "Record immutable owner decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record immutable owner decision": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Classify transport interruption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify transport interruption": {
+      "main": [
+        [
+          {
+            "node": "Transport retry allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transport retry allowed?": {
+      "main": [
+        [
+          {
+            "node": "Bounded transport backoff",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Persist failure notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bounded transport backoff": {
+      "main": [
+        [
+          {
+            "node": "Retry start?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retry start?": {
+      "main": [
+        [
+          {
+            "node": "Start or resume durable production",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run one checkpointed stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist failure notification": {
+      "main": [
+        [
+          {
+            "node": "Stop failed production",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop failed production",
             "type": "main",
             "index": 0
           }
@@ -499,8 +649,10 @@
   },
   "settings": {
     "executionOrder": "v1",
+    "timezone": "Asia/Colombo",
     "saveExecutionProgress": true,
     "saveDataSuccessExecution": "all",
-    "saveDataErrorExecution": "all"
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 7200
   }
 }

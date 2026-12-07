@@ -34,7 +34,7 @@ r=urllib.request.Request('https://chatgpt.com/backend-api/wham/usage',headers={'
 with urllib.request.urlopen(r,timeout=12)as response:d=json.load(response)
 print(json.dumps({'mode':os.environ.get('SBX_CRED_OPENAI_MODE'),'plan':d.get('plan_type'),'limits':d.get('rate_limit'),'credits':d.get('credits')}))""")
  lim=data.get('limits')or{};credits=data.get('credits')or{}
- if data.get('mode')!='oauth' or not lim.get('allowed')or lim.get('limit_reached')or credits.get('has_credits')or str(credits.get('balance'))!='0':raise RuntimeError('ORDINARY_ALLOWANCE_REQUIRED_NO_PAID_FALLBACK')
+ if data.get('mode')!='oauth' or credits.get('has_credits')or str(credits.get('balance'))!='0':raise RuntimeError('ORDINARY_ALLOWANCE_REQUIRED_NO_PAID_FALLBACK')
  for key in ['primary_window','secondary_window']:
   window=lim.get(key)or{}
   if window.get('used_percent',100)>=96:
@@ -54,16 +54,17 @@ print(json.dumps({'namespace':p.returncode==0,'node':pathlib.Path('/home/agent/s
   if not all(result.values())or proof['exitCode']!=0 or not proof['chromeSandboxRequired']or not proof['networkDenied']:raise RuntimeError('NATIVE_RUNTIME_NOT_VERIFIED')
   return {'status':'ready','isolated':True,'quota':q,'hostMounts':0,'mcpServers':0,'chromeSandboxRequired':True,'paidFallback':False}
  finally:offline()
-def upload(ep,remote):
+def upload(ep,remote,kind="composition"):
  archive=STATE/(ep.name+'-input.tar')
  with tarfile.open(archive,'w')as t:
-  for name in ['brief.json','script.txt','research/sources.json','research/script-agent.json','captions/transcript.json','review/expected-media.json','DESIGN.md']:
+  names=['brief.json','research/sources.json']if kind=='script'else ['brief.json','research/sources.json','research/script-agent.json']if kind=='fact-review'else ['brief.json','script.txt','captions/transcript.json','review/expected-media.json','DESIGN.md']
+  for name in names:
    p=ep/name
    if p.is_file()and not p.is_symlink():t.add(p,arcname=name)
-  for p in (ep/'assets').rglob('*'):
+  for p in ((ep/'assets').rglob('*')if kind=='composition'else []):
    if p.is_symlink():raise RuntimeError('SYMLINK_INPUT_REFUSED')
    if p.is_file():t.add(p,arcname=p.relative_to(ep).as_posix())
-  if(ep/'skills').exists():
+  if kind=='composition'and(ep/'skills').exists():
    for p in (ep/'skills').glob('*.md'):t.add(p,arcname=p.relative_to(ep).as_posix())
  execute(['cp',str(archive),BOX+':/tmp/sss-input.tar'],60)
  guest('import pathlib,tarfile,json\np=pathlib.Path('+repr(remote)+');p.mkdir(parents=True,exist_ok=True)\nwith tarfile.open("/tmp/sss-input.tar")as t:\n for m in t.getmembers():\n  if not m.isfile()or pathlib.PurePosixPath(m.name).is_absolute()or ".."in pathlib.PurePosixPath(m.name).parts:raise RuntimeError("INVALID_INPUT_TAR")\n  f=p/m.name;f.parent.mkdir(parents=True,exist_ok=True)\n  if f.resolve()!=f.absolute():raise RuntimeError("SYMLINK_TARGET")\n  f.write_bytes(t.extractfile(m).read())\nprint(json.dumps({"uploaded":True}))')
@@ -76,7 +77,7 @@ def ai(ep,remote,stage,prompt,seconds=240):
  if len(history)>=(2 if stage=='composition'else 1):raise RuntimeError('AI_ATTEMPT_LIMIT')
  allowed=quota();record={'startedAt':time.time(),'status':'running','allowance':allowed};history.append(record);attempts.write_text(json.dumps(history,indent=2),encoding='utf-8')
  guest('import pathlib,json\npathlib.Path('+repr(remote+'/agent-request.txt')+').write_text('+repr(prompt)+')\nprint(json.dumps({"ready":True}))')
- command="export PATH=/home/agent/sss-runtime/bin:$PATH; timeout --signal=TERM --kill-after=5s "+str(seconds)+" codex exec --ephemeral --skip-git-repo-check --sandbox workspace-write --json --disable apps --disable plugins --disable multi_agent --disable browser_use --disable browser_use_external -c 'approval_policy=\"never\"' -c 'web_search=\"disabled\"' -C "+remote+" -o "+remote+'/'+stage+'-last-message.txt < '+remote+'/agent-request.txt'
+ command="export PATH=/home/agent/sss-runtime/bin:$PATH; timeout --signal=TERM --kill-after=5s "+str(seconds)+" codex exec --ephemeral --skip-git-repo-check --sandbox workspace-write --json --disable apps --disable plugins --disable multi_agent --disable browser_use --disable browser_use_external -c 'approval_policy=\"never\"' -c 'web_search=\"disabled\"' -c 'project_doc_max_bytes=0' -c 'model_reasoning_effort=\"medium\"' -C "+remote+" -o "+remote+'/'+stage+'-last-message.txt < '+remote+'/agent-request.txt'
  start=time.monotonic()
  try:
   output=execute(['exec',BOX,'sh','-lc',command],seconds+25)
@@ -124,16 +125,21 @@ print(json.dumps({'files':len(files)}))''')
     if hashlib.sha256(data).digest()!=hashlib.sha256(target.read_bytes()).digest():raise RuntimeError('TRUSTED_INPUT_CHANGED')
     continue
    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
-SCRIPT_PROMPT="""Write the final original English factual short documentary script for brief.json, using ONLY research/sources.json. No internet. 170-195 spoken words. Strong hook, specific problem, concrete solution, earned conclusion. Every factual clause must be supported; no invented dialogue, feelings, chronology, causality or numerical precision. Write research/script-agent.json with narration (spoken text only), title, description, claims (array of {sentence,sourceId,quote}), uncertainClaims (array). Every quote must be a 25-650 character EXACT substring of its supplied source. Cite EVERY factual clause and every spoken sentence. Ground editorial summaries too. List uncertainties rather than asserting unsupported details. Do not copy source paragraphs as narration. Do not create compositions or execute generated code. Do not edit source evidence."""
-REVIEW_PROMPT="""Also assess every uncertainClaims note: add uncertaintyAssessment (array of {note, assertedInNarration, resolution}). A limitation about omitted information is not an unsupported assertion; mark assertedInNarration=false only if no narration/title/description claim relies on it. If any note is asserted or unresolved, supported=false. Review research/script-agent.json against research/sources.json independently of its assertions. Do not edit narration. Check EVERY factual clause, causality, chronology, names and numbers against saved primary source text. Do not accept a quote merely because it mentions the topic. Reject unsupported embellishment, false precision and extractive preview text. Write research/script-review.json containing supported (boolean), issues (array), wordCount (integer). supported must be false if any uncertainty remains. Do not create compositions or execute generated code."""
+SCRIPT_PROMPT="""Read each evidence file once; only use this small workspace. Do not search unrelated files. Write the final original English factual short documentary script for brief.json, using ONLY research/sources.json. No internet. 170-195 spoken words. Strong hook, specific problem, concrete solution, earned conclusion. Every factual clause must be supported; no invented dialogue, feelings, chronology, causality or numerical precision. Write research/script-agent.json with narration (spoken text only), title, description (one or two COMPLETE sentences copied VERBATIM from your own original narration, never a new scientific or causal summary), claims (array of {sentence,sourceId,quote}), uncertainClaims (array). Every quote must be a 25-650 character EXACT substring of its supplied source. Cite EVERY factual clause and every spoken sentence. Ground editorial summaries too. List uncertainties rather than asserting unsupported details. Do not copy source paragraphs as narration. Do not create compositions or execute generated code. Do not edit source evidence."""
+REVIEW_PROMPT="""Read the two evidence/claim files once; do not inspect unrelated files. Also assess every uncertainClaims note: add uncertaintyAssessment (array of {note, assertedInNarration, resolution}). A limitation about omitted information is not an unsupported assertion; mark assertedInNarration=false only if no narration/title/description claim relies on it. If any note is asserted or unresolved, supported=false. Review research/script-agent.json against research/sources.json independently of its assertions. Do not edit narration. Check EVERY factual clause, causality, chronology, names and numbers against saved primary source text. Do not accept a quote merely because it mentions the topic. Reject unsupported embellishment, false precision and extractive preview text. Write research/script-review.json containing supported (boolean), issues (array), wordCount (integer). supported must be false if any uncertainty remains. Do not create compositions or execute generated code."""
 def stage(kind,ep,remote):
  if kind=='script':
-  upload(ep,remote)
+  writing=remote+'/writing';critique=remote+'/critique'
+  upload(ep,writing,'script')
   if not(ep/'research/script-agent.json').exists():
-   ai(ep,remote,'script',SCRIPT_PROMPT,180);pull_file(remote+'/research/script-agent.json',ep/'research/script-agent.json',100000)
-  upload(ep,remote)
+   attempts=ep/'review/agent-script-attempts.json'
+   if not attempts.exists():ai(ep,writing,'script',SCRIPT_PROMPT,180)
+   pull_file(writing+'/research/script-agent.json',ep/'research/script-agent.json',100000)
+  upload(ep,critique,'fact-review')
   if not(ep/'research/script-review.json').exists():
-   ai(ep,remote,'fact-review',REVIEW_PROMPT,120);pull_file(remote+'/research/script-review.json',ep/'research/script-review.json',50000)
+   attempts=ep/'review/agent-fact-review-attempts.json'
+   if not attempts.exists():ai(ep,critique,'fact-review',REVIEW_PROMPT,120)
+   pull_file(critique+'/research/script-review.json',ep/'research/script-review.json',50000)
   return {'status':'completed','writer':'isolated Codex via host OAuth','manualRewrite':False}
  if kind=='composition':
   upload(ep,remote)
@@ -156,6 +162,12 @@ def stage(kind,ep,remote):
   (ep/'review/native-check.json').write_text(json.dumps(report,indent=2),encoding='utf-8');composition_files(ep,remote)
   return {'status':'completed','isolated':True,'nativeCheckPassed':True,'manualCoding':False}
  if kind=='render':
+  expected=json.loads((ep/'review/expected-media.json').read_text())
+  cached=guest('import pathlib,json,subprocess\np=pathlib.Path('+repr(remote+'/episode.mp4')+')\nd={"exists":p.exists(),"regular":p.is_file()and not p.is_symlink()}\nif d["exists"]:\n r=subprocess.run(["/usr/bin/ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=nb_frames,width,height","-of","json",str(p)],capture_output=True,text=True);d["probe"]=json.loads(r.stdout)if r.returncode==0 else None\nprint(json.dumps(d))')
+  if cached['exists']:
+   streams=(cached.get('probe')or{}).get('streams')or[]
+   if not cached['regular']or not streams or int(streams[0].get('nb_frames',0))!=expected['frameCount']or streams[0].get('width')!=expected['width']or streams[0].get('height')!=expected['height']:raise RuntimeError('PARTIAL_RENDER_REVIEW_REQUIRED')
+   pull_file(remote+'/episode.mp4',ep/'episode.mp4');return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True,'recovered':True}
   out=native(remote,'render',['--fps','30','--workers','1','--quality','looks','--output',remote+'/episode.mp4','--json'],900)
   (ep/'review/render-native.log').write_text(out,encoding='utf-8');pull_file(remote+'/episode.mp4',ep/'episode.mp4')
   return {'status':'completed','video':str(ep/'episode.mp4'),'isolated':True}
@@ -169,10 +181,10 @@ def main():
  kind,identity=sys.argv[1:]
  if not re.fullmatch(r'\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*',identity):raise RuntimeError('INVALID_EPISODE')
  if kind=='preflight':return preflight()
- if identity.startswith(('001-','002-')):raise RuntimeError('PRESERVED_EPISODE_REFUSED')
+ if identity.startswith(('001-','002-','003-')):raise RuntimeError('PRESERVED_EPISODE_REFUSED')
  ep=ROOT/'production/episodes'/identity
  if not ep.is_dir()or ep.resolve()!=ep.absolute():raise RuntimeError('INVALID_EPISODE_DIRECTORY')
- return stage(kind,ep,BASE+'/'+identity)
+ return stage(kind,ep,BASE+'/'+identity+(''if kind=='script'else'/native'))
 if __name__=='__main__':
  try:print(json.dumps(main(),ensure_ascii=True))
  except QuotaDeferred as error:

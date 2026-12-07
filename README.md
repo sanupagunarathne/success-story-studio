@@ -1,6 +1,6 @@
-# Current Phase 1 status
+# Production readiness status
 
-Episode 003 rendered and passed independent verification; n8n execution 52 is waiting for manual creative approval. Supported microVM OAuth isolation and sandboxed Chromium passed. The workflow is inactive and has no publishing. This resumed integration run required operator recovery; uninterrupted fresh-run acceptance and the creative score remain unverified. See [current security, timing, usage and operating report](docs/PHASE1-AUTOMATION.md). Episodes001/002 and execution47 remain preserved.
+The reusable inactive workflow now includes automatic non-space discovery, durable stage checkpoints, bounded retries/waits, local failure notifications and native owner decision controls. Episode004 execution53 stopped at factual review of its generated description; no video or thumbnail was produced. Full acceptance remains blocked. See [short operating/result notes](docs/PRODUCTION-READINESS.md). Episodes001-003 and waiting executions47/52 remain preserved.
 
 # Success Story Studio
 

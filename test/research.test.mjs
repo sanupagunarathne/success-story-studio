@@ -20,7 +20,7 @@ test('evidence collection never invokes a final-script model or creates narratio
  const requests=[];t.mock.method(globalThis,'fetch',async url=>{
   const parsed=new URL(url);requests.push(parsed.hostname);
   assert.ok(['www.nasa.gov','news.google.com'].includes(parsed.hostname),'No local model or credential endpoint may be called');
-  return new Response('<article>A documented engineering problem was solved by testing a new design. The source describes the outcome.</article>',{status:200});
+  return new Response('<article>A documented engineering problem was solved by testing a new design. The source describes the outcome. This official record identifies the people, the test conditions, the practical changes and the measured result.</article>',{status:200});
  });
  const result=await researchEpisode(directory,{});assert.equal(result.status,'isolated_script_agent_required');assert.equal(result.narrationGenerated,false);assert.equal(result.sourceGroundingVerified,false);
  assert.equal(requests.filter(host=>host==='www.nasa.gov').length,2);

@@ -12,3 +12,5 @@ Use native HyperFrames HTML/SVG/CSS and a deterministic paused GSAP timeline. St
 Use official native check, snapshot, render and independent FFmpeg verification. Inspect frames decoded from the finished video. Technical checks cannot establish creative quality, factual truth or publication approval. Require a separate owner review for each new episode. No scheduled or automatic publishing.
 
 Do not treat a prompt or JavaScript string scan as an OS sandbox. Executable compositions require supervised source approval until filesystem, network and credential isolation are actually demonstrated.
+
+Episode003: owner supplied a provisional independent visual score of4.1/5; owner acceptance remains pending. Preserve its source/video. Future improvements are in NATIVE-AGENT.md; do not retroactively rerender it. Episode004 stopped before composition and has no creative score.

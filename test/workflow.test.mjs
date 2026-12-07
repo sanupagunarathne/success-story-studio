@@ -1,21 +1,20 @@
-import {test} from 'node:test';
+﻿import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-test('native workflow stays inactive, credential-free, gated and without publication',async()=>{
+test('production workflow has disabled daily schedule, manual entry and private credentials',async()=>{
  const w=JSON.parse(await readFile(new URL('../workflows/native-episode-production.json',import.meta.url),'utf8'));
- assert.equal(w.active,false);assert.equal(w.nodes.filter(n=>n.type.endsWith('.wait')).length,2);
- for(const n of w.nodes){assert.equal(n.credentials,undefined);assert.doesNotMatch(n.type,/schedule|cron|youtube|facebook|instagram|tiktok/i);}
- const owner=w.nodes.find(n=>n.name==='WAIT - owner creative approval NO PUBLISHING');assert.ok(owner);assert.equal(w.connections[owner.name],undefined);
- const composition=w.nodes.find(n=>n.name==='Codex native composition and isolated validation');assert.equal(w.connections[composition.name].main[0][0].node,'Render reviewed native composition');
- for(const n of w.nodes.filter(n=>n.type.endsWith('.httpRequest')))assert.match(n.parameters.jsonBody,n.parameters.url.endsWith('/init')?/Choose local episode/:/episodeId/);
+ assert.equal(w.active,false);assert.ok(w.nodes.some(n=>n.type.endsWith('.manualTrigger')));
+ const daily=w.nodes.find(n=>n.type.endsWith('.scheduleTrigger'));assert.equal(daily.disabled,true);assert.equal(w.settings.timezone,'Asia/Colombo');
+ for(const n of w.nodes){assert.equal(n.credentials,undefined);assert.doesNotMatch(n.type,/youtube|facebook|instagram|tiktok|publish/i);}
+ const owner=w.nodes.find(n=>n.name==='Owner creative decision - NO PUBLISHING');assert.equal(owner.parameters.resume,'form');
+ assert.deepEqual(owner.parameters.formFields.values.find(f=>f.fieldLabel==='decision').fieldOptions.values.map(x=>x.option),['approve','reject','request_correction']);
+ assert.equal(w.connections[owner.name].main[0][0].node,'Record immutable owner decision');assert.equal(w.connections['Record immutable owner decision'].main[0].length,0);
 });
-
-test('Phase 1 candidate admits no research or production before authenticated isolation',async()=>{
+test('workflow discovers topics automatically and uses durable bounded wait loops',async()=>{
  const w=JSON.parse(await readFile(new URL('../workflows/native-episode-production.json',import.meta.url),'utf8'));
- const gate=w.nodes.find(n=>n.name==='Verified microVM and ordinary allowance admission');assert.ok(gate);
- assert.equal(w.connections['Choose local episode'].main[0][0].node,gate.name);assert.equal(w.connections[gate.name].main[0][0].node,'Allowance ready?');
- assert.equal(gate.parameters.url,'http://host.docker.internal:3847/episode/preflight');
- assert.equal(gate.continueOnFail,undefined);assert.equal(gate.onError,undefined);
- const config=w.nodes.find(n=>n.name==='Choose local episode');assert.doesNotMatch(config.parameters.jsCode,/001-twelve-seconds|002-apollo-13/);
- assert.match(config.parameters.jsCode,/topicKey/);
+ const config=w.nodes.find(n=>n.name==='Execution configuration');assert.doesNotMatch(config.parameters.jsCode,/topic|sources|001-|002-|003-|004-/);
+ const step=w.nodes.find(n=>n.name==='Run one checkpointed stage');assert.match(step.parameters.jsonBody,/jobKey/);
+ assert.equal(w.connections['Bounded persistent wait'].main[0][0].node,step.name);
+ assert.equal(w.nodes.find(n=>n.name==='Bounded persistent wait').parameters.resume,'specificTime');
+ assert.ok(w.nodes.some(n=>n.type.endsWith('.stopAndError')));
 });

@@ -25,6 +25,10 @@ export function loadConfig(env = process.env) {
   return {
     token, host,
     automationEnabled: env.SSS_MICROVM_ENABLED === '1',
+    discoveryYear: integer(env.SSS_DISCOVERY_YEAR, new Date().getUTCFullYear()-1, 1901, 2100, 'SSS_DISCOVERY_YEAR'),
+    quotaWaitSeconds: integer(env.SSS_QUOTA_WAIT_SECONDS, 3600, 0, 3600, 'SSS_QUOTA_WAIT_SECONDS'),
+    productionVoice: env.SSS_PRODUCTION_VOICE || 'am_adam',
+    productionSpeed: Number(env.SSS_PRODUCTION_SPEED || '.95'),
     port: integer(env.BRIDGE_PORT, 3847, 1, 65535, 'BRIDGE_PORT'),
     bodyLimit: integer(env.BRIDGE_BODY_LIMIT_BYTES, 65536, 1024, 1048576, 'BRIDGE_BODY_LIMIT_BYTES'),
     timeoutMs: integer(env.BRIDGE_TTS_TIMEOUT_MS, 360000, 1000, 900000, 'BRIDGE_TTS_TIMEOUT_MS'),

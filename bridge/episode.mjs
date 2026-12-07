@@ -8,7 +8,7 @@ import { sha, failure } from './common.mjs';
 import { createTtsJob } from './jobs.mjs';
 import { checkDependencies,ttsReady } from './dependencies.mjs';
 import { transcriptionReady } from './whisper.mjs';
-import { researchEpisode,validateNarration } from './research.mjs';
+import { researchEpisode,validateNarration,admittedSource } from './research.mjs';
 import { microvmStage } from './microvm.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
 export function episodeId(body) {
@@ -35,7 +35,7 @@ export async function episodeStage(stage,body,config) {
   if(!body||Object.keys(body).some(k=>!keys.includes(k)))throw failure('INVALID_REQUEST','Invalid episode setup fields');
   const id=episodeId({episodeId:body.episodeId});
   if(typeof body.topic!=='string'||body.topic.length<10||body.topic.length>180||typeof body.topicKey!=='string'||!/^[a-z0-9-]+$/.test(body.topicKey)||!Array.isArray(body.sources)||body.sources.length<2||body.sources.length>4||!['am_adam','af_nova'].includes(body.voice)||!Number.isFinite(body.speed)||body.speed<.85||body.speed>1.15)throw failure('INVALID_REQUEST','A topic, stable key, 2-4 primary sources and retained voice settings are required');
-  for(const source of body.sources){const u=new URL(source);if(u.origin!=='https://www.nasa.gov'||u.username||u.password)throw failure('INVALID_SOURCE','Use admitted primary NASA HTTPS sources');}
+  for(const source of body.sources)admittedSource(source);
   await microvmStage('preflight',id,config);
   const root=await realpath(resolve(projectRoot,'production/episodes')),directory=resolve(root,id);
   if(await stat(directory).catch(()=>null)){const current=JSON.parse(await readFile(resolve(directory,'brief.json'),'utf8'));if(keys.every(k=>JSON.stringify(current[k])===JSON.stringify(body[k])))return {episodeId:id,status:'initialized',cached:true};throw failure('EPISODE_EXISTS','Existing episode topic/input cannot be overwritten',409);}
@@ -124,7 +124,7 @@ export async function episodeStage(stage,body,config) {
    await save('review/approved-inputs.json',{method:'Isolated native validation; source not executed on Windows',ownerApproval:false,files:hashes});
   }else if(stage==='render'){
    await approvedInputs();
-   if(await stat(file('episode.mp4')).catch(()=>null)){const receipt=await json('review/render-receipt.json');if(receipt.outputSha256!==sha(await readFile(file('episode.mp4'))))throw failure('INPUT_CHANGED','Rendered output changed',409);return {...receipt,cached:true};}
+   if(await stat(file('episode.mp4')).catch(()=>null)){const hash=sha(await readFile(file('episode.mp4'))),receipt=await json('review/render-receipt.json').catch(()=>null);if(receipt&&receipt.outputSha256!==hash)throw failure('INPUT_CHANGED','Rendered output changed',409);if(receipt)return {...receipt,cached:true};result={status:'completed',outputSha256:hash,recovered:true,independentVerificationPending:true};}else
    result=await microvmStage('render',id,config);result.outputSha256=sha(await readFile(file('episode.mp4')));
   }else if(stage==='verify'){
    const approval=await approvedInputs(), resultMedia=await verifyVideo(file('episode.mp4'),file('assets/narration.wav'),await json('review/expected-media.json'),{...config,env},approval.files['assets/narration.wav']);
