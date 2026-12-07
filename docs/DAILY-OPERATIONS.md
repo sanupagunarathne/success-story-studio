@@ -21,3 +21,35 @@ For shutdown, wait until bridge busy=false and no active production stage; then 
 After a restart, start the same services and resume the unfinished job through the manual trigger. Persistent stage files/receipts are reused; no automatic Windows service startup is installed. Native n8n quota/transport waits persist, but an arbitrary laptop power loss is not a proven fully automatic recovery scenario. Live/orphan process leases fail closed; inspect them rather than deleting a lock. Interrupted AI calls consume their existing attempt allowance; do not reset receipts. Unsupported facts, authentication/security failures, corrupt/partial renders and exhausted retries stop for review. Quota waits are bounded to two and 60 minutes total, without credits or paid fallback.
 
 Validation: `npm test`; `python -X utf8 -m unittest discover -s test -p '*_test.py'`; `git diff --check`. Technical passes do not constitute owner creative approval or universal rights clearance.
+
+## Launch additions (disabled)
+
+The active default research code now ranks fresh RSS/Atom candidates across10 configured feeds; it uses credible two-page evidence or falls back to unused evergreen Nobel stories. Ranking values are editorial proxies; no trend popularity or audience numbers are invented. Existing verified performance is considered only when a real official record exists. See production/trends/launch-audit.json.
+
+Keep `$env:SSS_PUBLISHING_ENABLED='0'` for normal startup until separate controlled launch authorization. New workflows `sssPublishingV1` and `sssPerformanceV1` are imported inactive; Google credentials remain unconnected. Daily production09:00 Asia/Colombo remains disabled. Original waits47/52/56/57/59 are untouched. No new episode or launch execution was generated.
+
+Publication is a separate manual flow after creative approval, not an automatic outgoing production branch. Review the exact local package, actual destination, visibility, optional schedule, rights/audience/disclosure and explicit authorization form. `UNCONNECTED` cannot be authorized. YouTube uploads privately first; uncertain outcomes stop for reconciliation. Never replay an upload node. Notifications/receipts additionally live under production/publishing; performance fields without official data remain null. Meta/TikTok packages are manual paths, not claimed live API adapters.
+
+Account setup, eligibility, manual steps and recovery limits: PLATFORM-SETUP.md. Final per-requirement state: LAUNCH-ACCEPTANCE.md. Startup still needs the laptop awake, Docker Desktop/n8n and existing sbx runtime available, local models/tools cached, loopback bridge healthy and host OAuth valid. No new startup service or arbitrary-power-loss recovery guarantee is introduced.
+
+### Exact normal-start commands
+
+After opening Docker Desktop and ensuring the retained sandbox daemon/host OAuth are available:
+
+```powershell
+Set-Location C:\SuccessStoryStudio\success-story-studio
+docker start n8n
+$env:SSS_MICROVM_ENABLED='1'
+$env:BRIDGE_HOST='127.0.0.1'
+$env:SSS_PUBLISHING_ENABLED='0'
+npm run bridge
+```
+
+Do not start a second bridge if the retained process already owns3847. Check health in another terminal. At shutdown, wait for idle/no active workflow, stop the foreground bridge with Ctrl+C, then:
+
+```powershell
+& "$env:LOCALAPPDATA\DockerSandboxes\bin\sbx.exe" --no-input stop sss-authoring-validation
+docker stop n8n
+```
+
+Never remove n8n volumes or kill a live production worker. Account credentials, explicit publication enablement and first controlled launch require owner action described in PLATFORM-SETUP.md.

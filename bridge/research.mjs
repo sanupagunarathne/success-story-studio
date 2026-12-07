@@ -9,8 +9,9 @@ export function validateNarration(narration,doneReason){
  if(/[\[\]*<>]/.test(narration)||/^\s*(?:title|narration|paragraph|word count)\s*:/im.test(narration))throw Error('Only spoken prose is admitted');
  return {wordCount:count,semanticApproval:false};
 }
+export const sourceHosts=['www.nasa.gov','www.nobelprize.org','api.nobelprize.org','news.mit.edu','blogs.microsoft.com','blog.google','openai.com','www.apple.com','feeds.bbci.co.uk','www.bbc.co.uk','www.bbc.com','bbc.com'];
 export function admittedSource(value){
- const u=new URL(value);if(u.protocol!=='https:'||!['www.nasa.gov','www.nobelprize.org','api.nobelprize.org','news.mit.edu'].includes(u.hostname)||u.username||u.password||u.port)throw failure('INVALID_SOURCE','Only admitted official primary-source HTTPS hosts are allowed',400);
+ const u=new URL(value);if(u.protocol!=='https:'||!sourceHosts.includes(u.hostname)||u.username||u.password||u.port)throw failure('INVALID_SOURCE','Only admitted official primary-source HTTPS hosts are allowed',400);
  u.hash='';return u;
 }
 export const clean=html=>html.replace(/<(script|style|nav|header|footer)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&amp;/g,'&').replace(/&#8217;|&rsquo;/g,"'").replace(/&#8220;|&#8221;|&ldquo;|&rdquo;/g,'"').replace(/&#[0-9]+;/g,' ').replace(/\s+/g,' ').trim();
@@ -40,7 +41,12 @@ export async function researchEpisode(directory){
  await writeFile(f('research/evidence-packet.json'),JSON.stringify(packet,null,2));return packet;
 }
 // Deterministic discovery from a live catalogue, never a manually chosen episode.
-export async function discoverStory(ledger,{year=new Date().getUTCFullYear()-1}={}){
+export async function discoverStory(ledger,{year=new Date().getUTCFullYear()-1,trends=true}={}){
+ let trendAudit;
+ if(trends){const {discoverTrends}=await import('./trends.mjs');const result=await discoverTrends(ledger);if(result.selection)return result.selection;trendAudit=result.audit;}
+ const result=await discoverEvergreen(ledger,{year});result.discovery.trends=trendAudit;result.discovery.fallback='No eligible sufficiently evidenced current feed candidate';return result;
+}
+export async function discoverEvergreen(ledger,{year=new Date().getUTCFullYear()-1}={}){
  const exclusions=new Set(ledger.flatMap(x=>[x.topicKey,...(x.entities||[])]));const rejected=[];
  for(const awardYear of [year,year-1]){
   const api=`https://api.nobelprize.org/2.1/laureates?nobelPrizeYear=${awardYear}&limit=25`;

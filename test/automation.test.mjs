@@ -9,7 +9,7 @@ test('public source policy rejects credentials, internal addresses and unsafe re
 test('automatic discovery skips duplicate subjects and collects official evidence without a model',async t=>{
  const make=(id,category,slug)=>({id:String(id),knownName:{en:'Test researcher '+id},fileName:slug,nobelPrizes:[{awardYear:'2025',category:{en:category},motivation:{en:'for a documented practical discovery'},links:[{class:['laureate facts'],href:`https://www.nobelprize.org/prizes/${category.toLowerCase()}/2025/${slug}/facts/`}]}]});
  const requests=[];t.mock.method(globalThis,'fetch',async u=>{requests.push(String(u));return new Response(String(u).includes('api.nobelprize.org')?JSON.stringify({laureates:[make(1,'Physics','one'),make(2,'Chemistry','two')]}):'<article>'+('A primary source documents this discovery and its evidence. '.repeat(45))+'</article>');});
- const result=await discoverStory([{topicKey:'nobel-2025-physics',entities:['nobel-laureate-1']}],{year:2025});assert.equal(result.topicKey,'nobel-2025-chemistry');assert.equal(result.discovery.selectedLaureateId,'2');assert.equal(result.sources.length,2);assert.ok(requests.every(u=>/https:\/\/(api|www)\.nobelprize\.org\//.test(u)));
+ const result=await discoverStory([{topicKey:'nobel-2025-physics',entities:['nobel-laureate-1']}],{year:2025,trends:false});assert.equal(result.topicKey,'nobel-2025-chemistry');assert.equal(result.discovery.selectedLaureateId,'2');assert.equal(result.sources.length,2);assert.ok(requests.every(u=>/https:\/\/(api|www)\.nobelprize\.org\//.test(u)));
 });
 test('quota recovery is bounded and auth, factual and security failures never retry',()=>{
  const now=Date.parse('2026-12-07T00:00:00Z'),job={index:2,quotaWaits:0,waitedSeconds:0,attempts:{}};

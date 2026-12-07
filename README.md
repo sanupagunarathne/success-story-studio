@@ -1,3 +1,7 @@
+# Launch implementation checkpoint
+
+Daily multi-domain RSS/Atom discovery, updated active creative guidance, independent visual-claim admission and separate destination-bound publishing controls are implemented. Native YouTube publishing/performance workflows are prepared but not live-tested; all four manual packages are ready. Accounts are unconnected; scheduling/publishing remain disabled. No existing episode was uploaded or approved. See [acceptance matrix](docs/LAUNCH-ACCEPTANCE.md), [account setup](docs/PLATFORM-SETUP.md), [daily operation](docs/DAILY-OPERATIONS.md) and [monetization requirements](docs/MONETIZATION.md).
+
 # Current delivery
 
 Episode006 is rendered and independently verified with complete synchronized captions and a dedicated thumbnail; owner approval is pending in execution59. Saved upstream inputs were reused with zero new AI calls. See [delivery and measured timings](docs/EPISODE006.md) and [daily operation](docs/DAILY-OPERATIONS.md). Scheduling/publishing remain disabled.

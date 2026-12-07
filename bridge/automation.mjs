@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {projectRoot} from './config.mjs';
 import {episodeId,episodeStage} from './episode.mjs';
+import {reviewArtifacts} from './review-files.mjs';
 import {discoverStory} from './research.mjs';
 import {failure,sha} from './common.mjs';
 const stages=['discover','research','script','narration','timing','composition','render','verify','review'];
@@ -75,7 +76,7 @@ async function initializeSelection(job,config){
  await save(resolve(dir,'sources.json'),sources);await save(resolve(dir,'discovery.json'),discovery);
  await save(resolve(dir,'evidence-packet.json'),{status:'isolated_script_agent_required',topic:brief.topic,sources:sources.map(s=>({id:s.id,url:s.url,sha256:s.sha256})),sourceGroundingVerified:false,narrationGenerated:false,publicationReady:false});
  const ledgerPath=resolve(projectRoot,'production/episodes/topics.json'),ledger=await read(ledgerPath,[]);
- if(!ledger.some(x=>x.episodeId===brief.episodeId)){if(ledger.some(x=>x.topicKey===brief.topicKey||entities.some(e=>x.entities?.includes(e))))throw failure('DUPLICATE_TOPIC','Discovered subject already reserved',409);ledger.push({episodeId:brief.episodeId,topicKey:brief.topicKey,entities,status:'research-reserved'});await save(ledgerPath,ledger);}
+ if(!ledger.some(x=>x.episodeId===brief.episodeId)){if(ledger.some(x=>x.topicKey===brief.topicKey||entities.some(e=>x.entities?.includes(e))))throw failure('DUPLICATE_TOPIC','Discovered subject already reserved',409);ledger.push({episodeId:brief.episodeId,topicKey:brief.topicKey,entities,title:brief.topic,status:'research-reserved'});await save(ledgerPath,ledger);}
 }
 async function step(body,config){
  fields(body,['jobKey','requestKey']);const key=requestKey(body.requestKey);await setup();const job=await read(jobFile(body.jobKey),null);if(!job)throw failure('JOB_NOT_FOUND','Production checkpoint not found',404);
@@ -136,7 +137,7 @@ async function decision(body){
  if(id.startsWith('001-')||id.startsWith('002-')||id.startsWith('003-'))throw failure('PRESERVED_REVIEW','Historical approvals are not controlled by this workflow',409);
  requireReviewVersion(body);const dir=resolve(projectRoot,'production/episodes',id);if(await realpath(dir)!==dir)throw failure('INVALID_PATH','Episode alias refused',409);
  const verified=await read(resolve(dir,'review/media-verification.json'),null);if(!verified?.technicalPassed||sha(await readFile(resolve(dir,'episode.mp4')))!==verified.outputSha256)throw failure('NOT_VERIFIED','Current delivery is not verified',409);
- const binding=await read(resolve(dir,'review/review-binding.json'),null);if(!binding)throw failure('STALE_REVIEW','No current version-bound review exists',409);requireReviewVersion(body,binding,verified.outputSha256);
+ const binding=await read(resolve(dir,'review/review-binding.json'),null);if(!binding)throw failure('STALE_REVIEW','No current version-bound review exists',409);requireReviewVersion(body,binding,verified.outputSha256);if(binding.artifactHash&&(await reviewArtifacts(dir)).hash!==binding.artifactHash)throw failure('STALE_REVIEW','Review thumbnail, script, metadata, rights or source binding changed',409);
  const decisions=resolve(dir,'review/owner-decisions');await mkdir(decisions,{recursive:true});if(await realpath(decisions)!==decisions)throw failure('INVALID_PATH','Owner decision directory alias refused',409);
  const path=resolve(decisions,body.reviewId+'.json');if(await read(path,null))throw failure('DECISION_EXISTS','Existing owner decision is immutable; preserve it',409);
  const result={episodeId:id,decision:body.decision,notes:body.notes,reviewId:body.reviewId,outputSha256:verified.outputSha256,at:new Date().toISOString(),publicationApproved:false,correctionRequested:body.decision==='request_correction'};await save(path,result);await event('owner_decision',result);return result;

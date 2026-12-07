@@ -1,0 +1,169 @@
+{
+  "id": "sssPerformanceV1",
+  "name": "Success Story Studio - official publication statistics",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual-performance-refresh",
+      "name": "Manual performance refresh",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "confirmed-publication-identity",
+      "name": "Confirmed publication identity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const config={grantId:'',videoId:''};if(!/^[a-f0-9-]{36}$/.test(config.grantId)||!/^[A-Za-z0-9_-]{11}$/.test(config.videoId))throw new Error('Configure a confirmed publication grant/video identity first');return [{json:config}];"
+      }
+    },
+    {
+      "id": "read-official-youtube-statistics",
+      "name": "Read official YouTube statistics",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet,status&id='+encodeURIComponent($json.videoId)}}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "map-only-returned-official-counts",
+      "name": "Map only returned official counts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const v=$json.items?.[0];if(!v||v.id!==$('Confirmed publication identity').first().json.videoId)throw new Error('Official video identity missing/mismatched');const number=x=>x===undefined?null:Number(x);return [{json:{grantId:$('Confirmed publication identity').first().json.grantId,provenance:'official-api',metrics:{views:number(v.statistics?.viewCount),likes:number(v.statistics?.likeCount),comments:number(v.statistics?.commentCount)}}}];"
+      }
+    },
+    {
+      "id": "save-unavailable-metrics-as-null",
+      "name": "Save unavailable metrics as null",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/metrics",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "refresh-publication-status",
+      "name": "Refresh official publication status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/confirm",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Confirmed publication identity').first().json.grantId,platformId:$('Read official YouTube statistics').first().json.items[0].id,accountId:$('Read official YouTube statistics').first().json.items[0].snippet.channelId,actualVisibility:$('Read official YouTube statistics').first().json.items[0].status.privacyStatus,platformStatus:$('Read official YouTube statistics').first().json.items[0].status.uploadStatus}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual performance refresh": {
+      "main": [
+        [
+          {
+            "node": "Confirmed publication identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmed publication identity": {
+      "main": [
+        [
+          {
+            "node": "Read official YouTube statistics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read official YouTube statistics": {
+      "main": [
+        [
+          {
+            "node": "Map only returned official counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map only returned official counts": {
+      "main": [
+        [
+          {
+            "node": "Save unavailable metrics as null",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save unavailable metrics as null": {
+      "main": [
+        [
+          {
+            "node": "Refresh official publication status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Colombo",
+    "executionTimeout": 180
+  }
+}

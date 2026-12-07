@@ -9,6 +9,7 @@ import { createTtsJob } from './jobs.mjs';
 import { checkDependencies,ttsReady } from './dependencies.mjs';
 import { transcriptionReady } from './whisper.mjs';
 import { researchEpisode,validateNarration,admittedSource } from './research.mjs';
+import {reviewArtifacts} from './review-files.mjs';
 import {randomUUID} from 'node:crypto';
 import {admitNative,requirePreRender} from './pre-render.mjs';
 import { microvmStage } from './microvm.mjs';
@@ -122,6 +123,10 @@ export async function episodeStage(stage,body,config) {
    const saved=await json('review/native-check.json').catch(()=>null);
    const reusable=saved?.ok&&await stat(file('index.html')).catch(()=>null)&&await stat(file('motion.js')).catch(()=>null)&&await stat(file('thumbnail/index.html')).catch(()=>null);
    if(!reusable)await microvmStage('composition',id,config);
+   const visualHTML=await readFile(file('index.html'),'utf8'),thumbnailHTML=await readFile(file('thumbnail/index.html'),'utf8'),motionSource=await readFile(file('motion.js'),'utf8');
+   const visualInputs={mainText:visualHTML.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' '),thumbnailText:thumbnailHTML.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' '),motionSource};
+   await save('review/visual-claims.json',{...visualInputs,inputHash:sha(JSON.stringify(visualInputs))});
+   await microvmStage('visual-review',id,config);
    result=await admitNative(directory,id,config);
   }else if(stage==='render'){
    await approvedInputs();await requirePreRender(directory);
@@ -137,10 +142,11 @@ export async function episodeStage(stage,body,config) {
    await microvmStage('thumbnail',id,config);
    await runProcess(config.ffmpeg,['-y','-i',file('thumbnail.png'),'-frames:v','1','-q:v','2',file('thumbnail.jpg')],{env,timeoutMs:30000});
    const brief=await json('brief.json');await save('publication.json',{title:brief.title||brief.topic,description:brief.description||brief.topic,sources:(await json('research/sources.json')).map(s=>s.url),publicationApproved:false});
+   const artifacts=await reviewArtifacts(directory);
    let binding=await json('review/review-binding.json').catch(()=>null);
-   if(!binding||binding.outputSha256!==verified.outputSha256||binding.revoked)binding={reviewId:randomUUID(),outputSha256:verified.outputSha256,createdAt:new Date().toISOString()};
+   if(!binding||binding.outputSha256!==verified.outputSha256||binding.artifactHash!==artifacts.hash||binding.revoked)binding={reviewId:randomUUID(),outputSha256:verified.outputSha256,artifactHash:artifacts.hash,files:artifacts.files,createdAt:new Date().toISOString()};
    await save('review/review-binding.json',binding);
-   result={status:'awaiting_owner_review',episodeId:id,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),reviewId:binding.reviewId,outputSha256:binding.outputSha256,publicationReady:false};
+   result={status:'awaiting_owner_review',episodeId:id,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),script:file('script.txt'),sources:file('research/sources.json'),rights:resolve(projectRoot,'docs/MEDIA-PROVENANCE.md'),metadata:file('publication.json'),artifactHash:binding.artifactHash,reviewId:binding.reviewId,outputSha256:binding.outputSha256,publicationReady:false};
   }
   const receipt={episodeId:id,stage,...result,startedAt,completedAt:new Date().toISOString(),seconds:(performance.now()-start)/1000};await save('review/'+stage+'-receipt.json',receipt);return receipt;
  }catch(error){await save('review/'+stage+'-failure.json',{stage,status:'failed',code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,1000),startedAt,completedAt:new Date().toISOString()}).catch(()=>{});throw error;}

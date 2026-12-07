@@ -1,0 +1,67 @@
+// Bounded public RSS/Atom discovery. Scores are editorial proxies, not audience metrics.
+import {readdir,readFile} from 'node:fs/promises';import {resolve} from 'node:path';import {projectRoot} from './config.mjs';
+import {primaryResponse,collectSource,admittedSource,clean} from './research.mjs';import {sha} from './common.mjs';
+export const feeds=[
+ {url:'https://feeds.bbci.co.uk/news/business/rss.xml',category:'business',primary:false},
+ {url:'https://feeds.bbci.co.uk/sport/rss.xml',category:'sport',primary:false},
+ {url:'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml',category:'personal-journeys',primary:false},
+ {url:'https://feeds.bbci.co.uk/news/world/rss.xml',category:'world',primary:false},
+ {url:'https://news.mit.edu/rss/feed',category:'science',primary:true},
+ {url:'https://blogs.microsoft.com/feed/',category:'technology',primary:true},
+ {url:'https://blog.google/rss/',category:'technology',primary:true},
+ {url:'https://openai.com/news/rss.xml',category:'ai',primary:true},
+ {url:'https://www.apple.com/newsroom/rss-feed.rss',category:'business',primary:true},
+ {url:'https://www.nasa.gov/feed/',category:'engineering',primary:true}
+];
+const stop=new Set('this that with from have into about their after before more first latest news update today says will would could company technology science success story nobel prize award chemistry physics medicine world years year'.split(' '));
+const tokens=s=>[...new Set(clean(s).toLowerCase().match(/[a-z][a-z0-9]{3,}/g)||[])].filter(x=>!stop.has(x));
+const decode=s=>clean(s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'"));
+export function articleURL(value){const u=admittedSource(value);for(const key of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/.test(key))u.searchParams.delete(key);return u.href;}
+export function parseFeed(xml,feed,now=Date.now()){
+ if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('External XML entities/DOCTYPE refused');
+ const entries=[...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].slice(0,30),result=[];
+ for(const entry of entries){const body=entry[2],tag=name=>body.match(new RegExp('<'+name+'\\b[^>]*>([\\s\\S]*?)<\\/'+name+'>','i'))?.[1]||'';
+  const title=decode(tag('title')).slice(0,180),link=tag('link').trim()||body.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*\/?\s*>/i)?.[1];
+  const published=Date.parse(decode(tag('pubDate')||tag('published')||tag('updated')));if(!title||!link||!Number.isFinite(published)||published>now+3600000||now-published>14*86400000)continue;
+  try{result.push({title,url:articleURL(decode(link)),publishedAt:new Date(published).toISOString(),category:feed.category,primary:feed.primary,feed:feed.url,summary:decode(tag('description')||tag('summary')).slice(0,1600)});}catch{/* Refuse unadmitted article hosts, including redirects at collection. */}
+ }
+ return result;
+}
+export function duplicate(candidate,ledger){
+ const key=articleURL(candidate.url),words=tokens(candidate.title),names=(candidate.title.match(/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\b/g)||[]).map(x=>x.toLowerCase());
+ const namedTokens=(candidate.title.match(/\b[A-Z][A-Za-z0-9]{3,}\b/g)||[]).map(x=>x.toLowerCase()).filter(x=>!stop.has(x)&&!genericSubjects.has(x));
+ return ledger.some(row=>{const prior=[row.title,row.topicKey,row.episodeId,...(row.entities||[])].join(' ').toLowerCase().replace(/[-_]/g,' '),priorWords=tokens(prior);return namedTokens.some(x=>priorWords.includes(x))||row.topicKey==='story-'+sha(key).slice(0,24)||(row.entities||[]).includes('url:'+key)||names.some(name=>prior.includes(name)||priorWords.includes(name.split(' ').at(-1)))||words.length>=3&&words.filter(x=>priorWords.includes(x)).length/words.length>=.65;});
+}
+const genericSubjects=new Set('See What How Why When Meet Inside Engineers Scientists Researchers New First Building Launch Introducing These This Their World Making Models Builders Systems Learning Breakthrough Record Championship January February March April June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.toLowerCase().split(' '));
+export function relatedEvidence(candidate,other){
+ const keys=tokens(candidate.title),otherKeys=tokens(other.title+' '+other.summary),anchors=(candidate.title.match(/\b[A-Z][A-Za-z0-9]{3,}\b/g)||[]).map(x=>x.toLowerCase()).filter(x=>!stop.has(x)&&!genericSubjects.has(x));
+ return keys.filter(t=>otherKeys.includes(t)).length>=2&&(!anchors.length||anchors.some(t=>otherKeys.includes(t)));
+}
+export function rankCandidate(c,now=Date.now(),performance=[]){
+ const age=Math.max(0,(now-Date.parse(c.publishedAt))/86400000),text=c.title+' '+c.summary;
+ const story=(text.match(/achiev|breakthrough|invent|discover|founder|entrepreneur|record|champion|overcom|recover|resilien|pioneer|innov|milestone|launch|historic|build|engineer|success/gi)||[]).length;
+ const visuals=(text.match(/robot|machine|sport|race|factory|design|energy|medal|journey|build|discov|material|engineer/gi)||[]).length;
+ const components={timeliness:Math.max(0,30-age*2),evidenceQuality:c.primary?15:10,storytellingPotential:Math.min(20,story*5),visualPotential:Math.min(10,visuals*3),originality:10,channelRelevance:story?10:0,audienceInterestProxy:Math.min(5,story*2)};
+ const history=performance.filter(p=>p.verified===true&&p.provenance==='official-api'&&p.metrics?.views>=1000&&(p.metrics?.averageViewDurationSeconds>=30||p.metrics?.likes!==null&&p.metrics?.likes/p.metrics.views>=.02)&&tokens(p.topic||'').some(t=>tokens(text).includes(t)));if(history.length)components.verifiedPerformance=5;
+ return {...c,components,performanceEvidence:history.map(p=>({platform:p.platform,platformId:p.platformId,observedAt:p.observedAt})),score:Math.min(100,Object.values(components).reduce((s,n)=>s+n,0)),audienceMetrics:null,trendingStatus:'recent publisher coverage; popularity not independently measured'};
+}
+export async function discoverTrends(ledger,{now=Date.now(),feedList=feeds,load=primaryResponse,collect=collectSource}={}){
+ const audit={mode:'bounded daily RSS/Atom',retrievedAt:new Date(now).toISOString(),feeds:[],ranked:[],rejected:[],audienceMetricsAvailable:false},candidates=[];
+ await Promise.all(feedList.map(async feed=>{try{const {raw}=await load(feed.url);const items=parseFeed(raw,feed,now);audit.feeds.push({url:feed.url,items:items.length,status:'ok'});candidates.push(...items);}catch{audit.feeds.push({url:feed.url,status:'unavailable'});}}));
+ let performance=[];try{const dir=resolve(projectRoot,'production/publishing/performance');for(const name of (await readdir(dir)).filter(n=>/^[a-f0-9]{64}-[0-9]+\.json$/.test(n)).sort().slice(-100)){try{performance.push(JSON.parse(await readFile(resolve(dir,name),'utf8')));}catch{}}}catch{}
+ const unique=[...new Map(candidates.map(c=>[c.url,c])).values()];
+ const ranked=unique.filter(c=>!duplicate(c,ledger)).map(c=>rankCandidate(c,now,performance)).filter(c=>c.components.storytellingPotential>=5).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url));
+ audit.duplicatesExcluded=unique.filter(c=>duplicate(c,ledger)).length;audit.nonStoryCandidatesExcluded=unique.length-audit.duplicatesExcluded-ranked.length;audit.ranked=ranked.slice(0,12);const deadline=Date.now()+60000;
+ for(const c of ranked.slice(0,6)){
+  if(Date.now()>deadline)break;
+  try{
+   const first=await collect(c.url),keys=tokens(c.title),related=unique.filter(x=>x.url!==c.url&&relatedEvidence(c,x)).slice(0,2).map(x=>x.url);
+   if(!related.length){const {raw}=await load(c.url);for(const match of raw.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){if(!relatedEvidence(c,{title:decode(match[2]),summary:''}))continue;try{const u=articleURL(new URL(match[1],c.url).href);if(u!==c.url&&!related.includes(u))related.push(u);}catch{}if(related.length>=2)break;}}
+   let second;for(const u of related){try{const s=await collect(u);if(s.text.length>=500&&s.sha256!==first.sha256){second=s;break;}}catch{}if(Date.now()>deadline)break;}
+   if(first.text.length<900||!second||first.text.length+second.text.length<2200)throw Error('Two sufficiently substantial distinct evidence pages unavailable');
+   const topicKey='story-'+sha(c.url).slice(0,24),entities=['url:'+c.url,'event:'+sha(tokens(c.title).sort().join(' ')).slice(0,20),...(c.title.match(/\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}\b/g)||[]).map(s=>'subject:'+s.toLowerCase())];
+   return {selection:{topic:c.title,topicKey,entities,slug:'story-'+sha(c.url).slice(0,16),sources:[{id:1,...first},{id:2,...second}],discovery:{...audit,selected:c,selection:'Highest ranked unused recent candidate with sufficient retrieved evidence; independent factual critic remains mandatory'}},audit};
+  }catch(error){audit.rejected.push({url:c.url,reason:String(error.code||error.message).slice(0,180)});}
+ }
+ return {selection:null,audit};
+}

@@ -118,4 +118,19 @@ class RenderRevisionCache(unittest.TestCase):
      (ep/'review/approved-inputs.json').write_text(value);worker.stage('render',ep,'/isolated')
    self.assertNotEqual(outputs[0],outputs[1]);self.assertTrue(all('/episode-'in p for p in outputs))
 
+
+
+class VisualFacts(unittest.TestCase):
+ def test_visual_rejection_stops_and_accepted_version_reuses_receipt(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   ep=pathlib.Path(tmp);(ep/'review').mkdir();(ep/'review/visual-claims.json').write_text('{"inputHash":"abc","mainText":"Claim"}')
+   report=ep/'review/visual-factual-review.json'
+   report.write_text('{"inputHash":"abc","supported":false,"issues":["Unsupported number"]}')
+   with patch.object(worker,'ai')as author:
+    with self.assertRaisesRegex(RuntimeError,'VISUAL_FACT_REVIEW_REQUIRED'):worker.stage('visual-review',ep,'/isolated-critic')
+    author.assert_not_called()
+   report.write_text('{"inputHash":"abc","supported":true,"issues":[]}')
+   with patch.object(worker,'ai')as author:
+    self.assertTrue(worker.stage('visual-review',ep,'/isolated-critic')['cached']);author.assert_not_called()
+
 if __name__=='__main__':unittest.main()

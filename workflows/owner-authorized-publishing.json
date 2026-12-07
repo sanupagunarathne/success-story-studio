@@ -1,0 +1,771 @@
+{
+  "id": "sssPublishingV1",
+  "name": "Success Story Studio - explicit destination publishing (DISABLED)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual-publishing-preparation",
+      "name": "Manual publishing preparation",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "explicit-destination-configuration",
+      "name": "Explicit destination configuration",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{episodeId:'',platform:'youtube',destination:'UNCONNECTED',visibility:'private',publishAt:null,uploadCover:false}}];"
+      }
+    },
+    {
+      "id": "prepare-artifact-bound-package",
+      "name": "Prepare artifact-bound package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/prepare",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Explicit destination configuration').first().json) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "owner-explicit-destination-authorization",
+      "name": "Owner explicit destination authorization",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Separate publication authorization",
+        "formDescription": "={{\"Review package: \"+$json.packageDirectory+\" | Platform: \"+$json.platform+\" | Account: \"+$json.destination+\" | Visibility: \"+$json.visibility+\" | Schedule: \"+($json.publishAt||\"none\")+\" | Upload supplied cover: \"+$json.uploadCover+\". Review video, cover, script, sources, RIGHTS.md and manifest metadata. Creative approval must already exist. No other platform is authorized.\"}}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "decision",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "authorize_upload"
+                  },
+                  {
+                    "option": "cancel"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "rightsConfirmed",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "audience",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "not_made_for_kids"
+                  },
+                  {
+                    "option": "made_for_kids"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "syntheticDisclosure",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "a47ebb1d-a5fb-4479-b04a-655e69e80265"
+    },
+    {
+      "id": "authorize-exact-destination-and-version",
+      "name": "Authorize exact destination and version",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/authorize",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({...Object.fromEntries(['episodeId','platform','destination','visibility','publishAt','artifactHash','reviewId','outputSha256','manifestHash','uploadCover'].map(k=>[k,$('Prepare artifact-bound package').first().json[k]])),decision:$json.decision,rightsConfirmed:$json.rightsConfirmed==='yes',madeForKids:$json.audience==='made_for_kids',syntheticDisclosure:$json.syntheticDisclosure==='yes'}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "youtube-connected-path",
+      "name": "YouTube connected path",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{$json.platform}}",
+              "rightValue": "youtube",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "read-connected-youtube-identity",
+      "name": "Read connected YouTube identity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://www.googleapis.com/youtube/v3/channels?part=id&mine=true",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "claim-upload-once",
+      "name": "Claim upload once",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Authorize exact destination and version').first().json.grantId,accountId:($json.items||[]).find(c=>c.id===$('Authorize exact destination and version').first().json.destination)?.id||''}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "fetch-verified-video-binary",
+      "name": "Fetch verified video binary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Claim upload once').first().json.grantId}) }}",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "upload-private-with-official-youtube-node",
+      "name": "Upload private with official YouTube node",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{$('Claim upload once').first().json.metadata.title}}",
+        "categoryId": "27",
+        "binaryProperty": "data",
+        "options": {
+          "description": "={{$('Claim upload once').first().json.metadata.description}}",
+          "tags": "SuccessStoryStudio,SuccessStory,Shorts",
+          "privacyStatus": "private",
+          "selfDeclaredMadeForKids": "={{$('Claim upload once').first().json.madeForKids}}",
+          "notifySubscribers": false
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "set-authorized-disclosure-and-visibility",
+      "name": "Set authorized disclosure and visibility",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "https://www.googleapis.com/youtube/v3/videos?part=status",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({id:$('Upload private with official YouTube node').first().json.uploadId,status:{privacyStatus:$('Claim upload once').first().json.publishAt?'private':$('Claim upload once').first().json.visibility,containsSyntheticMedia:true,selfDeclaredMadeForKids:$('Claim upload once').first().json.madeForKids,...($('Claim upload once').first().json.publishAt?{publishAt:$('Claim upload once').first().json.publishAt}:{} )}}) }}"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "read-official-upload-confirmation",
+      "name": "Read official upload confirmation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id='+encodeURIComponent($('Upload private with official YouTube node').first().json.uploadId)}}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "record-confirmed-publication",
+      "name": "Record confirmed publication",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/confirm",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Claim upload once').first().json.grantId,platformId:$json.items?.[0]?.id,accountId:$json.items?.[0]?.snippet?.channelId,actualVisibility:$json.items?.[0]?.status?.privacyStatus,platformStatus:$json.items?.[0]?.status?.uploadStatus}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "record-ambiguous-upload-outcome",
+      "name": "Record ambiguous upload outcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/failure",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Claim upload once').first().json.grantId}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "stop-before-duplicate-upload",
+      "name": "Stop before duplicate upload",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2420,
+        300
+      ],
+      "parameters": {
+        "errorMessage": "Upload outcome needs official account reconciliation. Never retry the upload node or start a new grant blindly."
+      }
+    },
+    {
+      "id": "manual-platform-package-handoff",
+      "name": "Manual platform package handoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const prepared=$('Prepare artifact-bound package').first().json;return [{json:{status:'manual_upload_required',platform:$json.platform,destination:$json.destination,grantId:$json.grantId,packageDirectory:prepared.packageDirectory,authorization:'This exact destination/version only; confirm eligibility and platform disclosure in the native app. No upload has occurred.'}}];"
+      }
+    },
+    {
+      "id": "explicit-upload-requested",
+      "name": "Explicit upload requested",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        770,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{$json.decision}}",
+              "rightValue": "authorize_upload",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "publication-cancelled",
+      "name": "Publication cancelled",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{status:'cancelled',uploaded:false}}];"
+      }
+    },
+    {
+      "id": "authorized-cover-upload",
+      "name": "Authorized cover upload",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        -250
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{String($('Claim upload once').first().json.uploadCover)}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "fetch-verified-cover-binary",
+      "name": "Fetch verified cover binary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        -250
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({grantId:$('Claim upload once').first().json.grantId,asset:'thumbnail'})}}",
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "upload-eligible-youtube-thumbnail",
+      "name": "Upload eligible YouTube thumbnail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        -250
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId='+encodeURIComponent($('Upload private with official YouTube node').first().json.uploadId)}}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Manual publishing preparation": {
+      "main": [
+        [
+          {
+            "node": "Explicit destination configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Explicit destination configuration": {
+      "main": [
+        [
+          {
+            "node": "Prepare artifact-bound package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare artifact-bound package": {
+      "main": [
+        [
+          {
+            "node": "Owner explicit destination authorization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner explicit destination authorization": {
+      "main": [
+        [
+          {
+            "node": "Explicit upload requested",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize exact destination and version": {
+      "main": [
+        [
+          {
+            "node": "YouTube connected path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YouTube connected path": {
+      "main": [
+        [
+          {
+            "node": "Read connected YouTube identity",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Manual platform package handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read connected YouTube identity": {
+      "main": [
+        [
+          {
+            "node": "Claim upload once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim upload once": {
+      "main": [
+        [
+          {
+            "node": "Fetch verified video binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch verified video binary": {
+      "main": [
+        [
+          {
+            "node": "Upload private with official YouTube node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload private with official YouTube node": {
+      "main": [
+        [
+          {
+            "node": "Authorized cover upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set authorized disclosure and visibility": {
+      "main": [
+        [
+          {
+            "node": "Read official upload confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read official upload confirmation": {
+      "main": [
+        [
+          {
+            "node": "Record confirmed publication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record ambiguous upload outcome": {
+      "main": [
+        [
+          {
+            "node": "Stop before duplicate upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Explicit upload requested": {
+      "main": [
+        [
+          {
+            "node": "Authorize exact destination and version",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publication cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorized cover upload": {
+      "main": [
+        [
+          {
+            "node": "Fetch verified cover binary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set authorized disclosure and visibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch verified cover binary": {
+      "main": [
+        [
+          {
+            "node": "Upload eligible YouTube thumbnail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload eligible YouTube thumbnail": {
+      "main": [
+        [
+          {
+            "node": "Set authorized disclosure and visibility",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Colombo",
+    "saveExecutionProgress": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 900
+  }
+}

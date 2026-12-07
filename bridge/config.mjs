@@ -25,6 +25,7 @@ export function loadConfig(env = process.env) {
   return {
     token, host,
     automationEnabled: env.SSS_MICROVM_ENABLED === '1',
+    publishingEnabled: env.SSS_PUBLISHING_ENABLED === '1',
     discoveryYear: integer(env.SSS_DISCOVERY_YEAR, new Date().getUTCFullYear()-1, 1901, 2100, 'SSS_DISCOVERY_YEAR'),
     quotaWaitSeconds: integer(env.SSS_QUOTA_WAIT_SECONDS, 3600, 0, 3600, 'SSS_QUOTA_WAIT_SECONDS'),
     skillsRoot: env.HYPERFRAMES_SKILLS_ROOT || resolve(homedir(),'.codex/plugins/cache/openai-curated-remote/hyperframes/0.1.2/skills'),
