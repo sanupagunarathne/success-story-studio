@@ -2,6 +2,11 @@
 
 Supported exports:
 
+- `first-native-episode.json`: first completed episode, including a real Gemma candidate,
+  supervised factual/script/composition checkpoints, prepared native audio/timing reuse,
+  actual native render/verification, and an owner-approval Wait. Inactive; see
+  `../docs/PRODUCTION.md`. It is not an unattended composition generator.
+
 - `research-to-narration.json`: sanitized existing V4.2 research/narration workflow; uses `gemma3:4b`.
 - `narration.json`: native HyperFrames narration only; no language model dependency.
 

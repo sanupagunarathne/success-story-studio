@@ -49,8 +49,11 @@ npm.cmd run dev
 npm.cmd run bridge
 ```
 
-The bridge has public GET /health (dependency readiness, no secrets) and
-Bearer-authenticated POST /tts only. Body: topic, narration, voice (am_adam or
+The bridge keeps public GET /health (dependency readiness, no secrets) and
+Bearer-authenticated POST /tts. The first-episode production adapter additionally
+provides fixed authenticated /episode/narration, /episode/timing, /episode/render,
+/episode/verify and /episode/review operations. They accept an empty object only
+and require reviewed local input hashes; callers cannot supply paths or commands. Body: topic, narration, voice (am_adam or
 af_nova), speed (0.85-1.15). Output persists a unique job directory containing
 script, audio and measured duration. Failures retain metadata. Clients must
 inspect health readiness; HTTP 200 alone does not establish tool availability.
@@ -90,3 +93,16 @@ from Git. They remain on disk and in the verified backup. The native proof needs
 the existing local `assets/narration.wav`; that generated audio is deliberately
 not distributed in Git. Two pre-existing untracked phase-report documents are
 separate from this cleanup and are not included in its commit.
+
+## First real episode
+
+[Twelve Seconds That Changed Flight - local review package](production/episodes/001-twelve-seconds/DELIVERY.md)
+is a completed 62.73-second native HyperFrames film. Its local output directory
+contains the MP4, editable HTML/SVG/GSAP, narration, measured captions, thumbnail,
+research/licensing notes and an importable inactive workflow.
+
+[Production operation and automation limits](docs/PRODUCTION.md) records what
+actually ran. Research, final script and composition were supervised. n8n execution
+43 rendered/verified the reviewed package. The owner accepted it at 4.20/5; its terminal approval was resumed without publication.
+It reused the episode's prepared native narration and Whisper timing. This is not
+fully unattended AI composition. No publishing occurs automatically.

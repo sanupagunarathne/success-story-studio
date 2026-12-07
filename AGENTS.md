@@ -10,7 +10,8 @@ Keep local fonts, vendor notices and assets. Inspect/check compositions before
 any user-authorized render. Never claim technical verification establishes
 factual accuracy, rights clearance or editorial approval.
 
-The bridge exposes GET /health and authenticated POST /tts only. Preserve bearer
+The bridge exposes GET /health, authenticated POST /tts, and the fixed reviewed
+first-episode /episode/{narration,timing,render,verify,review} operations. Preserve bearer
 authentication, input limits, bounded subprocesses, exclusive job lease, failed
 job records and dependency/model integrity checks. Native Whisper transcription
 and independent FFmpeg verification are utilities, not an animation pipeline.
@@ -32,3 +33,9 @@ they are not the active toolchain. Do not execute their retired engine scripts.
 See README.md and docs/CLEANUP.md for structure, preservation and verification
 limits. The preservation backup contains previous Git history plus untracked and
 ignored work. Do not commit/push this cleanup until the user requests it.
+
+First real episode: production/episodes/001-twelve-seconds/DELIVERY.md.
+It received owner creative approval at 4.20/5. See docs/CREATIVE-BASELINE.md.
+Do not rerender the accepted source, enable schedules or publish without authorization.
+The production adapter accepts no arbitrary paths or commands and requires
+reviewed hashes; it is not an unattended untrusted-code sandbox. See docs/PRODUCTION.md.

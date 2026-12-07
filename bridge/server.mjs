@@ -5,6 +5,7 @@ import { loadConfig } from './config.mjs';
 import { checkDependencies, ttsReady } from './dependencies.mjs';
 import { createTtsJob } from './jobs.mjs';
 import { acquireProduction } from './production-lock.mjs';
+import { episodeStage } from './episode.mjs';
 
 function fail(status, code, message) { return Object.assign(new Error(message), { status, code }); }
 
@@ -48,7 +49,7 @@ async function readJson(request, limit) {
   });
 }
 
-export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob, lease = acquireProduction } = {}) {
+export function createBridge(config, { dependencies = checkDependencies, generate = createTtsJob, lease = acquireProduction, episode = episodeStage } = {}) {
   let busy = false;
   const hash = value => createHash('sha256').update(value).digest();
   const expectedAuth = hash(`Bearer ${config.token}`);
@@ -63,7 +64,8 @@ export function createBridge(config, { dependencies = checkDependencies, generat
         const status = await dependencies(config);
         return send(200, { service: 'success-story-studio-bridge', status: 'available', ready: ttsReady(status), busy, dependencies: status });
       }
-      if (request.method !== 'POST' || request.url !== '/tts') return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
+      const episodeRoute = /^\/episode\/(narration|timing|render|verify|review)$/.exec(request.url);
+      if (request.method !== 'POST' || (request.url !== '/tts' && !episodeRoute)) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       if (!timingSafeEqual(hash(request.headers.authorization || ''), expectedAuth)) {
         throw fail(401, 'UNAUTHORIZED', 'Valid bearer authentication required');
       }
@@ -74,6 +76,7 @@ export function createBridge(config, { dependencies = checkDependencies, generat
       try {
         release = await lease(config, request.url);
         const body = await readJson(request, config.bodyLimit);
+        if (episodeRoute) return send(200, await episode(episodeRoute[1], body, config));
         const input = validateInput(body);
         if (!ttsReady(await dependencies(config))) throw fail(503, 'DEPENDENCY_UNAVAILABLE', 'Check /health and the local installation');
         return send(200, await generate(input, config));

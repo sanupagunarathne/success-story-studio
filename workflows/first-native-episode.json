@@ -1,0 +1,328 @@
+{
+  "id": "sss001NativeReviewed",
+  "name": "Success Story Studio - 001 Twelve Seconds (supervised composition)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "sss001-node-0",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "sss001-node-1",
+      "name": "Topic research - reviewed primary sources",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{\"episode\":\"001-twelve-seconds\",\"topic\":\"The Wright brothers: twelve seconds that changed flight\",\"facts\":[{\"claim\":\"The 1901 wind-tunnel tests supplied data used for the 1902 aircraft.\",\"url\":\"https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/1901-wind-tunnel-tests/\"},{\"claim\":\"Charlie Taylor built a lightweight engine; the brothers designed their propellers.\",\"url\":\"https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/197538/wright-brothers-1903/\"},{\"claim\":\"Orville's flight on 17 December 1903 near Kitty Hawk lasted 12 seconds and covered 120 feet.\",\"url\":\"https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000\"},{\"claim\":\"There were four flights; Wilbur's final flight lasted 59 seconds and covered 852 feet.\",\"url\":\"https://www.nps.gov/places/3-four-powered-flights.htm\"}],\"approvedNarration\":\"The first flight lasted just twelve seconds. The breakthrough took years.\\n\\nIn 1901, Wilbur and Orville Wright faced a problem: their glider was not producing the lift they expected.\\n\\nThe breakthrough began when they questioned the numbers.\\n\\nBack in Dayton, they built a small wind tunnel. They tested miniature wings, measured lift and drag, and replaced guesswork with evidence.\\n\\nThose experiments shaped a better glider in 1902.\\n\\nThen came the next challenge: adding power without losing control.\\n\\nMechanic Charlie Taylor helped build a lightweight engine. The brothers designed their own propellers.\\n\\nOn December seventeenth, nineteen oh three, near Kitty Hawk, Orville lifted off.\\n\\nTwelve seconds. One hundred and twenty feet.\\n\\nAnd they kept testing.\\n\\nThe brothers flew four times that morning. On the final flight, Wilbur stayed airborne for fifty-nine seconds and covered eight hundred and fifty-two feet.\\n\\nA few seconds in the air changed history.\\n\\nYears of better questions made them possible.\",\"supervision\":\"Topic and facts checked against primary sources in the supervising coding session. Script and native composition are supervised, not unattended model approvals.\",\"publicationApproved\":false}}];"
+      }
+    },
+    {
+      "id": "sss001-node-2",
+      "name": "Generate candidate script - Gemma3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({model:'gemma3:4b',stream:false,prompt:'Write one original English success-story narration, about 150 words. Strong hook and ending. Use only these sourced facts. Invent no quotes, numbers or feelings. This is an unverified draft for editorial review, not publication approval. Facts: '+JSON.stringify($json.facts),options:{num_ctx:2048,num_predict:450,temperature:0.4},keep_alive:60}) }}",
+        "options": {
+          "timeout": 240000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-3",
+      "name": "Supervised factual and script checkpoint",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const packet=$('Topic research - reviewed primary sources').first().json; if(typeof $json.response!=='string'||!$json.response.trim())throw new Error('Gemma produced no candidate draft'); return [{json:{...packet,candidateDraft:$json.response,candidateApproved:false,productionScript:packet.approvedNarration,editorialStatus:'Use the externally researched, supervised script; candidate retained for review',compositionStatus:'Supervised native HTML, input hashes required'}}];"
+      }
+    },
+    {
+      "id": "sss001-node-4",
+      "name": "Native Kokoro narration - reuse prepared",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/narration",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-5",
+      "name": "Native Whisper timing - reuse measured",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/timing",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-6",
+      "name": "Free model VRAM before render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\":\"gemma3:4b\",\"keep_alive\":0}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-7",
+      "name": "Render reviewed native HyperFrames",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/render",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 1200000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-8",
+      "name": "Independent media verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/verify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 1200000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-9",
+      "name": "Finished video and review package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/episode/review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 1200000
+        }
+      }
+    },
+    {
+      "id": "sss001-node-10",
+      "name": "WAIT - owner creative approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "webhookId": "73c2e560-6738-4c88-b8c8-404dd6cfec42"
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Topic research - reviewed primary sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic research - reviewed primary sources": {
+      "main": [
+        [
+          {
+            "node": "Generate candidate script - Gemma3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate candidate script - Gemma3": {
+      "main": [
+        [
+          {
+            "node": "Supervised factual and script checkpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supervised factual and script checkpoint": {
+      "main": [
+        [
+          {
+            "node": "Native Kokoro narration - reuse prepared",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Native Kokoro narration - reuse prepared": {
+      "main": [
+        [
+          {
+            "node": "Native Whisper timing - reuse measured",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Native Whisper timing - reuse measured": {
+      "main": [
+        [
+          {
+            "node": "Free model VRAM before render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Free model VRAM before render": {
+      "main": [
+        [
+          {
+            "node": "Render reviewed native HyperFrames",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render reviewed native HyperFrames": {
+      "main": [
+        [
+          {
+            "node": "Independent media verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Independent media verification": {
+      "main": [
+        [
+          {
+            "node": "Finished video and review package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finished video and review package": {
+      "main": [
+        [
+          {
+            "node": "WAIT - owner creative approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  }
+}
