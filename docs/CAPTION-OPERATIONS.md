@@ -6,12 +6,12 @@ Composition agents produce native artwork, scene clips, paused GSAP timeline and
 
 Mandatory before every new render:
 
-- Exact caption source/audio hashes, full word coverage, unchanged monotonic timing, minimum1.5s phrase holds, two-line46px text and reading-speed limits.
+- Exact caption source/audio hashes, full word coverage, monotonic timing with measured outer boundaries and audited estimates only for merged ASR intervals, minimum1.5s phrase holds, two-line46px text and reading-speed limits.
 - All local media/font/script references exist; local GSAP loads before the main timeline. Main and thumbnail timelines register and pause correctly.
 - Offline native browser checks for both compositions; caption safe-area, contrast, overlap, occlusion and reading warnings block rendering. Caption proof frames are retained.
 - Validation/source hashes must match the current source; render caches are keyed to approved source. An old same-duration MP4 cannot substitute for changed input.
 
-Add `data-caption-band="top"` to an existing numeric timed native scene when its lower diagram/title needs space. Otherwise the proven lower caption band is used. Bands remain inside the native composition, not in episode-specific workflow code. The current pattern targets1080x1920. Misaligned word counts stop for review rather than altering timings or invoking transcription.
+Add `data-caption-band="top"` to an existing numeric timed native scene when its lower diagram/title needs space. Otherwise the proven lower caption band is used. Bands remain inside the native composition, not in episode-specific workflow code. The current pattern targets1080x1920. The deterministic aligner supports one-to-one, split/merged compounds and names, Unicode/case normalization, unambiguous contractions and bounded numerical equivalents. Unmatched content still stops; raw Whisper data is never changed. See CAPTION-ALIGNMENT.md for estimates and limits.
 
 Use only the latest owner form. It carries a review ID and MP4 SHA-256; missing/stale values fail closed. Decisions are immutable per review version, preserving prior decisions. Execution56 cannot approve the corrected005 video. Executions47/52/56 remain untouched pending records; current owner review is57.
 

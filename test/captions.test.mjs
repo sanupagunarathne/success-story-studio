@@ -37,3 +37,8 @@ test('legacy execution56 payload and stale hashes cannot approve a corrected vid
 test('caption placement follows native clip annotations without episode IDs',async t=>{
  const {dir}=await fixture(t);let html=await readFile(join(dir,'index.html'),'utf8');html=html.replace('id="main"','id="main" data-caption-band="top" data-start="0"');await writeFile(join(dir,'index.html'),html);const report=await installCaptions(dir);assert.deepEqual(report.bands,[{start:0,end:8}]);assert.match(await readFile(join(dir,'motion.js'),'utf8'),/top:300/);assert.equal((await validateCaptions(dir)).ok,true);
 });
+
+
+test('altered alignment provenance or estimated timing audit fails validation',async t=>{
+ const {dir}=await fixture(t);await installCaptions(dir);const path=join(dir,'captions/native-captions.json'),report=JSON.parse(await readFile(path,'utf8'));report.words[0].estimated=true;await writeFile(path,JSON.stringify(report));await assert.rejects(validateCaptions(dir),{code:'CAPTION_READABILITY'});
+});

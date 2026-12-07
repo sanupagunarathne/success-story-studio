@@ -29,10 +29,15 @@ export function scriptRecovery(job,error){
  if(error.code==='SCRIPT_CORRECTIONS_EXHAUSTED'&&!job.alternativeUsed)return 'alternative';
  return null;
 }
+export function captionRecovery(job,resumeOnly){return resumeOnly===true&&job?.status==='failed'&&job.index===5&&['CAPTION_ALIGNMENT','CAPTION_READABILITY'].includes(job.error?.code);}
 async function checkpoint(job){job.updatedAt=new Date().toISOString();await save(jobFile(job.jobKey),job);}
 async function begin(body){
  fields(body,['requestKey','resumeOnly']);if(body.resumeOnly!==undefined&&typeof body.resumeOnly!=='boolean')throw failure('INVALID_REQUEST','resumeOnly must be boolean');const key=requestKey(body.requestKey);await setup();
  const pointer=await read(resolve(root,'current.json'),null);const current=pointer&&await read(jobFile(pointer.jobKey),null);
+ if(captionRecovery(current,body.resumeOnly)){
+  const archive=resolve(root,current.jobKey+'.before-caption-alignment.json');if(!await read(archive,null))await save(archive,current);
+  current.status='progress';current.resumedAt=new Date().toISOString();delete current.failedAt;delete current.error;await checkpoint(current);await event('resumed_for_deterministic_caption_alignment',{jobKey:current.jobKey,episodeId:current.episodeId});return publicState(current,key);
+ }
  if(current?.status==='failed'&&current.error?.code==='FACT_REVIEW_REQUIRED'&&current.index===2&&!current.scriptCorrectionRecoveryEnabled){
   const archive=resolve(root,current.jobKey+'.before-script-corrections.json');if(!await read(archive,null))await save(archive,current);
   current.status='progress';current.scriptCorrectionRecoveryEnabled=true;current.resumedAt=new Date().toISOString();current.correctionCounts={};delete current.failedAt;delete current.error;

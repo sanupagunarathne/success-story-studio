@@ -5,19 +5,8 @@ import {sha,failure} from './common.mjs';
 const normal=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const round=n=>Number(n.toFixed(3));
-export function alignCaptionWords(script,transcript){
- const spoken=script.trim().split(/\s+/u);
- if(spoken.length!==transcript.length||!spoken.length)throw failure('CAPTION_ALIGNMENT','Script/timestamp word counts differ; review existing timing without retranscribing',409);
- let different=0,run=0;
- const words=transcript.map((w,i)=>{
-  if(!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start<0||w.end<=w.start||(i&&w.start<transcript[i-1].end-.001))throw failure('CAPTION_TIMING','Invalid or overlapping source word timing',409);
-  if(normal(spoken[i])!==normal(w.text)){different++;run++;}else run=0;
-  if(run>4)throw failure('CAPTION_ALIGNMENT','Long unmatched word sequence requires review',409);
-  return {...w,text:spoken[i],originalText:w.text};
- });
- if(different/spoken.length>.12)throw failure('CAPTION_ALIGNMENT','Too many word mismatches require review',409);
- return words;
-}
+import {alignCaptionWords} from './caption-alignment.mjs';
+export {alignCaptionWords} from './caption-alignment.mjs';
 function linesFor(words){
  const lines=[''];for(const w of words){if(w.length>26)return null;if(lines.at(-1)&&lines.at(-1).length+1+w.length>26)lines.push(w);else lines[lines.length-1]+=(lines.at(-1)?' ':'')+w;}
  return lines.length<=2?lines:null;
@@ -67,7 +56,7 @@ export async function installCaptions(directory){
  const anchor=html.lastIndexOf('</div>\n<script');if(anchor<0)throw failure('INVALID_NATIVE_PATTERN','Root closing element/script loading pattern not found',409);
  html=html.slice(0,anchor)+`<!-- SSS_CAPTIONS_START -->\n${clips}\n<!-- SSS_CAPTIONS_END -->\n`+html.slice(anchor);
  motion+='\n/* SSS_CAPTION_MOTION_START */\n'+cues.map(c=>`window.__timelines.main.set("#${c.id}",{opacity:1,visibility:"visible"},${c.start});\n${positions(c,bands).map(p=>`window.__timelines.main.set("#${c.id}",{top:${p.top}},${p.time});`).join("\n")}\nwindow.__timelines.main.set("#${c.id}",{opacity:0,visibility:"hidden"},${c.end});`).join('\n')+'\n/* SSS_CAPTION_MOTION_END */\n';
- const report={version:1,scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),fontPx:46,maxLines:2,maxCharactersPerSecond:26,minimumHoldSeconds:1.5,bands,words,cues};
+ const report={version:2,alignmentPolicy:"Exact/equivalent groups; bounded audited ASR differences; character-weighted estimated splits",scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),fontPx:46,maxLines:2,maxCharactersPerSecond:26,minimumHoldSeconds:1.5,bands,words,cues};
  await writeFile(f('index.html'),html);await writeFile(f('motion.js'),motion);await writeFile(f('captions/native-captions.json'),JSON.stringify(report,null,2));
  return report;
 }
@@ -77,7 +66,7 @@ export async function validateCaptions(directory){
  if(report.scriptSha256!==sha(script)||report.transcriptSha256!==sha(raw)||report.audioSha256!==sha(audio))throw failure('CAPTION_INPUT_CHANGED','Caption source bindings changed',409);
  const expected=JSON.parse(await readFile(f('review/expected-media.json'),'utf8')),words=alignCaptionWords(script,JSON.parse(raw)),cues=makeCaptionCues(words,expected.duration);
  const bands=placementBands(html);
- if(JSON.stringify(bands)!==JSON.stringify(report.bands)||JSON.stringify(cues)!==JSON.stringify(report.cues)||report.fontPx!==46||!html.includes(STYLE))throw failure('CAPTION_READABILITY','Caption content/timing/style differs from validated native pattern',409);
+ if(JSON.stringify(words)!==JSON.stringify(report.words)||JSON.stringify(bands)!==JSON.stringify(report.bands)||JSON.stringify(cues)!==JSON.stringify(report.cues)||report.fontPx!==46||!html.includes(STYLE))throw failure('CAPTION_READABILITY','Caption content/timing/style differs from validated native pattern',409);
  for(const c of cues){
   const tag=html.match(new RegExp(`<div id="${c.id}"[^>]*>`,'g'));if(tag?.length!==1||!tag[0].includes(`data-start="${c.start}"`)||!tag[0].includes(`data-duration="${round(c.end-c.start)}"`)||!motion.includes(`window.__timelines.main.set("#${c.id}",{opacity:1,visibility:"visible"},${c.start});`)||!motion.includes(`window.__timelines.main.set("#${c.id}",{opacity:0,visibility:"hidden"},${c.end});`))throw failure('CAPTION_VISIBILITY','Missing or mistimed native caption clip/visibility set',409);
   for(const p of positions(c,bands))if(!motion.includes(`window.__timelines.main.set("#${c.id}",{top:${p.top}},${p.time});`))throw failure('CAPTION_PLACEMENT','Caption position differs from native clip band annotation',409);

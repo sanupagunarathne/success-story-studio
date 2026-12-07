@@ -119,7 +119,9 @@ export async function episodeStage(stage,body,config) {
    await save('review/expected-media.json',{width:1080,height:1920,fps:30,frameCount:Math.round(duration*30),duration});
    if(!await stat(file('assets/music.wav')).catch(()=>null))await runProcess(config.ffmpeg,['-y','-i',config.productionMusic,'-t',String(duration),'-af',`afade=t=out:st=${duration-3}:d=3`,file('assets/music.wav')],{env,timeoutMs:30000});
    await writeFile(file('composition-instructions.md'),await readFile(resolve(projectRoot,'docs/NATIVE-AGENT.md'),'utf8'));
-   result=await microvmStage('composition',id,config);
+   const saved=await json('review/native-check.json').catch(()=>null);
+   const reusable=saved?.ok&&await stat(file('index.html')).catch(()=>null)&&await stat(file('motion.js')).catch(()=>null)&&await stat(file('thumbnail/index.html')).catch(()=>null);
+   if(!reusable)await microvmStage('composition',id,config);
    result=await admitNative(directory,id,config);
   }else if(stage==='render'){
    await approvedInputs();await requirePreRender(directory);

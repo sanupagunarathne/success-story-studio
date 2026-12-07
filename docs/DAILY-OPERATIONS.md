@@ -10,7 +10,7 @@ $env:BRIDGE_HOST='127.0.0.1'
 npm run bridge
 ```
 
-Private `.env` supplies existing credentials/tool paths. Never copy it into the VM or an export. Check `http://127.0.0.1:3847/health`: ready true, busy false. Do not start another bridge or production while busy. Use n8n's Manual production trigger once, with Execution configuration `resumeOnly:false` for an authorized fresh story; `true` only resumes a checkpoint. The lease admits one running stage; parallel triggers attach to the same unfinished durable job, not separate productions.
+Private `.env` supplies existing credentials/tool paths. Never copy it into the VM or an export. Check `http://127.0.0.1:3847/health`: ready true, busy false. Do not start another bridge or production while busy. Use n8n's Manual production trigger once, with Execution configuration `resumeOnly:false` for an authorized fresh story; `true` only resumes a checkpoint. Caption-alignment/readability failures at composition can resume explicitly after correction; this revalidates saved native source without another AI call. The lease admits one running stage; parallel triggers attach to the same unfinished durable job, not separate productions.
 
 Check n8n execution status and `production/automation/latest-notification.json` / `notifications.jsonl`. These are the only requested notifications. Episode files, evidence, agent receipts, caption/native/verification reports and version-bound owner reviews live under `production/episodes/NNN-topic/`. Keep those directories and existing backups; storage retention is preservation, not automatic deletion.
 
