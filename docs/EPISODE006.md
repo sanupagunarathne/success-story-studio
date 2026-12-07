@@ -1,3 +1,19 @@
+# Episode006 completed - owner approval pending
+
+Recovered from the saved checkpoint in n8n execution59. MP4/thumbnail are delivered under production/episodes/006-chemistry-yaghi; editable native source, approved evidence and publication metadata retained. Final video66.8s,1080x1920,30FPS,H.264/AAC,2004frames; SHA25682917456c29af63f8c7c11e69929ac9b4024d9edeb5bd8324e65ba1d6270e020.
+
+Deterministic captions cover all173 approved words in29 readable native phrases. One measured merged name interval19.43-20.32s was split at19.811429s using character weights; the estimate and all original intervals/spelling differences are explicit in captions/native-captions.json. Script/audio/raw ASR/research and all AI receipt hashes remain unchanged. No new AI, research, script, narration or transcription call; one render.
+
+Offline main/thumbnail/caption checks, independent full decode, dimensions/FPS/duration and narration placement passed. Encoded caption contact sheet inspected.65 regressions pass (53 Node+12 Python); git diff --check clean. Strict mismatches, caption audit tampering, source-version approvals, quota bounds, workflow schedule and recovery controls are covered. Live completion notification written; previous failure notification retained. Original owner waits47/52/56/57 untouched;59 awaits the owner's decision bound to this MP4. No approval was submitted.
+
+Actual recovery execution308.794s (5m09s); previous failed execution794.414s; combined executions1103.208s (18m23s). Original-start-to-delivery wall clock2006.991s (33m27s), including failure/repair interval. This is recovered production, not proof of a fresh uninterrupted under20-minute run. Additional production-agent usage in this continuation:zero; earlier timed-out composition accounting remains incomplete.
+
+The existing workflow/manual trigger, Asia/Colombo schedule, persistent waits, notifications and immutable approval controls remain; workflow inactive and daily trigger disabled, no publishing. Local execution configuration remains resumeOnly:true until owner acceptance; reusable Git export supports authorized fresh runs with false. VM stopped/offline. No new dependencies, infrastructure or paid services. Existing reboot limitation remains: service startup/manual resumption is required; fully automatic laptop power-loss recovery is unproven.
+
+Review delivery MP4/thumbnail/sources using execution59's private signed form. Owner creative quality/acceptance remains pending; no score is invented. See DAILY-OPERATIONS.md, CAPTION-ALIGNMENT.md and local DELIVERY.md. The earlier failure record below is preserved as history.
+
+---
+
 # Operational acceptance: Episode006 blocked
 
 Execution58 stopped before rendering with CAPTION_ALIGNMENT. Automatically selected Omar Yaghi / 2025 chemistry; two official Nobel sources; 173-word original script accepted by independent critic, with no factual corrections. Kokoro narration65.588s and Whisper timing completed. Native source and dedicated thumbnail composition were saved after the normal300s+180s composition turns timed out; final saved main native check passed. No extra retry authorization, manual creative changes or execution restarts occurred.
