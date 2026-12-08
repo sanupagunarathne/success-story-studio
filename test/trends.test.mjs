@@ -22,3 +22,14 @@ test('substantive achievement beats fresher political ceremony and routine promo
  assert.ok(rankCandidate({...research,publishedAt:new Date(now-5*86400000).toISOString()},now).score>rankCandidate(ceremony,now).score);
  assert.ok(rankCandidate(athlete,now).components.educationalValue>0);
 });
+
+
+test('character actions and obstacles outweigh recency without inventing audience interest',()=>{
+ const base={category:'science',primary:true,publishedAt:new Date(now).toISOString(),url:'https://news.mit.edu/example'};
+ const descriptive={...base,title:'Material achieves a record energy milestone',summary:'Technology research describes the material and its method.'};
+ const character={...base,publishedAt:new Date(now-5*86400000).toISOString(),title:'Researchers overcome failures to achieve energy breakthrough',summary:'The team tested designs, collaborated and built a new method after setbacks.'};
+ assert.equal(editorialValue(descriptive).eligible,false);
+ assert.equal(editorialValue(character).eligible,true);
+ assert.ok(rankCandidate(character,now).score>rankCandidate(descriptive,now).score);
+ assert.ok(rankCandidate(character,now).components.characterStoryPotential>0);
+});

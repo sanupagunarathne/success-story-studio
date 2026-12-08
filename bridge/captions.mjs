@@ -1,4 +1,4 @@
-// Caption-only utility: emits native timed HTML clips and literal GSAP visibility sets.
+// Deterministic approved-word timing and native caption clips; no visual authoring runtime.
 import {readFile,writeFile,realpath} from 'node:fs/promises';
 import {resolve,basename} from 'node:path';
 import {sha,failure} from './common.mjs';
@@ -14,7 +14,23 @@ async function ownerSpellings(directory,script,raw,audio){
  if(canonical!==path)throw failure('CAPTION_AUTHORIZATION','Owner spelling authorization aliases refused',409);
  const bytes=await readFile(path);if(bytes.length>8192)throw failure('CAPTION_AUTHORIZATION','Excessive owner spelling authorization',409);
  const grant=JSON.parse(bytes.toString('utf8'));
- if(grant.episodeId!==basename(directory)||grant.scope!=='caption-spelling-only'||grant.approvedBy!=='owner'||grant.videoApproval!==false||!Number.isFinite(Date.parse(grant.confirmedAt))||grant.scriptSha256!==sha(script)||grant.transcriptSha256!==sha(raw)||grant.audioSha256!==sha(audio)||grant.sourcesSha256!==sha(await readFile(resolve(directory,'research/sources.json')))||!Array.isArray(grant.spellings)||!grant.spellings.length)throw failure('CAPTION_AUTHORIZATION','Owner spelling authorization does not bind these exact inputs',409);
+ let identityMatches=grant.episodeId===basename(directory);
+ if(!identityMatches){
+  // A visual-only version may reuse an unchanged original spelling grant, never broaden it.
+  const revisionPath=resolve(directory,'review/visual-revision.json');
+  if(await realpath(revisionPath).catch(()=>null)!==revisionPath)throw failure('CAPTION_AUTHORIZATION','Canonical visual revision binding required',409);
+  const revision=JSON.parse(await readFile(revisionPath,'utf8'));
+  if(/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(grant.episodeId)&&revision.sourceEpisodeId===grant.episodeId&&revision.episodeId===basename(directory)&&revision.scope==='visual-only'&&revision.ownerAuthorized===true&&revision.originalSpellingGrantSha256===sha(bytes)){
+   const original=resolve(directory,'..',grant.episodeId),originalGrant=resolve(original,'captions/owner-asr-spellings.json');
+   if(await realpath(originalGrant)!==originalGrant||sha(await readFile(originalGrant))!==sha(bytes))throw failure('CAPTION_AUTHORIZATION','Original spelling grant changed',409);
+   identityMatches=true;
+   for(const [name,value]of [['script.txt',script],['captions/transcript.json',raw],['assets/narration.wav',audio],['research/sources.json',await readFile(resolve(directory,'research/sources.json'))]]){
+    const originalPath=resolve(original,name);
+    if(await realpath(originalPath)!==originalPath||sha(await readFile(originalPath))!==sha(value)||revision.preservedInputs?.[name]!==sha(value))identityMatches=false;
+   }
+  }
+ }
+ if(!identityMatches||grant.scope!=='caption-spelling-only'||grant.approvedBy!=='owner'||grant.videoApproval!==false||!Number.isFinite(Date.parse(grant.confirmedAt))||grant.scriptSha256!==sha(script)||grant.transcriptSha256!==sha(raw)||grant.audioSha256!==sha(audio)||grant.sourcesSha256!==sha(await readFile(resolve(directory,'research/sources.json')))||!Array.isArray(grant.spellings)||!grant.spellings.length)throw failure('CAPTION_AUTHORIZATION','Owner spelling authorization does not bind these exact inputs',409);
  const hash=sha(bytes);return {options:{spellings:grant.spellings,authorizationSha256:hash},authorization:{fileSha256:hash,episodeId:grant.episodeId,scope:grant.scope,approvedBy:grant.approvedBy,confirmedAt:grant.confirmedAt,videoApproval:false}};
 }
 export function captionLineWidth(text){
@@ -58,6 +74,14 @@ function positions(cue,bands){
 function nativeClips(cues,track){return cues.map(c=>`<div id="${c.id}" class="clip sss-caption" data-sss-caption="true" data-start="${c.start}" data-duration="${round(c.end-c.start)}" data-track-index="${track}">${c.lines.map(line=>`<span class="sss-caption-line">${escape(line)}</span>`).join('')}</div>`).join('\n');}
 function nativeMotion(cues,bands){return cues.map(c=>`window.__timelines.main.set("#${c.id}",{opacity:1,visibility:"visible"},${c.start});\n${positions(c,bands).map(p=>`window.__timelines.main.set("#${c.id}",{top:${p.top}},${p.time});`).join("\n")}\nwindow.__timelines.main.set("#${c.id}",{opacity:0,visibility:"hidden"},${c.end});`).join('\n');}
 const STYLE=`.sss-caption{position:absolute!important;left:150px!important;top:1104px;width:600px!important;height:140px!important;padding:12px 16px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;z-index:100;opacity:0;visibility:hidden;color:#f5f6f7;background:rgba(8,8,8,.94);border-radius:12px;font:700 46px/1.15 Arial,sans-serif;text-align:center;pointer-events:none}.sss-caption-line{white-space:nowrap;max-width:100%;margin:0}`;
+export async function prepareVisualTiming(directory){
+ const script=await readFile(resolve(directory,'script.txt'),'utf8'),raw=await readFile(resolve(directory,'captions/transcript.json'),'utf8'),audio=await readFile(resolve(directory,'assets/narration.wav'));
+ const owner=await ownerSpellings(directory,script,raw,audio);
+ const words=alignCaptionWords(script,JSON.parse(raw),owner.options);
+ const report={scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),boundaryNote:'Original measured spans; split boundaries retain the deterministic alignment audit and are estimates, not new ASR measurements',words};
+ await writeFile(resolve(directory,'captions/visual-timing.json'),JSON.stringify(report,null,2));
+ return report;
+}
 export async function installCaptions(directory){
  const f=n=>resolve(directory,n),script=await readFile(f('script.txt'),'utf8'),raw=await readFile(f('captions/transcript.json'),'utf8'),audio=await readFile(f('assets/narration.wav'));
  const owner=await ownerSpellings(directory,script,raw,audio);

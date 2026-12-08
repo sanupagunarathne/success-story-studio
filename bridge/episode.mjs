@@ -13,13 +13,13 @@ import {reviewArtifacts} from './review-files.mjs';
 import {platforms,metadataFor} from './platform-metadata.mjs';
 import {randomUUID} from 'node:crypto';
 import {admitNative,requirePreRender} from './pre-render.mjs';
-import {validateCaptions} from './captions.mjs';
+import {validateCaptions,prepareVisualTiming} from './captions.mjs';
 import { microvmStage } from './microvm.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
 export function visualReviewInputs(mainMarkup,thumbnailMarkup,motionSource,design){
  if([mainMarkup,thumbnailMarkup,motionSource,design].some(value=>typeof value!=='string'||Buffer.byteLength(value)>262144))throw failure('VISUAL_PACKET_TOO_LARGE','Full visual context exceeds the bounded critic packet',409);
  const text=html=>html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ');
- return {mainText:text(mainMarkup),thumbnailText:text(thumbnailMarkup),mainMarkup,thumbnailMarkup,motionSource,design};
+ return {creativePolicy:'character-driven-v1',mainText:text(mainMarkup),thumbnailText:text(thumbnailMarkup),mainMarkup,thumbnailMarkup,motionSource,design};
 }
 export function matchesReviewedVisuals(current,reviewed){
  const clean=text=>text.replaceAll('\r\n','\n').split('\n').filter(line=>line.trim()).join('\n');
@@ -141,7 +141,7 @@ export async function episodeStage(stage,body,config) {
    await writeFile(file('composition-instructions.md'),await readFile(resolve(projectRoot,'docs/NATIVE-AGENT.md'),'utf8'));
    const saved=await json('review/native-check.json').catch(()=>null);
    const reusable=saved?.ok&&await stat(file('index.html')).catch(()=>null)&&await stat(file('motion.js')).catch(()=>null)&&await stat(file('thumbnail/index.html')).catch(()=>null);
-   if(!reusable)await microvmStage('composition',id,config);
+   if(!reusable){await prepareVisualTiming(directory);await microvmStage('composition',id,config);}
    const visualHTML=await readFile(file('index.html'),'utf8'),thumbnailHTML=await readFile(file('thumbnail/index.html'),'utf8'),motionSource=await readFile(file('motion.js'),'utf8');
    const visualInputs=visualReviewInputs(visualHTML,thumbnailHTML,motionSource,await readFile(file('DESIGN.md'),'utf8'));
    if(await stat(file('captions/native-captions.json')).catch(()=>null)){

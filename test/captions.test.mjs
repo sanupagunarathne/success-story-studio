@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,writeFile,readFile,rm,realpath} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join,relative,isAbsolute,basename} from 'node:path';
-import {installCaptions,validateCaptions,alignCaptionWords,makeCaptionCues,captionLineWidth} from '../bridge/captions.mjs';import {validateNativeSources,requirePreRender} from '../bridge/pre-render.mjs';import {requireReviewVersion} from '../bridge/automation.mjs';
+import {installCaptions,validateCaptions,alignCaptionWords,makeCaptionCues,captionLineWidth,prepareVisualTiming} from '../bridge/captions.mjs';import {validateNativeSources,requirePreRender} from '../bridge/pre-render.mjs';import {requireReviewVersion} from '../bridge/automation.mjs';
 import {sha} from '../bridge/common.mjs';
 const csp="default-src 'none'; connect-src 'none'; font-src 'self' data:; img-src 'self' data:";
 async function fixture(t){
@@ -68,4 +68,21 @@ test('caption placement follows native clip annotations without episode IDs',asy
 
 test('altered alignment provenance or estimated timing audit fails validation',async t=>{
  const {dir}=await fixture(t);await installCaptions(dir);const path=join(dir,'captions/native-captions.json'),report=JSON.parse(await readFile(path,'utf8'));report.words[0].estimated=true;await writeFile(path,JSON.stringify(report));await assert.rejects(validateCaptions(dir),{code:'CAPTION_READABILITY'});
+});
+
+
+test('visual versions reuse spelling grants only with unchanged original inputs and explicit binding',async t=>{
+ const {dir}=await fixture(t),original=join(dir,'008-original'),version=join(dir,'008-original-visual-r1');
+ for(const base of [original,version])for(const name of ['assets','captions','research','review'])await mkdir(join(base,name),{recursive:true});
+ const script='The scientist Veeramachaneni made a careful decision about the next samples.',raw=JSON.stringify(script.replace('Veeramachaneni','Viramatchaini').split(' ').map((text,i)=>({text,start:i*.5,end:(i+1)*.5})));
+ const inputs={'script.txt':script,'captions/transcript.json':raw,'assets/narration.wav':'fixed audio','research/sources.json':'[{"text":"Kalyan Veeramachaneni"}]'};
+ for(const base of [original,version])for(const [name,text]of Object.entries(inputs))await writeFile(join(base,name),text);
+ const grant={episodeId:'008-original',scope:'caption-spelling-only',approvedBy:'owner',videoApproval:false,confirmedAt:'2026-12-08T00:00:00Z',scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(inputs['assets/narration.wav']),sourcesSha256:sha(inputs['research/sources.json']),spellings:[{scriptIndex:2,sourceIndex:2,approvedText:'Veeramachaneni',observedText:'Viramatchaini',start:1,end:1.5}]};
+ const bytes=JSON.stringify(grant);for(const base of [original,version])await writeFile(join(base,'captions/owner-asr-spellings.json'),bytes);
+ await assert.rejects(prepareVisualTiming(version),{code:'CAPTION_AUTHORIZATION'});
+ const binding={sourceEpisodeId:'008-original',episodeId:'008-original-visual-r1',scope:'visual-only',ownerAuthorized:true,originalSpellingGrantSha256:sha(bytes),preservedInputs:Object.fromEntries(Object.entries(inputs).map(([name,text])=>[name,sha(text)]))};
+ const file=join(version,'review/visual-revision.json');await writeFile(file,JSON.stringify(binding));
+ const report=await prepareVisualTiming(version);assert.equal(report.words[2].text,'Veeramachaneni');assert.equal(report.words[2].start,1);assert.equal(await readFile(join(version,'captions/transcript.json'),'utf8'),raw);
+ for(const change of [{ownerAuthorized:false},{scope:'script-rewrite'},{originalSpellingGrantSha256:'0'.repeat(64)},{preservedInputs:{}}]){await writeFile(file,JSON.stringify({...binding,...change}));await assert.rejects(prepareVisualTiming(version),{code:'CAPTION_AUTHORIZATION'});}
+ await writeFile(file,JSON.stringify(binding));await writeFile(join(original,'assets/narration.wav'),'changed original');await assert.rejects(prepareVisualTiming(version),{code:'CAPTION_AUTHORIZATION'});
 });

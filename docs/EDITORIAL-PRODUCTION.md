@@ -1,5 +1,9 @@
 # Achievement-led BeyondOrdinary production
 
+The latest [character-driven direction](CHARACTER-STORYTELLING.md) applies from
+discovery through independent creative review. It supersedes the earlier
+five/six-beat, object-led composition emphasis described at this checkpoint.
+
 Owner direction after151ea8a: defer Episode007, improve editorial focus and
 composition efficiency, and authorize exactly one fresh official episode.
 Scheduling, upload, publication and video approval remain unauthorized.

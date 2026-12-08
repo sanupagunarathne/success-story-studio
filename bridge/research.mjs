@@ -62,7 +62,10 @@ export async function discoverEvergreen(ledger,{year=new Date().getUTCFullYear()
     const urls=[facts,`https://www.nobelprize.org/prizes/${category}/${awardYear}/press-release/`];
     const sources=[];for(const [i,u]of urls.entries())sources.push({id:i+1,...await collectSource(u)});
     if(sources[1].text.length<1800)throw Error('Insufficient narrative evidence');
-    return {topic:`${person.knownName?.en||person.fullName?.en}: ${prize.motivation.en}`.trim().slice(0,180),topicKey:key,entities,slug:`${category}-${person.fileName}`.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,55),sources,discovery:{provider:'Official Nobel Prize API',api,retrievedAt:new Date().toISOString(),selectedLaureateId:person.id,selection:'First eligible unused award in publisher catalogue order with sufficient official evidence',rejected}};
+    const {editorialValue}=await import('./trends.mjs');
+    const characterEvidence=editorialValue({title:person.knownName?.en||person.fullName?.en||'',summary:sources.map(source=>source.text).join(' '),category:'science'});
+    if(!characterEvidence.eligible)throw Error('Insufficient evidenced character-story potential');
+    return {topic:`${person.knownName?.en||person.fullName?.en}: ${prize.motivation.en}`.trim().slice(0,180),topicKey:key,entities,slug:`${category}-${person.fileName}`.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,55),sources,discovery:{provider:'Official Nobel Prize API',api,retrievedAt:new Date().toISOString(),selectedLaureateId:person.id,selection:'First unused award with sufficient official evidence and character-action/obstacle potential',characterEvidence,rejected}};
    }catch(error){if(error.code==='INVALID_SOURCE')throw error;rejected.push({id:person.id,reason:String(error.message).slice(0,120)});if(rejected.filter(x=>x.reason!=='duplicate award or subject').length>=6)throw failure('DISCOVERY_UNAVAILABLE','No sufficiently documented eligible story in bounded candidates',503);}
   }
  }

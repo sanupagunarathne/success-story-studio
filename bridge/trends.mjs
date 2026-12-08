@@ -41,7 +41,7 @@ export function rankCandidate(c,now=Date.now(),performance=[]){
  const age=Math.max(0,(now-Date.parse(c.publishedAt))/86400000),text=c.title+' '+c.summary;
  const editorial=editorialValue(c),story=(text.match(/challenge|setback|overcam|overcom|breakthrough|invent|discover|founder|entrepreneur|record|resilien|pioneer|innov|milestone|historic|solve|success/gi)||[]).length;
  const visuals=(text.match(/robot|machine|sport|race|factory|design|energy|medal|journey|build|discov|material|engineer/gi)||[]).length;
- const components={timeliness:Math.max(0,15-age),evidenceQuality:c.primary?12:8,achievementValue:Math.min(24,editorial.achievement*6),educationalValue:Math.min(16,editorial.education*4),humanAgency:editorial.human?8:0,storytellingPotential:Math.min(16,story*4),visualPotential:Math.min(9,visuals*3),channelRelevance:editorial.focus?10:0,politicalPenalty:editorial.political?-70:0,lowValuePenalty:editorial.lowValue?-35:0};
+ const components={timeliness:Math.max(0,8-age),evidenceQuality:c.primary?12:8,achievementValue:Math.min(18,editorial.achievement*5),educationalValue:Math.min(12,editorial.education*3),humanAgency:editorial.human?6:0,characterStoryPotential:Math.min(20,editorial.action*4+editorial.struggle*4+editorial.interaction*3),storytellingPotential:Math.min(12,story*3),visualPotential:Math.min(6,visuals*2),channelRelevance:editorial.focus?6:0,politicalPenalty:editorial.political?-70:0,lowValuePenalty:editorial.lowValue?-35:0};
  const history=performance.filter(p=>p.verified===true&&p.provenance==='official-api'&&p.metrics?.views>=1000&&(p.metrics?.averageViewDurationSeconds>=30||p.metrics?.likes!==null&&p.metrics?.likes/p.metrics.views>=.02)&&tokens(p.topic||'').some(t=>tokens(text).includes(t)));if(history.length)components.verifiedPerformance=5;
  return {...c,editorial,components,performanceEvidence:history.map(p=>({platform:p.platform,platformId:p.platformId,observedAt:p.observedAt})),score:Math.max(0,Math.min(100,Object.values(components).reduce((s,n)=>s+n,0))),audienceMetrics:null,trendingStatus:'recent publisher coverage; popularity not independently measured'};
 }
@@ -51,10 +51,13 @@ export function editorialValue(c){
  const achievement=count(/achiev\w*|breakthrough\w*|invent\w*|discover\w*|overcam\w*|overcom\w*|pioneer\w*|innovat\w*|milestone\w*|record\w*|champion\w*|medal\w*|entrepreneur\w*|founder\w*|solv\w*/g);
  const education=count(/\bhow\b|\bwhy\b|design\w*|engineer\w*|research\w*|experiment\w*|scientist\w*|method\w*|develop\w*|learn\w*|solv\w*|technolog\w*|innovat\w*|material\w*|energy\w*|train\w*|resilien\w*|overcam\w*|overcom\w*/g);
  const human=/\b(founder|entrepreneur|scientist|researcher|engineer|inventor|athlete|runner|swimmer|team|player|coach|student|pioneer)s?\b/i.test(text);
+ const action=count(/experiment\w*|test\w*|decid\w*|choos\w*|chose|built|build\w*|design\w*|develop\w*|train\w*|investigat\w*|discover\w*|invent\w*/g);
+ const struggle=count(/challeng\w*|struggl\w*|fail\w*|setback\w*|obstacle\w*|overcam\w*|overcom\w*|recover\w*|breakthrough\w*|injur\w*|resilien\w*/g);
+ const interaction=count(/collaborat\w*|partner\w*|team\w*|mentor\w*|coach\w*|work\w* together/g);
  const political=/\b(trump|biden|white house|politician|political|election|parliament|senator|prime minister|campaign rally|presidential)\b/i.test(text);
  const lowValue=/\b(gift|gifts|ceremonial|photo opportunity|rumou?r|gossip|merchandise|discount|sale|sponsorship)\b/i.test(text)||/\b(given|presented)\b/i.test(text)&&/\b(ring|jersey)\b/i.test(text);
  const focus=['business','entrepreneurship','technology','ai','science','engineering','sport','personal-journeys'].includes(c.category)||human&&achievement>0;
- return {achievement,education,human,political,lowValue,focus,eligible:focus&&achievement>0&&(education>0||human)&&!lowValue,assessment:'Editorial proxies only; no revenue or retention prediction'};
+ return {achievement,education,human,action,struggle,interaction,political,lowValue,focus,eligible:focus&&achievement>0&&(education>0||human)&&action+struggle+interaction>=2&&!lowValue,assessment:'Character-story editorial proxies only; source review must establish actual actions and progression, never inferred emotions or events; no revenue or retention prediction'};
 }
 export function advertiserSuitable(c){
  // Editorial admission only; this is not platform monetization certification.

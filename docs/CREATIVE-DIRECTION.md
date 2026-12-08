@@ -1,5 +1,10 @@
 # Native production creative direction
 
+Current permanent direction: [character-driven storytelling](CHARACTER-STORYTELLING.md).
+It supersedes the object-led emphasis below for future discovery, writing,
+visual planning, native composition and creative review. Historical episode
+acceptances and protections below remain preserved.
+
 Episode 001 remains the accepted 4.20/5 baseline. Episode 002 has a **provisional independent visual review of 3.8/5**, supplied by the owner; this is not owner creative approval. Execution 47 must remain waiting. Do not redesign or rerender Episode 002 without a new owner request. Preserve both source packages and backups.
 
 Apply to future episodes, using native HyperFrames/GSAP directly:

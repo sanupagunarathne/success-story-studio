@@ -1,5 +1,9 @@
 # Episode008 — owner review pending
 
+The later owner-authorized [visual revision](EPISODE008-VISUAL-REVISION.md) stopped
+at independent creative review before rendering. This original delivery and its
+wait66 remain unchanged; no replacement video or approval form was created.
+
 **The Yogurt Test That Became a Machine Learning Problem | BeyondOrdinary**
 
 One fresh episode is rendered and independently verified. Execution66 is waiting
