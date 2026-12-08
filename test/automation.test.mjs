@@ -41,3 +41,8 @@ test('script correction recovery permits one alternative and never reclassifies 
  assert.equal(scriptRecovery({alternativeUsed:true}, {code:'SCRIPT_CORRECTIONS_EXHAUSTED'}),null);
  for(const code of ['UNAUTHORIZED','UNSAFE_COMPOSITION','MICROVM_STAGE_FAILED'])assert.equal(scriptRecovery({}, {code}),null);
 });
+test('a fresh single-episode run stops at script exhaustion without choosing another episode',()=>{
+ assert.equal(loadConfig({BRIDGE_TOKEN:'test-only-token-with-sufficient-length'}).allowAlternativeTopic,false);
+ assert.equal(scriptRecovery({}, {code:'SCRIPT_CORRECTIONS_EXHAUSTED'},false),null);
+ assert.equal(scriptRecovery({}, {code:'SCRIPT_CORRECTION_PENDING'},false),'correct');
+});

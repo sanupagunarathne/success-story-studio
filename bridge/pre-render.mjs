@@ -5,6 +5,7 @@ export async function sourceFiles(directory){
  const files={};
  async function add(path){const stat=await lstat(path);if(stat.isSymbolicLink()||await realpath(path)!==path)throw failure('INVALID_PATH','Native source aliases are refused',409);if(stat.isDirectory()){for(const e of (await readdir(path)).sort())if(!e.startsWith('.'))await add(resolve(path,e));}else if(stat.isFile())files[relative(directory,path).split(sep).join('/')]=sha(await readFile(path));}
  for(const name of ['index.html','motion.js','DESIGN.md','script.txt','brief.json','assets','captions/transcript.json','captions/native-captions.json','review/expected-media.json','thumbnail'])await add(resolve(directory,name));
+ const grant=resolve(directory,'captions/owner-asr-spellings.json');if(await lstat(grant).catch(ex=>{if(ex.code==='ENOENT')return null;throw ex;}))await add(grant);
  return files;
 }
 export async function validateNativeSources(directory){

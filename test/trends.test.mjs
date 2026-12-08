@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {parseFeed,rankCandidate,duplicate,discoverTrends,relatedEvidence} from '../bridge/trends.mjs';import {admittedSource} from '../bridge/research.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {parseFeed,rankCandidate,duplicate,discoverTrends,relatedEvidence,editorialValue} from '../bridge/trends.mjs';import {admittedSource} from '../bridge/research.mjs';
 const now=Date.parse('2026-12-07T12:00:00Z'),feed={url:'https://blog.google/rss/',category:'technology',primary:true};
 const rss=(title='Engineers achieve robot breakthrough',url='https://blog.google/test-story')=>`<rss><channel><item><title><![CDATA[${title}]]></title><link>${url}</link><pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate><description>An engineering team overcame a design challenge and built a machine.</description></item></channel></rss>`;
 test('RSS and Atom require fresh valid dates and admitted HTTPS article hosts',()=>{assert.equal(parseFeed(rss(),feed,now).length,1);assert.equal(parseFeed(rss('Unsafe','https://127.0.0.1/private'),feed,now).length,0);assert.equal(parseFeed(rss().replace('2026','2020'),feed,now).length,0);assert.equal(parseFeed(rss().replace('06 Dec','09 Dec'),feed,now).length,0);assert.throws(()=>parseFeed('<!DOCTYPE x>'+rss(),feed,now));const atom='<feed><entry><title>Founder achieves milestone</title><link rel="alternate" href="https://blog.google/founder"/><updated>2026-12-06T12:00:00Z</updated></entry></feed>';assert.equal(parseFeed(atom,feed,now)[0].url,'https://blog.google/founder');});
@@ -10,3 +10,15 @@ test('unsupported feeds/evidence return a bounded fallback audit, never fabricat
 test('related sources require named-subject anchors, not generic model/building words',()=>{assert.equal(relatedEvidence({title:"See what builders are making with Gemini models"},{title:"Robots are making better models",summary:"New skills for builders"}),false);assert.equal(relatedEvidence({title:"Gemini models achieve a breakthrough"},{title:"Gemini models technical report",summary:"Evidence and limitations"}),true);});
 
 test('single named subjects/brands cannot evade duplicate checks with a different headline',()=>{assert.equal(duplicate({title:'Yaghi announces a new milestone',url:'https://news.mit.edu/new-story'},[{episodeId:'006-chemistry-yaghi'}]),true);assert.equal(duplicate({title:'Apple achieves another breakthrough',url:'https://www.apple.com/newsroom/new-story'},[{title:'Apple introduced an original product'}]),true);});
+
+test('substantive achievement beats fresher political ceremony and routine promotion',()=>{
+ const make=(title,summary,category='science')=>({title,summary,category,primary:true,publishedAt:new Date(now).toISOString()});
+ const research=make('Engineers achieve a breakthrough in energy storage','A research team overcame a design challenge and developed a new material.');
+ const ceremony=make('Trump given NBA championship ring by Knicks owner','A White House gift follows reports about the team visit.','sport');
+ const promo=make('Introducing our latest subscription offer','Buy the new plan at a discount.','technology');
+ const athlete=make('Runner overcomes injury to break a world record','The athlete explains how years of training developed her technique.','sport');
+ assert.equal(editorialValue(research).eligible,true);assert.equal(editorialValue(athlete).eligible,true);
+ assert.equal(editorialValue(ceremony).eligible,false);assert.equal(editorialValue(promo).eligible,false);
+ assert.ok(rankCandidate({...research,publishedAt:new Date(now-5*86400000).toISOString()},now).score>rankCandidate(ceremony,now).score);
+ assert.ok(rankCandidate(athlete,now).components.educationalValue>0);
+});

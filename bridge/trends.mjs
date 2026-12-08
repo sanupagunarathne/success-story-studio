@@ -39,11 +39,22 @@ export function relatedEvidence(candidate,other){
 }
 export function rankCandidate(c,now=Date.now(),performance=[]){
  const age=Math.max(0,(now-Date.parse(c.publishedAt))/86400000),text=c.title+' '+c.summary;
- const story=(text.match(/achiev|breakthrough|invent|discover|founder|entrepreneur|record|champion|overcom|recover|resilien|pioneer|innov|milestone|launch|historic|build|engineer|success/gi)||[]).length;
+ const editorial=editorialValue(c),story=(text.match(/challenge|setback|overcam|overcom|breakthrough|invent|discover|founder|entrepreneur|record|resilien|pioneer|innov|milestone|historic|solve|success/gi)||[]).length;
  const visuals=(text.match(/robot|machine|sport|race|factory|design|energy|medal|journey|build|discov|material|engineer/gi)||[]).length;
- const components={timeliness:Math.max(0,30-age*2),evidenceQuality:c.primary?15:10,storytellingPotential:Math.min(20,story*5),visualPotential:Math.min(10,visuals*3),originality:10,channelRelevance:story?10:0,audienceInterestProxy:Math.min(5,story*2)};
+ const components={timeliness:Math.max(0,15-age),evidenceQuality:c.primary?12:8,achievementValue:Math.min(24,editorial.achievement*6),educationalValue:Math.min(16,editorial.education*4),humanAgency:editorial.human?8:0,storytellingPotential:Math.min(16,story*4),visualPotential:Math.min(9,visuals*3),channelRelevance:editorial.focus?10:0,politicalPenalty:editorial.political?-70:0,lowValuePenalty:editorial.lowValue?-35:0};
  const history=performance.filter(p=>p.verified===true&&p.provenance==='official-api'&&p.metrics?.views>=1000&&(p.metrics?.averageViewDurationSeconds>=30||p.metrics?.likes!==null&&p.metrics?.likes/p.metrics.views>=.02)&&tokens(p.topic||'').some(t=>tokens(text).includes(t)));if(history.length)components.verifiedPerformance=5;
- return {...c,components,performanceEvidence:history.map(p=>({platform:p.platform,platformId:p.platformId,observedAt:p.observedAt})),score:Math.min(100,Object.values(components).reduce((s,n)=>s+n,0)),audienceMetrics:null,trendingStatus:'recent publisher coverage; popularity not independently measured'};
+ return {...c,editorial,components,performanceEvidence:history.map(p=>({platform:p.platform,platformId:p.platformId,observedAt:p.observedAt})),score:Math.max(0,Math.min(100,Object.values(components).reduce((s,n)=>s+n,0))),audienceMetrics:null,trendingStatus:'recent publisher coverage; popularity not independently measured'};
+}
+export function editorialValue(c){
+ const text=c.title+' '+(c.summary||'');
+ const count=pattern=>new Set((text.toLowerCase().match(pattern)||[])).size;
+ const achievement=count(/achiev\w*|breakthrough\w*|invent\w*|discover\w*|overcam\w*|overcom\w*|pioneer\w*|innovat\w*|milestone\w*|record\w*|champion\w*|medal\w*|entrepreneur\w*|founder\w*|solv\w*/g);
+ const education=count(/\bhow\b|\bwhy\b|design\w*|engineer\w*|research\w*|experiment\w*|scientist\w*|method\w*|develop\w*|learn\w*|solv\w*|technolog\w*|innovat\w*|material\w*|energy\w*|train\w*|resilien\w*|overcam\w*|overcom\w*/g);
+ const human=/\b(founder|entrepreneur|scientist|researcher|engineer|inventor|athlete|runner|swimmer|team|player|coach|student|pioneer)s?\b/i.test(text);
+ const political=/\b(trump|biden|white house|politician|political|election|parliament|senator|prime minister|campaign rally|presidential)\b/i.test(text);
+ const lowValue=/\b(gift|gifts|ceremonial|photo opportunity|rumou?r|gossip|merchandise|discount|sale|sponsorship)\b/i.test(text)||/\b(given|presented)\b/i.test(text)&&/\b(ring|jersey)\b/i.test(text);
+ const focus=['business','entrepreneurship','technology','ai','science','engineering','sport','personal-journeys'].includes(c.category)||human&&achievement>0;
+ return {achievement,education,human,political,lowValue,focus,eligible:focus&&achievement>0&&(education>0||human)&&!lowValue,assessment:'Editorial proxies only; no revenue or retention prediction'};
 }
 export function advertiserSuitable(c){
  // Editorial admission only; this is not platform monetization certification.
@@ -54,7 +65,8 @@ export async function discoverTrends(ledger,{now=Date.now(),feedList=feeds,load=
  await Promise.all(feedList.map(async feed=>{try{const {raw}=await load(feed.url);const items=parseFeed(raw,feed,now);audit.feeds.push({url:feed.url,items:items.length,status:'ok'});candidates.push(...items);}catch{audit.feeds.push({url:feed.url,status:'unavailable'});}}));
  let performance=[];try{const dir=resolve(projectRoot,'production/publishing/performance');for(const name of (await readdir(dir)).filter(n=>/^[a-f0-9]{64}-[0-9]+\.json$/.test(n)).sort().slice(-100)){try{performance.push(JSON.parse(await readFile(resolve(dir,name),'utf8')));}catch{}}}catch{}
  const unique=[...new Map(candidates.map(c=>[c.url,c])).values()];
- const ranked=unique.filter(c=>advertiserSuitable(c)&&!duplicate(c,ledger)).map(c=>rankCandidate(c,now,performance)).filter(c=>c.components.storytellingPotential>=5).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url));
+ const ranked=unique.filter(c=>advertiserSuitable(c)&&!duplicate(c,ledger)).map(c=>rankCandidate(c,now,performance)).filter(c=>c.editorial.eligible&&c.components.storytellingPotential>=4&&c.score>=45).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url));
+ audit.editorialRejections=unique.filter(c=>!duplicate(c,ledger)&&(!advertiserSuitable(c)||!editorialValue(c).eligible||rankCandidate(c,now,performance).score<45)).slice(0,30).map(c=>({url:c.url,title:c.title,editorial:editorialValue(c)}));
  audit.duplicatesExcluded=unique.filter(c=>duplicate(c,ledger)).length;audit.nonStoryCandidatesExcluded=unique.length-audit.duplicatesExcluded-ranked.length;audit.ranked=ranked.slice(0,12);const deadline=Date.now()+60000;
  for(const c of ranked.slice(0,6)){
   if(Date.now()>deadline)break;

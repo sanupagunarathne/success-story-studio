@@ -2,9 +2,10 @@
 
 Public brand: **BeyondOrdinary**. **Extraordinary stories. Real people.**
 The internal Success Story Studio repository and native architecture are retained.
-The authorized fresh Episode007 stopped before render at independent visual
-review; see [preserved result and exact blocker](docs/EPISODE007.md). No finished
-Episode007 video or approval form is claimed.
+Episode008 is rendered and independently verified, with branded thumbnail,
+metadata and a version-bound owner form in execution66. See
+[delivery, timings and recovery limits](docs/EPISODE008.md). Episode007 is deferred
+with all source and attempt receipts preserved. No video is approved or uploaded.
 See [current startup, daily recovery, private reviews and channel verification](docs/BEYONDORDINARY-LAUNCH.md). The three workflows are renamed in place and remain inactive; scheduling and publishing stay disabled. Owner creative approval is always separate.
 
 The checkpoints below describe earlier deliveries and retain their original context.

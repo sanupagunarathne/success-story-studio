@@ -3,10 +3,10 @@
 Public identity: **BeyondOrdinary** — **Extraordinary stories. Real people.**
 Internal repository, bridge identity, workflow IDs and architecture are preserved.
 
-The single authorized fresh Episode007 stopped before render at independent
-visual review. See [exact blocker, preserved artifacts and timings](EPISODE007.md).
-There is no finished Episode007 video or owner form; the recovered execution59
-form belongs to the previous Episode006 delivery.
+Latest owner-directed continuation: [Episode008](EPISODE008.md) is rendered,
+verified and waiting at version-bound owner review66. Episode007 is deferred with
+all artifacts/receipts preserved. Its [earlier blocker](EPISODE007.md) remains
+historical evidence. Execution59 belongs to the previous Episode006 delivery.
 
 The three production workflows are renamed in place:
 

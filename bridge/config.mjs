@@ -27,6 +27,7 @@ export function loadConfig(env = process.env) {
     automationEnabled: env.SSS_MICROVM_ENABLED === '1',
     publishingEnabled: env.SSS_PUBLISHING_ENABLED === '1',
     dailyEnabled: env.SSS_DAILY_ENABLED === '1',
+    allowAlternativeTopic: env.SSS_ALLOW_ALTERNATIVE_TOPIC === '1',
     ownerFormOrigin: env.SSS_OWNER_FORM_ORIGIN || 'http://localhost:5678',
     discoveryYear: integer(env.SSS_DISCOVERY_YEAR, new Date().getUTCFullYear()-1, 1901, 2100, 'SSS_DISCOVERY_YEAR'),
     quotaWaitSeconds: integer(env.SSS_QUOTA_WAIT_SECONDS, 3600, 0, 3600, 'SSS_QUOTA_WAIT_SECONDS'),

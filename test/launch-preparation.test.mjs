@@ -2,7 +2,13 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import {o
 import {createBridge} from '../bridge/server.mjs';import {loadConfig} from '../bridge/config.mjs';import {advertiserSuitable} from '../bridge/trends.mjs';import {metadataFor} from '../bridge/platform-metadata.mjs';
 import {thumbnailRecovery} from '../bridge/automation.mjs';
 import {runProcess} from '../bridge/process.mjs';
-import {visualReviewInputs} from '../bridge/episode.mjs';
+import {visualReviewInputs,matchesReviewedVisuals} from '../bridge/episode.mjs';
+test('caption-only recovery reuses a passed visual review only for unchanged underlying artwork',()=>{
+ const reviewed=visualReviewInputs('<style>.hero{color:white}</style><div>Ten samples</div>','<div>Original cover</div>','main.to("#hero",{x:1});','Original design');
+ const current={...reviewed,mainMarkup:reviewed.mainMarkup.replace('</style>','/* SSS_CAPTION_STYLE_START */trusted caption CSS/* SSS_CAPTION_STYLE_END */\n</style>')+'<!-- SSS_CAPTIONS_START -->trusted clips<!-- SSS_CAPTIONS_END -->',motionSource:reviewed.motionSource+'\n/* SSS_CAPTION_MOTION_START */trusted caption motion/* SSS_CAPTION_MOTION_END */'};
+ assert.equal(matchesReviewedVisuals(current,reviewed),true);
+ for(const changed of [{mainMarkup:current.mainMarkup.replace('Ten samples','Twenty samples')},{motionSource:current.motionSource.replace('x:1','x:2')},{thumbnailMarkup:'New cover'},{design:'New design'}])assert.equal(matchesReviewedVisuals({...current,...changed},reviewed),false);
+});
 test('future visual critic packets retain original artwork/layout instead of discarding review context',()=>{
  const main='<style>.court{left:120px}</style><svg><path id="shot-path" d="M1 2L3 4"/><text>Conceptual court</text></svg>',thumbnail='<svg><text>Conceptual gift</text><path d="M5 6"/></svg>';
  const p=visualReviewInputs(main,thumbnail,'main.to("#shot-path", {opacity:1});','Original black stickmen');

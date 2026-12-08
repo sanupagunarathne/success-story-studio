@@ -13,12 +13,19 @@ import {reviewArtifacts} from './review-files.mjs';
 import {platforms,metadataFor} from './platform-metadata.mjs';
 import {randomUUID} from 'node:crypto';
 import {admitNative,requirePreRender} from './pre-render.mjs';
+import {validateCaptions} from './captions.mjs';
 import { microvmStage } from './microvm.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
 export function visualReviewInputs(mainMarkup,thumbnailMarkup,motionSource,design){
  if([mainMarkup,thumbnailMarkup,motionSource,design].some(value=>typeof value!=='string'||Buffer.byteLength(value)>262144))throw failure('VISUAL_PACKET_TOO_LARGE','Full visual context exceeds the bounded critic packet',409);
  const text=html=>html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ');
  return {mainText:text(mainMarkup),thumbnailText:text(thumbnailMarkup),mainMarkup,thumbnailMarkup,motionSource,design};
+}
+export function matchesReviewedVisuals(current,reviewed){
+ const clean=text=>text.replaceAll('\r\n','\n').split('\n').filter(line=>line.trim()).join('\n');
+ const main=current.mainMarkup.replace(/<!-- SSS_CAPTIONS_START -->[\s\S]*?<!-- SSS_CAPTIONS_END -->\s*/g,'').replace(/\/\* SSS_CAPTION_STYLE_START \*\/[\s\S]*?\/\* SSS_CAPTION_STYLE_END \*\/\n?/g,'');
+ const motion=current.motionSource.replace(/\/\* SSS_CAPTION_MOTION_START \*\/[\s\S]*?\/\* SSS_CAPTION_MOTION_END \*\//g,'');
+ return clean(main)===clean(reviewed.mainMarkup)&&clean(motion)===clean(reviewed.motionSource)&&current.thumbnailMarkup===reviewed.thumbnailMarkup&&current.design===reviewed.design;
 }
 export function episodeId(body) {
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==1||typeof body.episodeId!=='string'||!/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.episodeId)||body.episodeId.length>80)throw failure('INVALID_REQUEST','Supply only a local episodeId in NNN-topic form');
@@ -54,6 +61,12 @@ export async function episodeStage(stage,body,config) {
   for(const name of ['barlow.woff2','OFL-Barlow.txt','gsap.min.js'])await copyFile(resolve(projectRoot,name==='barlow.woff2'?'assets/fonts/barlow-condensed-900.woff2':name==='OFL-Barlow.txt'?'assets/fonts/OFL-Barlow.txt':'assets/vendor/gsap.min.js'),resolve(directory,'assets',name));
   const skills=config.skillsRoot;
   for(const [source,name]of [['hyperframes/SKILL.md','hyperframes.md'],['hyperframes/house-style.md','house-style.md'],['gsap/SKILL.md','gsap.md']])await copyFile(resolve(skills,source),resolve(directory,'skills',name));
+  // A small source-derived reference avoids repeatedly reading broad API examples.
+  const nativeSkill=await readFile(resolve(skills,'hyperframes/SKILL.md'),'utf8');
+  const sections=['## Timeline Contract','## Rules (Non-Negotiable)'];
+  let reference='Source: installed HyperFrames skill. Full references remain local. Follow composition-instructions.md for the episode contract.\n';
+  for(const heading of sections){const start=nativeSkill.indexOf(heading);if(start<0)throw failure('SKILL_INTEGRITY','Required installed native guidance is missing',409);const end=nativeSkill.indexOf('\n## ',start+heading.length);reference+='\n'+nativeSkill.slice(start,end<0?undefined:end);}
+  await writeFile(resolve(directory,'skills/composition-reference.md'),reference);
   return {episodeId:id,status:'initialized',manualCreativeWork:false};
  }
  const id=episodeId(body);
@@ -119,7 +132,7 @@ export async function episodeStage(stage,body,config) {
    const native=await runProcess(process.execPath,[config.cli,'transcribe',file('assets/narration.wav'),'--engine','whisper','--model','tiny.en','--language','en','--no-runtime-install','--dir',file('captions'),'--timeout',String(config.transcribeTimeoutMs),'--json'],{onSpawn:config.onSpawn,env:timingEnv,cwd:directory,timeoutMs:config.transcribeTimeoutMs+30000,captureFailureOutput:true});
    await writeFile(file('review/transcribe-native.log'),native.stdout+'\n'+native.stderr);
    const transcript=await json('captions/transcript.json');if(!Array.isArray(transcript)||transcript.length<80||transcript.some(w=>!Number.isFinite(w.start)||w.end<w.start))throw failure('INVALID_TIMING','Native word timestamps require inspection',409);
-   result={status:'completed',words:transcript.length,method:'native Whisper tiny.en',audioSha256:sha(await readFile(file('assets/narration.wav'))),transcriptSha256:sha(await readFile(file('captions/transcript.json'))),captionReview:'Isolated composition agent checks text against script without changing measured spans'};
+   result={status:'completed',words:transcript.length,method:'native Whisper tiny.en',audioSha256:sha(await readFile(file('assets/narration.wav'))),transcriptSha256:sha(await readFile(file('captions/transcript.json'))),captionReview:'Controller aligns exact approved display words against raw measured spans before render'};
   }else if(stage==='composition'){
    if(await stat(file('review/approved-inputs.json')).catch(()=>null)){await approvedInputs();await requirePreRender(directory);return {episodeId:id,stage,status:'completed',cached:true};}
    const job=await json('review/narration-job.json'),duration=Math.ceil((job.durationSeconds+1.2)*30)/30;
@@ -131,7 +144,11 @@ export async function episodeStage(stage,body,config) {
    if(!reusable)await microvmStage('composition',id,config);
    const visualHTML=await readFile(file('index.html'),'utf8'),thumbnailHTML=await readFile(file('thumbnail/index.html'),'utf8'),motionSource=await readFile(file('motion.js'),'utf8');
    const visualInputs=visualReviewInputs(visualHTML,thumbnailHTML,motionSource,await readFile(file('DESIGN.md'),'utf8'));
-   await save('review/visual-claims.json',{...visualInputs,inputHash:sha(JSON.stringify(visualInputs))});
+   if(await stat(file('captions/native-captions.json')).catch(()=>null)){
+    await validateCaptions(directory);
+    const packet=await json('review/visual-claims.json'),{inputHash,...reviewed}=packet;
+    if(sha(JSON.stringify(reviewed))!==inputHash||!matchesReviewedVisuals(visualInputs,reviewed))throw failure('VISUAL_REVIEW_STALE','Underlying artwork changed after visual review; no cached approval can be reused',409);
+   }else await save('review/visual-claims.json',{...visualInputs,inputHash:sha(JSON.stringify(visualInputs))});
    await microvmStage('visual-review',id,config);
    result=await admitNative(directory,id,config);
   }else if(stage==='render'){

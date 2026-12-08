@@ -1,8 +1,22 @@
 """Verify timeout recovery never turns quota/auth failure into creative fallback."""
-import importlib.util,json,pathlib,tempfile,unittest
+import importlib.util,json,pathlib,tempfile,unittest,tarfile
 from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('microvm',pathlib.Path(__file__).parents[1]/'bridge/microvm.py')
 worker=importlib.util.module_from_spec(spec);spec.loader.exec_module(worker)
+class CompositionContext(unittest.TestCase):
+ def test_raw_asr_is_reserved_for_validation_not_composer_context(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   root=pathlib.Path(tmp);ep=root/'episode';state=root/'state';state.mkdir();ep.mkdir()
+   for name in ['brief.json','script.txt','review/expected-media.json','captions/transcript.json','index.html','motion.js']:
+    p=ep/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('{}')
+   with patch.object(worker,'STATE',state),patch.object(worker,'execute'),patch.object(worker,'guest'):
+    worker.upload(ep,'/isolated','composition')
+    with tarfile.open(state/'episode-input.tar')as archive:names=archive.getnames()
+    self.assertIn('script.txt',names);self.assertIn('review/expected-media.json',names);self.assertNotIn('captions/transcript.json',names)
+    worker.upload(ep,'/isolated','native-validation')
+    with tarfile.open(state/'episode-input.tar')as archive:names=archive.getnames()
+    self.assertIn('captions/transcript.json',names);self.assertIn('index.html',names);self.assertIn('motion.js',names)
+
 class CompositionRecovery(unittest.TestCase):
  def run_case(self,agent_errors,native_results):
   with tempfile.TemporaryDirectory()as tmp:

@@ -1,5 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,writeFile,readFile,rm,realpath} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join,relative,isAbsolute,basename} from 'node:path';
-import {installCaptions,validateCaptions,alignCaptionWords} from '../bridge/captions.mjs';import {validateNativeSources,requirePreRender} from '../bridge/pre-render.mjs';import {requireReviewVersion} from '../bridge/automation.mjs';
+import {installCaptions,validateCaptions,alignCaptionWords,makeCaptionCues,captionLineWidth} from '../bridge/captions.mjs';import {validateNativeSources,requirePreRender} from '../bridge/pre-render.mjs';import {requireReviewVersion} from '../bridge/automation.mjs';
+import {sha} from '../bridge/common.mjs';
 const csp="default-src 'none'; connect-src 'none'; font-src 'self' data:; img-src 'self' data:";
 async function fixture(t){
  const dir=await realpath(await mkdtemp(join(tmpdir(),'sss-caption-test-')));t.after(async()=>{const root=await realpath(tmpdir()),target=await realpath(dir),rel=relative(root,target);assert.ok(rel&&!isAbsolute(rel)&&!rel.startsWith('..')&&basename(target).startsWith('sss-caption-test-'));await rm(target,{recursive:true,force:true});});
@@ -14,9 +15,35 @@ test('native captions cover approved narration with original timing and idempote
  const {dir,words}=await fixture(t);const before=await readFile(join(dir,'captions/transcript.json'),'utf8');const report=await installCaptions(dir);assert.deepEqual(report.words.map(({start,end})=>({start,end})),words.map(({start,end})=>({start,end})));assert.equal((await validateCaptions(dir)).words,words.length);
  await installCaptions(dir);assert.equal((await readFile(join(dir,'index.html'),'utf8')).match(/data-sss-caption=/g).length,report.cues.length);assert.equal(await readFile(join(dir,'captions/transcript.json'),'utf8'),before);assert.equal((await validateNativeSources(dir)).ok,true);
 });
+test('owner spelling grants bind episode, source, script, audio, raw ASR and the final source manifest',async t=>{
+ const {dir}=await fixture(t),script='The scientist Veeramachaneni made a careful decision about the next samples.',raw=script.replace('Veeramachaneni','Viramatchaini').split(' ').map((text,i)=>({text,start:i*.5,end:(i+1)*.5}));
+ await mkdir(join(dir,'research'));const sources='[{"text":"Kalyan Veeramachaneni"}]';await writeFile(join(dir,'research/sources.json'),sources);await writeFile(join(dir,'script.txt'),script);await writeFile(join(dir,'captions/transcript.json'),JSON.stringify(raw));
+ const grant={episodeId:basename(dir),scope:'caption-spelling-only',approvedBy:'owner',videoApproval:false,confirmedAt:'2026-12-08T00:00:00Z',scriptSha256:sha(script),transcriptSha256:sha(JSON.stringify(raw)),audioSha256:sha(await readFile(join(dir,'assets/narration.wav'))),sourcesSha256:sha(sources),spellings:[{scriptIndex:2,sourceIndex:2,approvedText:'Veeramachaneni',observedText:'Viramatchaini',start:1,end:1.5}]};
+ const file=join(dir,'captions/owner-asr-spellings.json');await writeFile(file,JSON.stringify(grant));
+ const report=await installCaptions(dir);assert.equal(report.words[2].alignment,'owner-reviewed-name-asr');assert.equal(report.ownerSpellingAuthorization.videoApproval,false);assert.equal((await validateCaptions(dir)).words,raw.length);assert.ok((await validateNativeSources(dir)).files['captions/owner-asr-spellings.json']);assert.equal(await readFile(join(dir,'captions/transcript.json'),'utf8'),JSON.stringify(raw));
+ for(const changed of [{episodeId:'another-episode'},{audioSha256:'0'.repeat(64)},{sourcesSha256:'0'.repeat(64)},{scriptSha256:'0'.repeat(64)},{transcriptSha256:'0'.repeat(64)},{videoApproval:true}]){await writeFile(file,JSON.stringify({...grant,...changed}));await assert.rejects(validateCaptions(dir),{code:'CAPTION_AUTHORIZATION'});}
+ await writeFile(file,JSON.stringify({...grant,confirmedAt:'2026-12-08T00:00:01Z'}));await assert.rejects(validateCaptions(dir),{code:'CAPTION_AUTHORIZATION'});
+});
 test('missing or altered caption timing/text fails before a render',async t=>{
  const {dir}=await fixture(t);await assert.rejects(validateCaptions(dir),{code:'CAPTIONS_MISSING'});await installCaptions(dir);
  let html=await readFile(join(dir,'index.html'),'utf8');await writeFile(join(dir,'index.html'),html.replace('data-start="0"','data-start="0.4"'));await assert.rejects(validateCaptions(dir),{code:'CAPTION_VISIBILITY'});
+});
+test('caption-safe story annotations are not mistaken for an unmanaged narration overlay',async t=>{
+ const {dir}=await fixture(t),path=join(dir,'index.html'),original=await readFile(path,'utf8');
+ await writeFile(path,original.replace('</div>','<p class="caption-safe">An evidenced story annotation.</p></div>'));
+ await installCaptions(dir);assert.ok((await validateCaptions(dir)).ok);
+ for(const className of ['caption','caption-overlay','caption-safe caption','caption-safe-shadow']){await writeFile(path,original.replace('</div>',`<p class="${className}">Unmanaged overlay</p></div>`));await assert.rejects(installCaptions(dir),{code:'CAPTION_REVIEW_REQUIRED'});}
+});
+test('wide glyphs fit the fixed caption box while legacy line grouping remains explicit',()=>{
+ const words='disagreed, the company had to call them back. Could the answers from one round help decide the next samples?'.split(' ').map((text,i)=>({text,start:i*.5,end:(i+1)*.5}));
+ const cues=makeCaptionCues(words,12);assert.ok(cues.every(c=>c.lines.length<=2&&c.lines.every(line=>captionLineWidth(line)<=568)));assert.ok(cues.every(c=>c.end-c.start>=1.5&&c.text.length/(c.end-c.start)<=26));
+ assert.ok(makeCaptionCues(words,12,{pixelAware:false}).some(c=>c.lines.some(line=>captionLineWidth(line)>568)));
+});
+test('extra text, CSS or motion cannot be hidden inside controller-owned caption markers',async t=>{
+ const {dir}=await fixture(t);await installCaptions(dir);const h=join(dir,'index.html'),m=join(dir,'motion.js'),html=await readFile(h,'utf8'),motion=await readFile(m,'utf8');
+ await writeFile(h,html.replace('<!-- SSS_CAPTIONS_END -->','<p>Unreviewed fact</p><!-- SSS_CAPTIONS_END -->'));await assert.rejects(validateCaptions(dir),{code:'CAPTION_CONTENT_CHANGED'});
+ await writeFile(h,html.replace('/* SSS_CAPTION_STYLE_END */','.hidden-claim{color:red}/* SSS_CAPTION_STYLE_END */'));await assert.rejects(validateCaptions(dir),{code:'CAPTION_CONTENT_CHANGED'});
+ await writeFile(h,html);await writeFile(m,motion.replace('/* SSS_CAPTION_MOTION_END */','main.set("#claim",{opacity:1});/* SSS_CAPTION_MOTION_END */'));await assert.rejects(validateCaptions(dir),{code:'CAPTION_CONTENT_CHANGED'});
 });
 test('missing assets, timeline loading and thumbnail are mandatory source checks',async t=>{
  const {dir}=await fixture(t);await installCaptions(dir);await rm(join(dir,'assets/subject.svg'));await assert.rejects(validateNativeSources(dir),{code:'NATIVE_ASSET_MISSING'});await writeFile(join(dir,'assets/subject.svg'),'<svg/>');

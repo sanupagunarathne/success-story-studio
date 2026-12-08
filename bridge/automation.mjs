@@ -26,12 +26,12 @@ export function retryPlan(error,job,config,now=Date.now()){
  const stage=stages[job.index];if(recoverable(error)&&(job.attempts[stage]||0)<2)return {status:'waiting',retryAt:new Date(now+15000*((job.attempts[stage]||0)+1)).toISOString(),attempts:{...job.attempts,[stage]:(job.attempts[stage]||0)+1}};
  return null;
 }
-export function scriptRecovery(job,error){
+export function scriptRecovery(job,error,allowAlternative=true){
  if(error.code==='SCRIPT_CORRECTION_PENDING')return 'correct';
- if(error.code==='SCRIPT_CORRECTIONS_EXHAUSTED'&&!job.alternativeUsed)return 'alternative';
+ if(error.code==='SCRIPT_CORRECTIONS_EXHAUSTED'&&!job.alternativeUsed&&allowAlternative)return 'alternative';
  return null;
 }
-export function captionRecovery(job,resumeOnly){return resumeOnly===true&&job?.status==='failed'&&job.index===5&&['CAPTION_ALIGNMENT','CAPTION_READABILITY'].includes(job.error?.code);}
+export function captionRecovery(job,resumeOnly){return resumeOnly===true&&job?.status==='failed'&&job.index===5&&(['CAPTION_ALIGNMENT','CAPTION_READABILITY','CAPTION_REVIEW_REQUIRED'].includes(job.error?.code)||job.error?.code==='MICROVM_STAGE_FAILED'&&/CAPTION_BROWSER_READABILITY/.test(job.error?.message||''));}
 export function thumbnailRecovery(job,resumeOnly,attempts,nativeCheck){
  return resumeOnly===true&&job?.status==='failed'&&job.index===5&&job.error?.code==='ENOENT'&&/thumbnail[\\/]index\.html/.test(job.error?.message||'')&&attempts?.length===1&&nativeCheck?.ok===true;
 }
@@ -139,7 +139,7 @@ async function step(body,config){
   }
  }catch(error){
   delete job.inFlight;job.error={code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,700),stage};
-  const scriptAction=stage==='script'?scriptRecovery(job,error):null;
+  const scriptAction=stage==='script'?scriptRecovery(job,error,config.allowAlternativeTopic===true):null;
   if(scriptAction){
    job.correctionCounts={...job.correctionCounts,[job.episodeId]:error.correctionAttemptsUsed||0};
    job.history.push({stage:'script_factual_correction',at:new Date().toISOString(),seconds:(Date.now()-began)/1000,status:error.code,correctionsUsed:error.correctionAttemptsUsed||0});
