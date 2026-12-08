@@ -1,3 +1,9 @@
+# Current connection checkpoint
+
+The owner connected **BeyondOrdinary YouTube** to publishing/performance nodes and confirmed OAuth Audience is **In production**. A read-only official API request verified channel **UC9qLDryTv9ue1bNQ5Fkxn1A**, **@beyondordinaryframe**, on2026-12-08. See [current verification and scope limits](BEYONDORDINARY-LAUNCH.md#youtube-verification-and-oauth). No upload occurred; all workflows and publishing remain disabled. Instagram/Facebook/TikTok retain manual packages only.
+
+The setup instructions below are retained; their introductory unconnected-YouTube status predates this checkpoint.
+
 # Account connection and controlled publishing
 
 No platform accounts are connected. Nothing has been uploaded. The owner requested preparation for all four platforms; this is not authorization to upload an existing episode. Existing creative waits47/52/56/57/59 remain separate and preserved.

@@ -13,7 +13,7 @@ class CompositionRecovery(unittest.TestCase):
     (ep/'review/agent-composition-attempts.json').write_text(json.dumps(history))
     error=agent_errors[len(calls)-1]
     if error:raise error
-   with patch.object(worker,'upload'),patch.object(worker,'ai',side_effect=agent)as author,patch.object(worker,'native',side_effect=native_results)as native,patch.object(worker,'composition_files'):
+   with patch.object(worker,'upload'),patch.object(worker,'ai',side_effect=agent)as author,patch.object(worker,'validate_composition',side_effect=native_results)as native,patch.object(worker,'composition_files'):
     try:result=worker.stage('composition',ep,'/isolated')
     except Exception as error:result=error
     return result,author.call_count,native.call_count,calls
@@ -28,6 +28,13 @@ class CompositionRecovery(unittest.TestCase):
  def test_quota_failure_stops_before_native_execution(self):
   result,authors,checks,limits=self.run_case([RuntimeError('ORDINARY_ALLOWANCE_REQUIRED_NO_PAID_FALLBACK')],[])
   self.assertIsInstance(result,RuntimeError);self.assertEqual((authors,checks),(1,0))
+ def test_missing_thumbnail_uses_only_the_remaining_standard_correction(self):
+  result,authors,checks,limits=self.run_case([self.timeout(),None],[RuntimeError('thumbnail missing'),'{"ok":true}'])
+  self.assertEqual(result['status'],'completed');self.assertEqual((authors,checks,limits),(2,2,[300,180]))
+ def test_native_completeness_checks_main_and_dedicated_thumbnail(self):
+  with patch.object(worker,'native',side_effect=['{"ok":true}',RuntimeError('thumbnail missing')])as native:
+   with self.assertRaisesRegex(RuntimeError,'thumbnail missing'):worker.validate_composition('/isolated')
+   self.assertEqual(native.call_count,2);self.assertEqual(native.call_args.kwargs['cwd'],'/isolated/thumbnail')
 
 
 class ScriptCorrectionRecovery(unittest.TestCase):

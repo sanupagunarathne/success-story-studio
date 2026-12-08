@@ -2,18 +2,13 @@
 import {readFile,writeFile,mkdir,realpath,copyFile,stat,open,appendFile} from 'node:fs/promises';import {resolve} from 'node:path';import {randomUUID} from 'node:crypto';
 import {reviewArtifacts} from './review-files.mjs';
 import {episodeId} from './episode.mjs';import {projectRoot} from './config.mjs';import {failure,sha} from './common.mjs';
-export const platforms=['youtube','instagram','facebook','tiktok'];
+import {platforms,metadataFor} from './platform-metadata.mjs';
+export {platforms,metadataFor};
 const metrics=['views','likes','comments','shares','watchTimeSeconds','averageViewDurationSeconds','completionRate','audienceRetention','followerGrowth','revenue'];
 const json=async p=>JSON.parse(await readFile(p,'utf8'));const save=async(p,v)=>writeFile(p,JSON.stringify(v,null,2));
 function fields(body,allowed){if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!allowed.includes(k)))throw failure('INVALID_REQUEST','Unexpected publication fields',400);}
 function target(b){if(!platforms.includes(b.platform)||typeof b.destination!=='string'||!/^[A-Za-z0-9_-]{3,120}$/.test(b.destination))throw failure('INVALID_DESTINATION','Explicit platform and public account/channel ID required',400);if(!['private','unlisted','public'].includes(b.visibility))throw failure('INVALID_VISIBILITY','Choose explicit visibility',400);if(b.publishAt!==null&&b.publishAt!==undefined&&(!Number.isFinite(Date.parse(b.publishAt))||Date.parse(b.publishAt)<Date.now()+600000))throw failure('INVALID_SCHEDULE','Schedule must be a future ISO time at least ten minutes away',400);if(b.publishAt&&b.visibility!=='public')throw failure('INVALID_SCHEDULE','Scheduled publication requires explicit public visibility',400);}
-export function metadataFor(platform,p){
- if(!platforms.includes(platform)||typeof p.title!=='string'||typeof p.description!=='string')throw failure('INVALID_METADATA','Verified title and description required',409);
- const limits={youtube:[100,5000],instagram:[150,2200],facebook:[255,5000],tiktok:[150,2200]},[titleMax,descriptionMax]=limits[platform],hashtags=['#SuccessStoryStudio','#SuccessStory',...(platform==='youtube'?['#Shorts']:[])];
- // Never truncate an approved factual sentence to satisfy a platform limit.
- const description=p.description+'\n\n'+hashtags.join(' ');if(p.title.length>titleMax||description.length>descriptionMax)throw failure('METADATA_REVIEW_REQUIRED','Platform limits require an owner-reviewed metadata edit',409);
- return {platform,title:p.title,description,hashtags,language:'en',syntheticDisclosure:true,sourceURLs:p.sources||[],coverSupport:platform==='youtube'?'Shorts cover selection may require the YouTube app':'Confirm cover support during account connection',visibilityDefault:'private'};
-}
+
 async function notice(root,type,result){const item={at:new Date().toISOString(),type,episodeId:result.episodeId,platform:result.platform,status:result.status,url:result.url||null};await appendFile(resolve(root,'notifications.jsonl'),JSON.stringify(item)+'\n');await save(resolve(root,'latest-notification.json'),item);}
 async function store(config){const root=resolve(config.publicationRoot||resolve(projectRoot,'production/publishing'));await mkdir(root,{recursive:true});if(await realpath(root)!==root)throw failure('INVALID_PATH','Publication directory alias refused',409);for(const name of ['packages','grants','uploads','performance']){const p=resolve(root,name);await mkdir(p,{recursive:true});if(await realpath(p)!==p)throw failure('INVALID_PATH','Publication storage aliases refused',409);}return root;}
 async function episode(config,id){episodeId({episodeId:id});const root=resolve(config.episodesRoot||resolve(projectRoot,'production/episodes')),dir=resolve(root,id);if(await realpath(root)!==root||await realpath(dir)!==dir)throw failure('INVALID_PATH','Episode aliases refused',409);return dir;}

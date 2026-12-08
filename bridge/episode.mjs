@@ -10,10 +10,16 @@ import { checkDependencies,ttsReady } from './dependencies.mjs';
 import { transcriptionReady } from './whisper.mjs';
 import { researchEpisode,validateNarration,admittedSource } from './research.mjs';
 import {reviewArtifacts} from './review-files.mjs';
+import {platforms,metadataFor} from './platform-metadata.mjs';
 import {randomUUID} from 'node:crypto';
 import {admitNative,requirePreRender} from './pre-render.mjs';
 import { microvmStage } from './microvm.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
+export function visualReviewInputs(mainMarkup,thumbnailMarkup,motionSource,design){
+ if([mainMarkup,thumbnailMarkup,motionSource,design].some(value=>typeof value!=='string'||Buffer.byteLength(value)>262144))throw failure('VISUAL_PACKET_TOO_LARGE','Full visual context exceeds the bounded critic packet',409);
+ const text=html=>html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ');
+ return {mainText:text(mainMarkup),thumbnailText:text(thumbnailMarkup),mainMarkup,thumbnailMarkup,motionSource,design};
+}
 export function episodeId(body) {
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==1||typeof body.episodeId!=='string'||!/^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.episodeId)||body.episodeId.length>80)throw failure('INVALID_REQUEST','Supply only a local episodeId in NNN-topic form');
  return body.episodeId;
@@ -110,7 +116,7 @@ export async function episodeStage(stage,body,config) {
    if(!await transcriptionReady(config))throw failure('DEPENDENCY_UNAVAILABLE','Existing pinned Whisper runtime/model required',503);
    if(await stat(file('captions/transcript.json')).catch(()=>null)){const receipt=await json('review/timing-receipt.json');if(receipt.audioSha256!==sha(await readFile(file('assets/narration.wav')))||receipt.transcriptSha256!==sha(await readFile(file('captions/transcript.json'))))throw failure('INPUT_CHANGED','Timing inputs changed',409);return {...receipt,cached:true};}
    const timingEnv={...env,HYPERFRAMES_CACHE_DIR:config.timingCache,HYPERFRAMES_WHISPER_PATH:config.whisper};
-   const native=await runProcess(process.execPath,[config.cli,'transcribe',file('assets/narration.wav'),'--engine','whisper','--model','tiny.en','--language','en','--no-runtime-install','--dir',file('captions'),'--timeout',String(config.transcribeTimeoutMs),'--json'],{env:timingEnv,cwd:directory,timeoutMs:config.transcribeTimeoutMs+30000,captureFailureOutput:true});
+   const native=await runProcess(process.execPath,[config.cli,'transcribe',file('assets/narration.wav'),'--engine','whisper','--model','tiny.en','--language','en','--no-runtime-install','--dir',file('captions'),'--timeout',String(config.transcribeTimeoutMs),'--json'],{onSpawn:config.onSpawn,env:timingEnv,cwd:directory,timeoutMs:config.transcribeTimeoutMs+30000,captureFailureOutput:true});
    await writeFile(file('review/transcribe-native.log'),native.stdout+'\n'+native.stderr);
    const transcript=await json('captions/transcript.json');if(!Array.isArray(transcript)||transcript.length<80||transcript.some(w=>!Number.isFinite(w.start)||w.end<w.start))throw failure('INVALID_TIMING','Native word timestamps require inspection',409);
    result={status:'completed',words:transcript.length,method:'native Whisper tiny.en',audioSha256:sha(await readFile(file('assets/narration.wav'))),transcriptSha256:sha(await readFile(file('captions/transcript.json'))),captionReview:'Isolated composition agent checks text against script without changing measured spans'};
@@ -118,13 +124,13 @@ export async function episodeStage(stage,body,config) {
    if(await stat(file('review/approved-inputs.json')).catch(()=>null)){await approvedInputs();await requirePreRender(directory);return {episodeId:id,stage,status:'completed',cached:true};}
    const job=await json('review/narration-job.json'),duration=Math.ceil((job.durationSeconds+1.2)*30)/30;
    await save('review/expected-media.json',{width:1080,height:1920,fps:30,frameCount:Math.round(duration*30),duration});
-   if(!await stat(file('assets/music.wav')).catch(()=>null))await runProcess(config.ffmpeg,['-y','-i',config.productionMusic,'-t',String(duration),'-af',`afade=t=out:st=${duration-3}:d=3`,file('assets/music.wav')],{env,timeoutMs:30000});
+   if(!await stat(file('assets/music.wav')).catch(()=>null))await runProcess(config.ffmpeg,['-y','-i',config.productionMusic,'-t',String(duration),'-af',`afade=t=out:st=${duration-3}:d=3`,file('assets/music.wav')],{onSpawn:config.onSpawn,env,timeoutMs:30000});
    await writeFile(file('composition-instructions.md'),await readFile(resolve(projectRoot,'docs/NATIVE-AGENT.md'),'utf8'));
    const saved=await json('review/native-check.json').catch(()=>null);
    const reusable=saved?.ok&&await stat(file('index.html')).catch(()=>null)&&await stat(file('motion.js')).catch(()=>null)&&await stat(file('thumbnail/index.html')).catch(()=>null);
    if(!reusable)await microvmStage('composition',id,config);
    const visualHTML=await readFile(file('index.html'),'utf8'),thumbnailHTML=await readFile(file('thumbnail/index.html'),'utf8'),motionSource=await readFile(file('motion.js'),'utf8');
-   const visualInputs={mainText:visualHTML.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' '),thumbnailText:thumbnailHTML.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' '),motionSource};
+   const visualInputs=visualReviewInputs(visualHTML,thumbnailHTML,motionSource,await readFile(file('DESIGN.md'),'utf8'));
    await save('review/visual-claims.json',{...visualInputs,inputHash:sha(JSON.stringify(visualInputs))});
    await microvmStage('visual-review',id,config);
    result=await admitNative(directory,id,config);
@@ -140,13 +146,17 @@ export async function episodeStage(stage,body,config) {
    const approved=await approvedInputs(),verified=await json('review/media-verification.json');
    if(!verified.technicalPassed||sha(await readFile(file('episode.mp4')))!==verified.outputSha256)throw failure('NOT_VERIFIED','Current rendered video requires technical verification',409);
    await microvmStage('thumbnail',id,config);
-   await runProcess(config.ffmpeg,['-y','-i',file('thumbnail.png'),'-frames:v','1','-q:v','2',file('thumbnail.jpg')],{env,timeoutMs:30000});
-   const brief=await json('brief.json');await save('publication.json',{title:brief.title||brief.topic,description:brief.description||brief.topic,sources:(await json('research/sources.json')).map(s=>s.url),publicationApproved:false});
+   await runProcess(config.ffmpeg,['-y','-i',file('thumbnail.png'),'-frames:v','1','-q:v','2',file('thumbnail.jpg')],{onSpawn:config.onSpawn,env,timeoutMs:30000});
+   const brief=await json('brief.json');
+   const publication={brand:'BeyondOrdinary',tagline:'Extraordinary stories. Real people.',title:brief.title||brief.topic,description:brief.description||brief.topic,sources:(await json('research/sources.json')).map(s=>s.url),publicationApproved:false};
+   publication.platforms=Object.fromEntries(platforms.map(platform=>[platform,metadataFor(platform,publication)]));await save('publication.json',publication);
+   await copyFile(resolve(projectRoot,'docs/MEDIA-PROVENANCE.md'),file('research/ASSET-LICENSES.md'));
+   await save('research/asset-provenance.json',{brand:'BeyondOrdinary',artwork:'Agent-authored original conceptual SVG/CSS; owner originality review pending',sourceImageryReused:false,licensePolicySha256:sha(await readFile(file('research/ASSET-LICENSES.md'))),inputs:approved.files,rightsCleared:false});
    const artifacts=await reviewArtifacts(directory);
    let binding=await json('review/review-binding.json').catch(()=>null);
    if(!binding||binding.outputSha256!==verified.outputSha256||binding.artifactHash!==artifacts.hash||binding.revoked)binding={reviewId:randomUUID(),outputSha256:verified.outputSha256,artifactHash:artifacts.hash,files:artifacts.files,createdAt:new Date().toISOString()};
    await save('review/review-binding.json',binding);
-   result={status:'awaiting_owner_review',episodeId:id,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),script:file('script.txt'),sources:file('research/sources.json'),rights:resolve(projectRoot,'docs/MEDIA-PROVENANCE.md'),metadata:file('publication.json'),artifactHash:binding.artifactHash,reviewId:binding.reviewId,outputSha256:binding.outputSha256,publicationReady:false};
+   result={status:'awaiting_owner_review',episodeId:id,title:brief.title||brief.topic,video:file('episode.mp4'),thumbnail:file('thumbnail.jpg'),composition:file('index.html'),script:file('script.txt'),sources:file('research/sources.json'),rights:resolve(projectRoot,'docs/MEDIA-PROVENANCE.md'),metadata:file('publication.json'),artifactHash:binding.artifactHash,reviewId:binding.reviewId,outputSha256:binding.outputSha256,publicationReady:false};
   }
   const receipt={episodeId:id,stage,...result,startedAt,completedAt:new Date().toISOString(),seconds:(performance.now()-start)/1000};await save('review/'+stage+'-receipt.json',receipt);return receipt;
  }catch(error){await save('review/'+stage+'-failure.json',{stage,status:'failed',code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,1000),startedAt,completedAt:new Date().toISOString()}).catch(()=>{});throw error;}

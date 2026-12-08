@@ -1,6 +1,6 @@
 {
   "id": "sssCaptionVerifiedV1",
-  "name": "Success Story Studio - caption-verified native production",
+  "name": "BeyondOrdinary — 01 Content Production",
   "active": false,
   "nodes": [
     {
@@ -45,7 +45,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "return [{json:{requestKey:String($execution.id),resumeOnly:false}}];"
+        "jsCode": "let daily=false; for(const name of ['Daily production - DISABLED until owner acceptance','Recovery poll - DISABLED until owner acceptance','Service startup - DISABLED until owner acceptance']){try{if($(name).isExecuted)daily=true;}catch{}} return [{json:{requestKey:String($execution.id),resumeOnly:false,daily}}];"
       }
     },
     {
@@ -59,12 +59,12 @@
       ],
       "parameters": {
         "method": "POST",
-        "url": "http://host.docker.internal:3847/automation/start",
+        "url": "={{'http://host.docker.internal:3847/automation/'+($('Execution configuration').first().json.daily?'daily':'start')}}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({requestKey:$('Execution configuration').first().json.requestKey,resumeOnly:$('Execution configuration').first().json.resumeOnly}) }}",
+        "jsonBody": "={{ JSON.stringify($('Execution configuration').first().json.daily?{requestKey:$('Execution configuration').first().json.requestKey}:{requestKey:$('Execution configuration').first().json.requestKey,resumeOnly:$('Execution configuration').first().json.resumeOnly}) }}",
         "options": {
           "timeout": 60000
         }
@@ -219,7 +219,7 @@
       ],
       "parameters": {
         "resume": "form",
-        "formTitle": "Success Story Studio - owner creative approval",
+        "formTitle": "BeyondOrdinary - owner creative approval",
         "formDescription": "Review the verified MP4, dedicated thumbnail and sources in the preceding stage output. Approve, reject or request a correction. No decision publishes anything. Keep this signed form link private.",
         "formFields": {
           "values": [
@@ -420,6 +420,99 @@
         "errorType": "errorMessage",
         "errorMessage": "Production stopped safely. Inspect the failed stage and production/automation/latest-notification.json. No publishing."
       }
+    },
+    {
+      "id": "8aec8a19-a911-4462-8ee9-f42dafff1e2b",
+      "name": "Persist private owner review link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1410,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/automation/review-link",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({jobKey:$json.jobKey,requestKey:$('Execution configuration').first().json.requestKey,approvalURL:$execution.resumeFormUrl}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "843f1c68-0680-4b42-9284-bbe87de74aff",
+      "name": "Daily work admitted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        980,
+        30
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "31f4c2c4-75ef-412d-814a-cee88705c7ee",
+              "leftValue": "={{['progress','waiting'].includes($json.status)}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6476aa83-3a0d-401a-8af3-64fb2bab355c",
+      "name": "Recovery poll - DISABLED until owner acceptance",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/10 * * * *"
+            }
+          ]
+        }
+      },
+      "position": [
+        280,
+        -180
+      ],
+      "disabled": true
+    },
+    {
+      "id": "486d54f9-927c-41ab-b94e-fbd1a20ab6e6",
+      "name": "Service startup - DISABLED until owner acceptance",
+      "type": "n8n-nodes-base.n8nTrigger",
+      "typeVersion": 1,
+      "parameters": {
+        "events": [
+          "init"
+        ]
+      },
+      "position": [
+        0,
+        -180
+      ],
+      "disabled": true
     }
   ],
   "connections": {
@@ -460,7 +553,7 @@
       "main": [
         [
           {
-            "node": "Run one checkpointed stage",
+            "node": "Daily work admitted?",
             "type": "main",
             "index": 0
           }
@@ -496,7 +589,7 @@
       "main": [
         [
           {
-            "node": "Owner creative decision - NO PUBLISHING",
+            "node": "Persist private owner review link",
             "type": "main",
             "index": 0
           }
@@ -650,6 +743,58 @@
         [
           {
             "node": "Stop failed production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily work admitted?": {
+      "main": [
+        [
+          {
+            "node": "Run one checkpointed stage",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Persist private owner review link": {
+      "main": [
+        [
+          {
+            "node": "Owner creative decision - NO PUBLISHING",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Persist failure notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recovery poll - DISABLED until owner acceptance": {
+      "main": [
+        [
+          {
+            "node": "Execution configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service startup - DISABLED until owner acceptance": {
+      "main": [
+        [
+          {
+            "node": "Execution configuration",
             "type": "main",
             "index": 0
           }

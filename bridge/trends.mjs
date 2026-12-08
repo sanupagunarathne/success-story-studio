@@ -45,12 +45,16 @@ export function rankCandidate(c,now=Date.now(),performance=[]){
  const history=performance.filter(p=>p.verified===true&&p.provenance==='official-api'&&p.metrics?.views>=1000&&(p.metrics?.averageViewDurationSeconds>=30||p.metrics?.likes!==null&&p.metrics?.likes/p.metrics.views>=.02)&&tokens(p.topic||'').some(t=>tokens(text).includes(t)));if(history.length)components.verifiedPerformance=5;
  return {...c,components,performanceEvidence:history.map(p=>({platform:p.platform,platformId:p.platformId,observedAt:p.observedAt})),score:Math.min(100,Object.values(components).reduce((s,n)=>s+n,0)),audienceMetrics:null,trendingStatus:'recent publisher coverage; popularity not independently measured'};
 }
+export function advertiserSuitable(c){
+ // Editorial admission only; this is not platform monetization certification.
+ return !/\b(killed|murder|rape|terroris[mt]|massacre|suicide|porn|gambling|betting|airstrike|bombing|warfare)\b/i.test(c.title+' '+c.summary);
+}
 export async function discoverTrends(ledger,{now=Date.now(),feedList=feeds,load=primaryResponse,collect=collectSource}={}){
  const audit={mode:'bounded daily RSS/Atom',retrievedAt:new Date(now).toISOString(),feeds:[],ranked:[],rejected:[],audienceMetricsAvailable:false},candidates=[];
  await Promise.all(feedList.map(async feed=>{try{const {raw}=await load(feed.url);const items=parseFeed(raw,feed,now);audit.feeds.push({url:feed.url,items:items.length,status:'ok'});candidates.push(...items);}catch{audit.feeds.push({url:feed.url,status:'unavailable'});}}));
  let performance=[];try{const dir=resolve(projectRoot,'production/publishing/performance');for(const name of (await readdir(dir)).filter(n=>/^[a-f0-9]{64}-[0-9]+\.json$/.test(n)).sort().slice(-100)){try{performance.push(JSON.parse(await readFile(resolve(dir,name),'utf8')));}catch{}}}catch{}
  const unique=[...new Map(candidates.map(c=>[c.url,c])).values()];
- const ranked=unique.filter(c=>!duplicate(c,ledger)).map(c=>rankCandidate(c,now,performance)).filter(c=>c.components.storytellingPotential>=5).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url));
+ const ranked=unique.filter(c=>advertiserSuitable(c)&&!duplicate(c,ledger)).map(c=>rankCandidate(c,now,performance)).filter(c=>c.components.storytellingPotential>=5).sort((a,b)=>b.score-a.score||a.url.localeCompare(b.url));
  audit.duplicatesExcluded=unique.filter(c=>duplicate(c,ledger)).length;audit.nonStoryCandidatesExcluded=unique.length-audit.duplicatesExcluded-ranked.length;audit.ranked=ranked.slice(0,12);const deadline=Date.now()+60000;
  for(const c of ranked.slice(0,6)){
   if(Date.now()>deadline)break;

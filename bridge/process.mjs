@@ -7,7 +7,6 @@ export function runProcess(command, args, { timeoutMs = 10000, env = process.env
       detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '', stderr = '', failure;
     let stopping = false;
-    if (child.pid) onSpawn?.(child.pid);
     function stop(code) {
       if (stopping) return;
       stopping = true;
@@ -41,5 +40,6 @@ export function runProcess(command, args, { timeoutMs = 10000, env = process.env
         ...(captureFailureOutput ? { stdout, stderr } : {}) }));
       resolve({ stdout, stderr });
     });
+    if(child.pid){try{onSpawn?.(child.pid);}catch{stop('LEASE_TRACKING_FAILED');}}
   });
 }

@@ -70,17 +70,19 @@ export function createBridge(config, { dependencies = checkDependencies, generat
       }
       const episodeRoute = /^\/episode\/(preflight|init|research|script|narration|timing|composition|render|verify|review)$/.exec(request.url);
       const publicationRoute=/^\/publication\/(prepare|authorize|claim|media|confirm|metrics|failure|manual-confirm)$/.exec(request.url);
-      const automationRoute = /^\/automation\/(start|step|decision|notify)$/.exec(request.url);
+      const automationRoute = /^\/automation\/(start|daily|step|decision|notify|review-link|status|quiesce)$/.exec(request.url);
       if (request.method !== 'POST' || (request.url !== '/tts' && !episodeRoute && !automationRoute && !publicationRoute)) return send(404, { error: { code: 'NOT_FOUND', message: 'Endpoint not found' } });
       if (!timingSafeEqual(hash(request.headers.authorization || ''), expectedAuth)) {
         throw fail(401, 'UNAUTHORIZED', 'Valid bearer authentication required');
       }
+      if(config.quiescing&&!['/automation/status','/automation/quiesce'].includes(request.url))throw fail(503,'SHUTTING_DOWN','Bridge is draining; restart services before new work');
       if (busy) { response.setHeader('Retry-After', '5'); throw fail(429, 'BUSY', 'A production request is already running; retry later'); }
       // Reserve before any await, including body reading and dependency checks.
       busy = true;
       let release;
       try {
         release = await lease(config, request.url);
+        config.onSpawn=release.trackChild;
         const body = await readJson(request, config.bodyLimit);
         if(publicationRoute){const result=await publication(publicationRoute[1],body,config);if(result.binaryFile){const size=(await stat(result.binaryFile)).size;response.writeHead(200,{'Content-Type':result.contentType||'video/mp4','Content-Length':size,'Content-Disposition':'attachment; filename='+result.fileName,'Cache-Control':'no-store'});await new Promise((ok,bad)=>{const stream=createReadStream(result.binaryFile);stream.on('error',bad);response.on('finish',ok);response.on('close',ok);stream.pipe(response);});return;}return send(200,result);}
         if (automationRoute) return send(200, await automation(automationRoute[1], body, config));
@@ -88,7 +90,7 @@ export function createBridge(config, { dependencies = checkDependencies, generat
         const input = validateInput(body);
         if (!ttsReady(await dependencies(config))) throw fail(503, 'DEPENDENCY_UNAVAILABLE', 'Check /health and the local installation');
         return send(200, await generate(input, config));
-      } finally { try { if (release) await release(); } finally { busy = false; } }
+      } finally { try { if (release) await release(); } finally { delete config.onSpawn; busy = false; } }
     } catch (error) {
       const status = error.status || (error.code === 'TTS_TIMEOUT' ? 504 : 500);
       send(status, { status: 'failed', ...(error.jobId ? { jobId: error.jobId } : {}),

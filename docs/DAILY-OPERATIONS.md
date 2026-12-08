@@ -1,3 +1,9 @@
+# Current BeyondOrdinary operation
+
+Use [BeyondOrdinary launch operations](BEYONDORDINARY-LAUNCH.md) for the current startup/shutdown scripts, disabled Task Scheduler preparation, date-bound daily recovery and private signed approval notifications. The official YouTube channel read succeeded using the owner-connected credential; all production/publishing/analytics workflows remain inactive. Scheduling and publishing are disabled.
+
+The following retained checkpoint describes operation before these launch additions. Its statements that accounts are unconnected and startup scripts do not exist are historical. Existing pending owner decisions remain protected.
+
 # Daily operation
 
 Current workflow: `sssCaptionVerifiedV1` (`workflows/native-episode-production.json`). Daily trigger is disabled, workflow inactive, timezone Asia/Colombo; default cron is 09:00. Change the daily node's cron in n8n only after owner acceptance. There is no publishing integration.

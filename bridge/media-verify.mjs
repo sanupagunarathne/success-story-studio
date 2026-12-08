@@ -5,8 +5,8 @@ import { sha, failure } from './common.mjs';
 
 export async function verifyVideo(video, audio, expected, config, expectedAudioHash) {
   if (sha(await readFile(audio)) !== expectedAudioHash) throw failure('STALE_AUDIO', 'Source narration changed');
-  const run = (args, timeoutMs = 300000) => runProcess(config.ffmpeg, args, { timeoutMs, env: config.env, captureFailureOutput: true });
-  const probe = JSON.parse((await runProcess(config.ffprobe, ['-v','error','-show_entries','stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels:format=duration,size','-of','json',video], { timeoutMs: 20000, env: config.env })).stdout);
+  const run = (args, timeoutMs = 300000) => runProcess(config.ffmpeg, args, { onSpawn: config.onSpawn, timeoutMs, env: config.env, captureFailureOutput: true });
+  const probe = JSON.parse((await runProcess(config.ffprobe, ['-v','error','-show_entries','stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels:format=duration,size','-of','json',video], { onSpawn: config.onSpawn, timeoutMs: 20000, env: config.env })).stdout);
   const v = probe.streams.find(s => s.codec_type === 'video'), a = probe.streams.find(s => s.codec_type === 'audio');
   if (!v || !a || v.width !== expected.width || v.height !== expected.height || v.r_frame_rate !== '30/1' || Number(v.nb_frames) !== expected.frameCount || Math.abs(Number(probe.format.duration) - expected.duration) > 1/30) throw failure('OUTPUT_FORMAT', 'Rendered format or duration mismatch');
   await run(['-v','error','-xerror','-i',video,'-f','null','-']);

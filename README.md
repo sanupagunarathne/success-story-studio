@@ -1,3 +1,14 @@
+# BeyondOrdinary ? launch preparation
+
+Public brand: **BeyondOrdinary**. **Extraordinary stories. Real people.**
+The internal Success Story Studio repository and native architecture are retained.
+The authorized fresh Episode007 stopped before render at independent visual
+review; see [preserved result and exact blocker](docs/EPISODE007.md). No finished
+Episode007 video or approval form is claimed.
+See [current startup, daily recovery, private reviews and channel verification](docs/BEYONDORDINARY-LAUNCH.md). The three workflows are renamed in place and remain inactive; scheduling and publishing stay disabled. Owner creative approval is always separate.
+
+The checkpoints below describe earlier deliveries and retain their original context.
+
 # Launch implementation checkpoint
 
 Daily multi-domain RSS/Atom discovery, updated active creative guidance, independent visual-claim admission and separate destination-bound publishing controls are implemented. Native YouTube publishing/performance workflows are prepared but not live-tested; all four manual packages are ready. Accounts are unconnected; scheduling/publishing remain disabled. No existing episode was uploaded or approved. See [acceptance matrix](docs/LAUNCH-ACCEPTANCE.md), [account setup](docs/PLATFORM-SETUP.md), [daily operation](docs/DAILY-OPERATIONS.md) and [monetization requirements](docs/MONETIZATION.md).

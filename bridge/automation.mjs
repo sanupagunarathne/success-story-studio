@@ -7,6 +7,7 @@ import {episodeId,episodeStage} from './episode.mjs';
 import {reviewArtifacts} from './review-files.mjs';
 import {discoverStory} from './research.mjs';
 import {failure,sha} from './common.mjs';
+import {dailyStart,dailyClaimable} from './daily.mjs';
 const stages=['discover','research','script','narration','timing','composition','render','verify','review'];
 const finished=new Set(['awaiting_owner_review','failed']);
 const root=resolve(projectRoot,'production/automation');
@@ -17,7 +18,7 @@ function publicState(job,requestKey){return {jobKey:job.jobKey,requestKey,episod
 function fields(body,names){if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!names.includes(k)))throw failure('INVALID_REQUEST','Unexpected automation input');}
 function requestKey(value){if(typeof value!=='string'||!/^[A-Za-z0-9-]{1,80}$/.test(value))throw failure('INVALID_REQUEST','Valid execution request key required');return value;}
 function jobFile(key){if(typeof key!=='string'||! /^[a-f0-9-]{36}$/.test(key))throw failure('INVALID_REQUEST','Invalid local job identity');return resolve(root,key+'.json');}
-export async function event(type,data){await setup();const entry={at:new Date().toISOString(),type,...data};await appendFile(resolve(root,'notifications.jsonl'),JSON.stringify(entry)+'\n');await save(resolve(root,'latest-notification.json'),entry);return entry;}
+export async function event(type,data){await setup();const entry={at:new Date().toISOString(),brand:'BeyondOrdinary',type,...data};await appendFile(resolve(root,'notifications.jsonl'),JSON.stringify(entry)+'\n');await save(resolve(root,'latest-notification.json'),entry);return entry;}
 export function recoverable(error){if(error.code==='MICROVM_STAGE_FAILED')return false;if(/AUTH|SECURITY|UNSAFE|INVALID|FACT|EVIDENCE|INPUT_CHANGED|QUOTA/.test(error.code||''))return false;return ['BUSY','SOURCE_TRANSIENT','DISCOVERY_UNAVAILABLE','ETIMEDOUT','ECONNRESET','EAI_AGAIN','UND_ERR_CONNECT_TIMEOUT'].includes(error.code)||['fetch failed','other side closed'].some(x=>String(error.message).includes(x));}
 export function retryPlan(error,job,config,now=Date.now()){
  const limit=config.quotaWaitSeconds??3600,reset=Date.parse(error.retryAt||''),wait=(reset-now)/1000;
@@ -31,10 +32,24 @@ export function scriptRecovery(job,error){
  return null;
 }
 export function captionRecovery(job,resumeOnly){return resumeOnly===true&&job?.status==='failed'&&job.index===5&&['CAPTION_ALIGNMENT','CAPTION_READABILITY'].includes(job.error?.code);}
+export function thumbnailRecovery(job,resumeOnly,attempts,nativeCheck){
+ return resumeOnly===true&&job?.status==='failed'&&job.index===5&&job.error?.code==='ENOENT'&&/thumbnail[\\/]index\.html/.test(job.error?.message||'')&&attempts?.length===1&&nativeCheck?.ok===true;
+}
 async function checkpoint(job){job.updatedAt=new Date().toISOString();await save(jobFile(job.jobKey),job);}
 async function begin(body){
  fields(body,['requestKey','resumeOnly']);if(body.resumeOnly!==undefined&&typeof body.resumeOnly!=='boolean')throw failure('INVALID_REQUEST','resumeOnly must be boolean');const key=requestKey(body.requestKey);await setup();
  const pointer=await read(resolve(root,'current.json'),null);const current=pointer&&await read(jobFile(pointer.jobKey),null);
+ if(current?.episodeId&&body.resumeOnly===true){
+  const dir=resolve(projectRoot,'production/episodes',episodeId({episodeId:current.episodeId}));
+  const attempts=await read(resolve(dir,'review/agent-composition-attempts.json'),null),nativeCheck=await read(resolve(dir,'review/native-check.json'),null);
+  if(thumbnailRecovery(current,true,attempts,nativeCheck)){
+   const editorial=await read(resolve(dir,'research/editorial-approval.json'),null),audio=await read(resolve(dir,'review/narration-receipt.json'),null),timing=await read(resolve(dir,'review/timing-receipt.json'),null);
+   for(const [name,hash]of [['script.txt',editorial?.scriptSha256],['assets/narration.wav',audio?.audioSha256],['captions/transcript.json',timing?.transcriptSha256]])if(!hash||sha(await readFile(resolve(dir,name)))!==hash)throw failure('INPUT_CHANGED','Saved composition recovery inputs changed',409);
+   const archive=resolve(root,current.jobKey+'.before-thumbnail-admission.json');if(!await read(archive,null))await save(archive,current);
+   current.status='progress';current.resumedAt=new Date().toISOString();delete current.failedAt;delete current.error;await checkpoint(current);
+   await event('resumed_for_remaining_standard_composition_correction',{jobKey:current.jobKey,episodeId:current.episodeId,attemptsUsed:attempts.length,maxAttempts:2});return publicState(current,key);
+  }
+ }
  if(captionRecovery(current,body.resumeOnly)){
   const archive=resolve(root,current.jobKey+'.before-caption-alignment.json');if(!await read(archive,null))await save(archive,current);
   current.status='progress';current.resumedAt=new Date().toISOString();delete current.failedAt;delete current.error;await checkpoint(current);await event('resumed_for_deterministic_caption_alignment',{jobKey:current.jobKey,episodeId:current.episodeId});return publicState(current,key);
@@ -59,6 +74,20 @@ async function begin(body){
  const job={jobKey:randomUUID(),initialRequestKey:key,status:'progress',index:0,startedAt:new Date().toISOString(),attempts:{},quotaWaits:0,waitedSeconds:0,history:[]};
  await checkpoint(job);await save(resolve(root,'current.json'),{jobKey:job.jobKey});await event('started',{jobKey:job.jobKey});return publicState(job,key);
 }
+async function startDaily(body){
+ fields(body,['requestKey']);const key=requestKey(body.requestKey);await setup();
+ const pointer=await read(resolve(root,'current.json'),null),current=pointer&&await read(jobFile(pointer.jobKey),null);
+ const result=await dailyStart(root,current,(requestKey,resumeOnly)=>begin({requestKey,resumeOnly}));
+ if(!result.jobKey)return result;
+ const job=await read(jobFile(result.jobKey),null);if(!job)throw failure('JOB_NOT_FOUND','Daily checkpoint is missing; inspect ledger',409);
+ // An execution owns the polling loop. A restart may take over only after a
+ // bounded stage/wait grace, while holding the cross-process production lease.
+ if(!finished.has(job.status)){
+  if(!dailyClaimable(job,key,result.dailyExisting,result.productionDate))return {status:'attached',jobKey:job.jobKey,productionDate:result.productionDate};
+  job.dailyOwner=key;await checkpoint(job);
+ }
+ return {...publicState(job,key),productionDate:result.productionDate,dailyExisting:!!result.dailyExisting};
+}
 async function discover(job,config){
  const base=resolve(projectRoot,'production/episodes');const entries=await readdir(base);const next=Math.max(0,...entries.map(x=>Number(x.match(/^(\d{3})-/)?.[1]||0)))+1;
  if(next>999)throw failure('EPISODE_LIMIT','Episode numbering needs owner review',409);
@@ -81,6 +110,7 @@ async function initializeSelection(job,config){
 async function step(body,config){
  fields(body,['jobKey','requestKey']);const key=requestKey(body.requestKey);await setup();const job=await read(jobFile(body.jobKey),null);if(!job)throw failure('JOB_NOT_FOUND','Production checkpoint not found',404);
  if(finished.has(job.status))return publicState(job,key);
+ if(job.dailyOwner&&job.dailyOwner!==key)return {status:'attached',jobKey:job.jobKey,episodeId:job.episodeId};
  if(job.retryAt&&Date.parse(job.retryAt)>Date.now())return publicState(job,key);
  job.status='progress';delete job.retryAt;const stage=stages[job.index];const began=Date.now();
  job.inFlight={stage,at:new Date().toISOString()};await checkpoint(job);
@@ -105,7 +135,7 @@ async function step(body,config){
    job.status='awaiting_owner_review';job.review=result;job.completedAt=new Date().toISOString();
    const directory=resolve(projectRoot,'production/episodes',job.episodeId);
    await save(resolve(directory,'review/automation-run.json'),{...job,selection:{...job.selection,sources:job.selection.sources.map(({text,...source})=>source)},elapsedSeconds:(Date.now()-Date.parse(job.startedAt))/1000,manualTopicSelection:false,manualSourceSelection:false,manualCreativeCoding:false,publicationApproved:false});
-   await event('completed',{jobKey:job.jobKey,episodeId:job.episodeId,status:job.status,elapsedSeconds:(Date.now()-Date.parse(job.startedAt))/1000});
+   await event('completed',{jobKey:job.jobKey,episodeId:job.episodeId,title:result.title,video:result.video,thumbnail:result.thumbnail,status:job.status,reviewId:result.reviewId,outputSha256:result.outputSha256,approvalURL:null,elapsedSeconds:(Date.now()-Date.parse(job.startedAt))/1000});
   }
  }catch(error){
   delete job.inFlight;job.error={code:error.code||'STAGE_FAILED',message:String(error.message).slice(0,700),stage};
@@ -144,7 +174,33 @@ async function decision(body){
 }
 export async function automationStage(action,body,config){
  if(!config.automationEnabled)throw failure('UNATTENDED_WORKER_NOT_CONFIGURED','Verified microVM integration required',503);
+ if(action==='status'||action==='quiesce'){
+  fields(body,[]);await setup();const pointer=await read(resolve(root,'current.json'),null),job=pointer&&await read(jobFile(pointer.jobKey),null);
+  if(action==='quiesce'){
+   if(job&&!finished.has(job.status))throw failure('PRODUCTION_ACTIVE','Production has an unfinished checkpoint; shutdown refused',409);
+   config.quiescing=true;
+  }
+  return {status:job?.status||'idle',jobKey:job?.jobKey,quiescing:!!config.quiescing,productionActive:!!job&&!finished.has(job.status),dailyEnabled:!!config.dailyEnabled,publishingEnabled:!!config.publishingEnabled};
+ }
+ if(config.quiescing)throw failure('SHUTTING_DOWN','Bridge is draining; restart services before production',503);
  if(action==='start')return begin(body);
+ if(action==='daily'){
+  if(!config.dailyEnabled)throw failure('DAILY_DISABLED','Daily scheduling requires owner acceptance',409);
+  return startDaily(body);
+ }
+ if(action==='review-link'){
+  fields(body,['jobKey','requestKey','approvalURL']);requestKey(body.requestKey);
+  const job=await read(jobFile(body.jobKey),null);if(job?.status!=='awaiting_owner_review')throw failure('NOT_REVIEWABLE','Completed version-bound review required',409);
+  if(typeof body.approvalURL!=='string'||body.approvalURL.length>2048)throw failure('INVALID_REVIEW_LINK','Bounded runtime owner form URL required');
+  const url=new URL(body.approvalURL),expected=new URL(config.ownerFormOrigin||'http://localhost:5678');
+  if(url.origin!==expected.origin||!/^\/form-waiting\/[0-9]+(?:\/[a-z0-9-]+)?$/i.test(url.pathname)||!url.searchParams.get('signature')||url.username||url.password||url.hash)throw failure('INVALID_REVIEW_LINK','Exact local runtime-generated owner form required',409);
+  if(url.pathname.split('/')[2]!==body.requestKey)throw failure('INVALID_REVIEW_LINK','Owner URL must bind this execution',409);
+  const binding=await read(resolve(projectRoot,'production/episodes',job.episodeId,'review/review-binding.json'),null);
+  if(!binding)throw failure('STALE_REVIEW','Current version-bound review is missing',409);
+  requireReviewVersion(job.review,binding,job.review.outputSha256);
+  const entry={jobKey:job.jobKey,episodeId:job.episodeId,title:job.review.title||job.episodeId,video:job.review.video,thumbnail:job.review.thumbnail,status:job.status,reviewId:job.review.reviewId,outputSha256:job.review.outputSha256,approvalURL:url.href,executionId:body.requestKey};
+  await save(resolve(root,'owner-review-'+job.review.reviewId+'.json'),entry);await event('owner_review_ready',entry);return {...publicState(job,body.requestKey),approvalURL:url.href};
+ }
  if(action==='step')return step(body,config);
  if(action==='decision')return decision(body);
  if(action==='notify'){fields(body,['requestKey','message']);requestKey(body.requestKey);return event('workflow_failure',{requestKey:body.requestKey,message:String(body.message||'Workflow interrupted; inspect native n8n execution').slice(0,500)});}
