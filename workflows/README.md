@@ -1,3 +1,7 @@
+Current exports/status: [consolidated launch report](../docs/ACCELERATED-LAUNCH.md). Production is `sssCaptionVerifiedV1`; publishing/performance are `sssPublishingV1`/`sssPerformanceV1`. The owner-approved read-only audit is `youtube-readiness-audit.json`. All are inactive. Two Meta Reels exports are local/unimported/unconnected; see META-REELS.md. Episode009 execution67 is owner-blocked at caption alignment. Preserve all older waits.
+
+The earlier readiness checkpoint below is historical.
+
 Current readiness export/import ID is `sssProductionReadyV1`, inactive with daily trigger disabled. Automatic discovery and local failure notification were exercised by Episode004 execution53, which stopped at factual review. Native owner form controls are installed but untested end-to-end. See ../docs/PRODUCTION-READINESS.md. Earlier workflow descriptions below are historical.
 
 Current Phase 1 workflow `sssNativeUnattendedV1` is imported locally but inactive. It uses verified mountless microVM authoring/native execution, automated source-grounded script/critic and a terminal owner wait. Episode003 execution52 reached owner approval after documented integration retries. No schedule/publishing. See ../docs/PHASE1-AUTOMATION.md for limits and operation; earlier supervised descriptions below are historical. Preserve execution47 in the separate older workflow.

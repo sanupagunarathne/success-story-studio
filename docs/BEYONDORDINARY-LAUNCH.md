@@ -1,5 +1,7 @@
 # BeyondOrdinary launch preparation
 
+Current checkpoint: [Episode009 is owner-blocked](EPISODE009.md), and [independent launch preparation](ACCELERATED-LAUNCH.md) is complete within documented limits. The three owner-approved inactive updates are imported; new Meta exports remain local/unconnected. The read-only audit now checks Analytics access, which Google reports disabled/not previously used. Use [current operations](OPERATING-GUIDE.md); checkpoints below retain their original scope and test counts.
+
 Public identity: **BeyondOrdinary** — **Extraordinary stories. Real people.**
 Internal repository, bridge identity, workflow IDs and architecture are preserved.
 

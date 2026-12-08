@@ -1,0 +1,107 @@
+{
+  "id": "sssBeyondOrdinaryReadOnlyAudit",
+  "name": "BeyondOrdinary channel and Analytics READ ONLY",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual read-only audit",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/channels?part=id,snippet,status&mine=true",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "read-connected-youtube-identity",
+      "name": "Read connected YouTube identity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        250,
+        0
+      ]
+    },
+    {
+      "id": "readonly-analytics-access",
+      "name": "Read official Analytics access",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://youtubeanalytics.googleapis.com/v2/reports?ids=channel%3D%3DMINE&startDate='+$now.setZone('Asia/Colombo').minus({days:7}).toFormat('yyyy-MM-dd')+'&endDate='+$now.setZone('Asia/Colombo').minus({days:1}).toFormat('yyyy-MM-dd')+'&metrics=views,estimatedMinutesWatched,averageViewDuration'}}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "youTubeOAuth2Api",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "readonly-access-summary",
+      "name": "Summarize read-only access",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const channel=$('Read connected YouTube identity').first().json.items?.find(c=>c.id==='UC9qLDryTv9ue1bNQ5Fkxn1A');if(!channel)throw new Error('Expected owner channel not returned');const detail=typeof $json.error==='object'?($json.error.description||$json.error.message||''):String($json.error||'');let reason=/YouTube Analytics API has not been used|it is disabled/i.test(detail)?'YOUTUBE_ANALYTICS_API_NOT_ENABLED':null;const message=$json.error?.message;if(typeof message==='string'){const begin=message.indexOf('{');if(begin>=0){try{const parsed=JSON.parse(message.slice(begin));reason=parsed.error?.errors?.[0]?.reason||parsed.error?.status||null;}catch{}}}return [{json:{channelId:channel.id,title:channel.snippet?.title,handle:channel.snippet?.customUrl,analyticsAccess:!$json.error&&Array.isArray($json.columnHeaders)?'available':'unavailable',analyticsErrorCode:$json.error?.httpCode||$json.error?.statusCode||null,analyticsReason:reason,requiredOwnerAction:reason==='YOUTUBE_ANALYTICS_API_NOT_ENABLED'?'Enable YouTube Analytics API in the connected Google Cloud project, then recheck access and scopes':null,analyticsRowsAvailable:Array.isArray($json.rows)&&$json.rows.length>0,metrics:null,uploaded:false,accountChanged:false}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual read-only audit": {
+      "main": [
+        [
+          {
+            "node": "Read connected YouTube identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read connected YouTube identity": {
+      "main": [
+        [
+          {
+            "node": "Read official Analytics access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read official Analytics access": {
+      "main": [
+        [
+          {
+            "node": "Summarize read-only access",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

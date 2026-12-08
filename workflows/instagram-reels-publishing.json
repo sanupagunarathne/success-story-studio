@@ -1,0 +1,902 @@
+{
+  "id": "sssInstagramReelsV1",
+  "name": "BeyondOrdinary Instagram Reels - SETUP REQUIRED",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual-publishing-preparation",
+      "name": "Manual publishing preparation",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "explicit-destination-configuration",
+      "name": "Explicit destination configuration",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const config={episodeId:'',platform:'instagram',destination:'UNCONNECTED',pageId:'UNCONNECTED',visibility:'public',publishAt:null,uploadCover:false,metaSetupConfirmed:false};if(!config.metaSetupConfirmed||!/^\\d{5,50}$/.test(config.destination)||!/^\\d{5,50}$/.test(config.pageId))throw new Error('Complete Meta app/Page/professional-account permissions and credential setup first; no upload is authorized');return [{json:config}];"
+      }
+    },
+    {
+      "id": "prepare-artifact-bound-package",
+      "name": "Prepare artifact-bound package",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/prepare",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify(Object.fromEntries(['episodeId','platform','destination','visibility','publishAt','uploadCover'].map(k=>[k,$('Explicit destination configuration').first().json[k]])))}}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "owner-explicit-destination-authorization",
+      "name": "Owner explicit destination authorization",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "resume": "form",
+        "formTitle": "Separate publication authorization",
+        "formDescription": "={{\"Review package: \"+$json.packageDirectory+\" | Platform: \"+$json.platform+\" | Account: \"+$json.destination+\" | Visibility: \"+$json.visibility+\" | Schedule: \"+($json.publishAt||\"none\")+\" | Upload supplied cover: \"+$json.uploadCover+\". Review video, cover, script, sources, RIGHTS.md and manifest metadata. Creative approval must already exist. No other platform is authorized.\"}}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "decision",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "authorize_upload"
+                  },
+                  {
+                    "option": "cancel"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "rightsConfirmed",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "audience",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "not_made_for_kids"
+                  },
+                  {
+                    "option": "made_for_kids"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "syntheticDisclosure",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "yes"
+                  },
+                  {
+                    "option": "no"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "webhookId": "a47ebb1d-a5fb-4479-b04a-655e69e80265"
+    },
+    {
+      "id": "explicit-upload-requested",
+      "name": "Explicit upload requested",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{$json.decision}}",
+              "rightValue": "authorize_upload",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "authorize-exact-destination-and-version",
+      "name": "Authorize exact destination and version",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/authorize",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({...Object.fromEntries(['episodeId','platform','destination','visibility','publishAt','artifactHash','reviewId','outputSha256','manifestHash','uploadCover'].map(k=>[k,$('Prepare artifact-bound package').first().json[k]])),decision:$json.decision,rightsConfirmed:$json.rightsConfirmed==='yes',madeForKids:$json.audience==='made_for_kids',syntheticDisclosure:$json.syntheticDisclosure==='yes'}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "publication-cancelled",
+      "name": "Publication cancelled",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{status:'cancelled',uploaded:false}}];"
+      }
+    },
+    {
+      "id": "read-connected-meta-identity",
+      "name": "Read connected Meta identity",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://graph.facebook.com/v27.0/'+encodeURIComponent($('Explicit destination configuration').first().json.pageId)+'?fields=id,instagram_business_account'}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "claim-upload-once",
+      "name": "Claim upload once",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/claim",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({grantId:$('Authorize exact destination and version').first().json.grantId,accountId:($json.id===$('Explicit destination configuration').first().json.pageId?$json.instagram_business_account?.id:'')||''})}}"
+      }
+    },
+    {
+      "id": "create-upload-session",
+      "name": "Create upload session",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{'https://graph.facebook.com/v27.0/'+encodeURIComponent($('Claim upload once').first().json.destination)+'/media'}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({media_type:'REELS',upload_type:'resumable',caption:$('Claim upload once').first().json.metadata.description})}}"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "validate-upload-session",
+      "name": "Validate upload session",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2000,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const id=String($json.id||'');if(!/^\\d{5,50}$/.test(id))throw new Error('Official upload session identity missing');return [{json:{id}}];"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "fetch-verified-video-binary",
+      "name": "Fetch verified video binary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({grantId:$('Claim upload once').first().json.grantId})}}"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "transfer-video-to-meta",
+      "name": "Transfer video to Meta",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{'https://rupload.facebook.com/ig-api-upload/v27.0/'+encodeURIComponent($('Validate upload session').first().json.id)}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 120000
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{String($('Claim upload once').first().json.videoBytes)}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/octet-stream"
+            }
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "read-processing-status",
+      "name": "Read processing status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://graph.facebook.com/v27.0/'+encodeURIComponent($('Validate upload session').first().json.id)+'?fields=status_code'}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "evaluate-bounded-processing",
+      "name": "Evaluate bounded processing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const status=$json.status_code;if(!['FINISHED','IN_PROGRESS'].includes(status))throw new Error('Meta container failed, expired, already published or unknown; reconcile');const ready=status==='FINISHED';if(!ready&&$runIndex>=4)throw new Error('Meta processing timed out; reconcile existing upload, never recreate');return [{json:{ready}}];"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "processing-ready",
+      "name": "Processing ready",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{String($json.ready)}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "bounded-processing-wait",
+      "name": "Bounded processing wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3200,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 60,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "publish-exact-authorized-reel",
+      "name": "Publish exact authorized Reel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{'https://graph.facebook.com/v27.0/'+encodeURIComponent($('Claim upload once').first().json.destination)+'/media_publish'}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify({creation_id:$('Validate upload session').first().json.id})}}"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "validate-publish-response",
+      "name": "Validate publish response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3600,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const id=String($json.id||'');if(!/^\\d{5,50}$/.test(id))throw new Error('Published media ID missing; reconcile existing container');return [{json:{id}}];"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "read-official-meta-confirmation",
+      "name": "Read official Meta confirmation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3800,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{'https://graph.facebook.com/v27.0/'+encodeURIComponent($('Validate publish response').first().json.id)+'?fields=id,permalink,media_product_type'}}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "map-official-meta-confirmation",
+      "name": "Map official Meta confirmation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4000,
+        0
+      ],
+      "parameters": {
+        "jsCode": "if(String($json.id)!==$('Validate publish response').first().json.id)throw new Error('Official media identity mismatch');return [{json:{grantId:$('Claim upload once').first().json.grantId,accountId:$('Claim upload once').first().json.destination,platformId:String($json.id),actualVisibility:'public',platformStatus:$json.media_product_type==='REELS'?'published':'processing',url:$json.permalink}}];"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "record-confirmed-publication",
+      "name": "Record confirmed publication",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4200,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/confirm",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{JSON.stringify($json)}}"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "record-ambiguous-upload-outcome",
+      "name": "Record ambiguous upload outcome",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3847/publication/failure",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({grantId:$('Claim upload once').first().json.grantId}) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "stop-before-duplicate-upload",
+      "name": "Stop before duplicate upload",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        4600,
+        0
+      ],
+      "parameters": {
+        "errorMessage": "Upload outcome needs official account reconciliation. Never retry the upload node or start a new grant blindly."
+      }
+    }
+  ],
+  "connections": {
+    "Manual publishing preparation": {
+      "main": [
+        [
+          {
+            "node": "Explicit destination configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Explicit destination configuration": {
+      "main": [
+        [
+          {
+            "node": "Prepare artifact-bound package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare artifact-bound package": {
+      "main": [
+        [
+          {
+            "node": "Owner explicit destination authorization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner explicit destination authorization": {
+      "main": [
+        [
+          {
+            "node": "Explicit upload requested",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Explicit upload requested": {
+      "main": [
+        [
+          {
+            "node": "Authorize exact destination and version",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publication cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorize exact destination and version": {
+      "main": [
+        [
+          {
+            "node": "Read connected Meta identity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read connected Meta identity": {
+      "main": [
+        [
+          {
+            "node": "Claim upload once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim upload once": {
+      "main": [
+        [
+          {
+            "node": "Create upload session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create upload session": {
+      "main": [
+        [
+          {
+            "node": "Validate upload session",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate upload session": {
+      "main": [
+        [
+          {
+            "node": "Fetch verified video binary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch verified video binary": {
+      "main": [
+        [
+          {
+            "node": "Transfer video to Meta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transfer video to Meta": {
+      "main": [
+        [
+          {
+            "node": "Read processing status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read processing status": {
+      "main": [
+        [
+          {
+            "node": "Evaluate bounded processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate bounded processing": {
+      "main": [
+        [
+          {
+            "node": "Processing ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processing ready": {
+      "main": [
+        [
+          {
+            "node": "Publish exact authorized Reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bounded processing wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bounded processing wait": {
+      "main": [
+        [
+          {
+            "node": "Read processing status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish exact authorized Reel": {
+      "main": [
+        [
+          {
+            "node": "Validate publish response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate publish response": {
+      "main": [
+        [
+          {
+            "node": "Read official Meta confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read official Meta confirmation": {
+      "main": [
+        [
+          {
+            "node": "Map official Meta confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map official Meta confirmation": {
+      "main": [
+        [
+          {
+            "node": "Record confirmed publication",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record ambiguous upload outcome": {
+      "main": [
+        [
+          {
+            "node": "Stop before duplicate upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record confirmed publication": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Record ambiguous upload outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Colombo",
+    "saveExecutionProgress": true,
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "executionTimeout": 900
+  }
+}

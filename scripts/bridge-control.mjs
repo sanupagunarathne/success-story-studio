@@ -9,6 +9,11 @@ export async function request(action,body={},timeout=30000){
 }
 const mode=process.argv[2];
 if(mode==='status'||mode==='quiesce')console.log(JSON.stringify(await request(mode)));
+else if(mode==='configuration'){
+ const actual=await request('status');
+ if(actual.quiescing||actual.dailyEnabled!==config.dailyEnabled||actual.publishingEnabled!==config.publishingEnabled)throw Error('STARTUP_CONFIGURATION_MISMATCH');
+ console.log(JSON.stringify({status:'configuration_matches',dailyEnabled:actual.dailyEnabled,publishingEnabled:actual.publishingEnabled}));
+}
 else if(mode==='preflight'){
  const h=await (await fetch(base+'/health',{signal:AbortSignal.timeout(30000)})).json();
  if(!h.ready||h.busy||!Object.values(h.dependencies).every(Boolean))throw Error('BRIDGE_NOT_READY');

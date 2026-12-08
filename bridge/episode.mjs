@@ -141,7 +141,11 @@ export async function episodeStage(stage,body,config) {
    await writeFile(file('composition-instructions.md'),await readFile(resolve(projectRoot,'docs/NATIVE-AGENT.md'),'utf8'));
    const saved=await json('review/native-check.json').catch(()=>null);
    const reusable=saved?.ok&&await stat(file('index.html')).catch(()=>null)&&await stat(file('motion.js')).catch(()=>null)&&await stat(file('thumbnail/index.html')).catch(()=>null);
-   if(!reusable){await prepareVisualTiming(directory);await microvmStage('composition',id,config);}
+   if(!reusable){
+    const draft=await json('research/script-agent.json');
+    await writeFile(file('visual-direction.md'),'Separate visual guidance; approved script.txt remains the only narration. All actions are conceptual unless explicitly source-grounded.\n'+JSON.stringify(draft.visualDirection||[],null,2));
+    await prepareVisualTiming(directory);await microvmStage('composition',id,config);
+   }
    const visualHTML=await readFile(file('index.html'),'utf8'),thumbnailHTML=await readFile(file('thumbnail/index.html'),'utf8'),motionSource=await readFile(file('motion.js'),'utf8');
    const visualInputs=visualReviewInputs(visualHTML,thumbnailHTML,motionSource,await readFile(file('DESIGN.md'),'utf8'));
    if(await stat(file('captions/native-captions.json')).catch(()=>null)){

@@ -1,5 +1,11 @@
 # BeyondOrdinary character-driven production
 
+Current continuation: [Episode009](EPISODE009.md) ran once and is owner-blocked on an unclear audio/ASR word before composition. Episode008 and its rejected revision remain preserved. [Consolidated launch status](ACCELERATED-LAUNCH.md).
+
+Characters must actively cause/respond to developments. Coordinate hands and held objects in direct native SVG groups, with contact points, articulated limbs, grounded weight shift and anticipation/action/reaction. Avoid detached props, rigid body rotations and repeated poses/environments. Every beat must name the actual element IDs/timeline changes implementing it; the critic counts enacted developments rather than storyboard rows.
+
+Author complete main HTML and working motion together, then the full thumbnail, before decorative refinement. Use compact separate writer direction and approved-word timing; raw ASR/claim duplication stays out of composer input. No additional AI call or default allowance was introduced.
+
 Owner direction, 8 December 2026, supersedes object/diagram-led creative guidance
 for future production and authorizes one visual-only Episode008 revision.
 BeyondOrdinary is character-driven cinematic motion graphics storytelling. The

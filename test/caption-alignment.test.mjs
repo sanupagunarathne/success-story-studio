@@ -28,3 +28,21 @@ test('significant or consecutive spelling mismatch stops rather than force align
 test('invalid measured spans fail closed',()=>{for(const raw of [[{text:'word',start:1,end:1}],[{text:'one',start:0,end:1},{text:'two',start:.5,end:2}]])assert.throws(()=>alignCaptionWords(raw.map(w=>w.text).join(' '),raw),{code:'CAPTION_TIMING'});});
 test('readability remains mandatory after equivalent alignment',()=>{const w=equivalent('A complete caption preserves each approved word through its measured interval.', 'A complete caption preserves each approved word through its measured interval.');assert.ok(makeCaptionCues(w,9).length);assert.throws(()=>makeCaptionCues(w.map(w=>({...w,start:w.start/50,end:w.end/50})),.2),{code:'CAPTION_READABILITY'});});
 test('caption resumption is explicit, narrowly classified and cannot restart security/factual failures',()=>{const job={status:'failed',index:5,error:{code:'CAPTION_ALIGNMENT'}};assert.equal(captionRecovery(job,true),true);assert.equal(captionRecovery(job,false),false);for(const code of ['FACT_REVIEW_REQUIRED','UNAUTHORIZED','SECURITY_FAILED','MICROVM_STAGE_FAILED'])assert.equal(captionRecovery({...job,error:{code}},true),false);assert.equal(captionRecovery({...job,index:2},true),false);});
+
+
+test('a disputed in/and substitution stays blocked rather than becoming an automatic caption correction',()=>{
+ const raw=spans('Some proteins form part of the tissues and living things.'),before=JSON.stringify(raw);
+ assert.throws(()=>alignCaptionWords('Some proteins form part of the tissues in living things.',raw),{code:'CAPTION_ALIGNMENT'});
+ assert.equal(JSON.stringify(raw),before);
+});
+
+
+test('explicit word reviews refuse missing authorization, wrong intervals, phrases and numeric overrides',()=>{
+ const script='The samples belong in the original measured sequence.',raw=spans('The samples belong and the original measured sequence.');
+ const entry={scriptIndex:3,sourceIndex:3,approvedText:'in',observedText:'and',start:1.8,end:2.4};
+ assert.throws(()=>alignCaptionWords(script,raw,{reviewedWords:[entry]}),{code:'CAPTION_AUTHORIZATION'});
+ const options={reviewedWords:[entry],audioReviewAuthorizationSha256:'a'.repeat(64)};
+ assert.equal(alignCaptionWords(script,raw,options)[3].alignment,'owner-reviewed-word-asr');
+ for(const change of [{start:1.81},{sourceIndex:4},{approvedText:'in the'}])assert.throws(()=>alignCaptionWords(script,raw,{...options,reviewedWords:[{...entry,...change}]}),{code:'CAPTION_AUTHORIZATION'});
+ assert.throws(()=>alignCaptionWords('There are seven samples.',spans('There are eight samples.'),{audioReviewAuthorizationSha256:'a'.repeat(64),reviewedWords:[{scriptIndex:2,sourceIndex:2,approvedText:'seven',observedText:'eight',start:1.2,end:1.8}]}),{code:'CAPTION_AUTHORIZATION'});
+});

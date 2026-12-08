@@ -2,6 +2,7 @@
 
 Public brand: **BeyondOrdinary**. **Extraordinary stories. Real people.**
 The internal Success Story Studio repository and native architecture are retained.
+Latest checkpoint: exactly one [Episode009](docs/EPISODE009.md) reached caption alignment; the owner requested it remain blocked after an unclear audio review. Independent [launch preparation](docs/ACCELERATED-LAUNCH.md) continued. Use the [operator guide](docs/OPERATING-GUIDE.md); scheduling and publishing remain off.
 Current permanent creative direction is [character-driven storytelling](docs/CHARACTER-STORYTELLING.md), from discovery and writing through native composition and independent review. The authorized [Episode008 visual revision](docs/EPISODE008-VISUAL-REVISION.md) stopped at creative review before rendering; its original delivery below remains preserved.
 Episode008 is rendered and independently verified, with branded thumbnail,
 metadata and a version-bound owner form in execution66. See

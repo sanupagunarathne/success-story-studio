@@ -86,3 +86,16 @@ test('visual versions reuse spelling grants only with unchanged original inputs 
  for(const change of [{ownerAuthorized:false},{scope:'script-rewrite'},{originalSpellingGrantSha256:'0'.repeat(64)},{preservedInputs:{}}]){await writeFile(file,JSON.stringify({...binding,...change}));await assert.rejects(prepareVisualTiming(version),{code:'CAPTION_AUTHORIZATION'});}
  await writeFile(file,JSON.stringify(binding));await writeFile(join(original,'assets/narration.wav'),'changed original');await assert.rejects(prepareVisualTiming(version),{code:'CAPTION_AUTHORIZATION'});
 });
+
+
+test('owner audio reviews bind an audible approved word without changing raw ASR or its measured interval',async t=>{
+ const {dir}=await fixture(t),script='A reliable caption places each saved word in its original measured time.',raw=JSON.stringify(script.replace(' in ',' and ').split(' ').map((text,i)=>({text,start:i*.5,end:(i+1)*.5})));
+ await mkdir(join(dir,'research'));await writeFile(join(dir,'research/sources.json'),'[]');await writeFile(join(dir,'script.txt'),script);await writeFile(join(dir,'captions/transcript.json'),raw);
+ await assert.rejects(prepareVisualTiming(dir),{code:'CAPTION_ALIGNMENT'});
+ const grant={episodeId:basename(dir),scope:'caption-audio-review-only',approvedBy:'owner',audioVerified:true,approvedWordAudible:true,videoApproval:false,confirmedAt:'2026-12-09T00:00:00Z',scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(await readFile(join(dir,'assets/narration.wav'))),sourcesSha256:sha('[]'),words:[{scriptIndex:7,sourceIndex:7,approvedText:'in',observedText:'and',start:3.5,end:4}]};
+ const path=join(dir,'captions/owner-audio-review.json');await writeFile(path,JSON.stringify(grant));
+ const report=await installCaptions(dir);assert.equal(report.words[7].alignment,'owner-reviewed-word-asr');assert.equal(report.words[7].originalText,'and');assert.equal(report.words[7].start,3.5);assert.equal(report.words[7].end,4);assert.equal(report.words[7].estimated,false);assert.equal(report.ownerAudioReview.videoApproval,false);
+ assert.ok((await validateCaptions(dir)).ok);assert.ok((await validateNativeSources(dir)).files['captions/owner-audio-review.json']);assert.equal(await readFile(join(dir,'captions/transcript.json'),'utf8'),raw);
+ for(const change of [{audioVerified:false},{approvedWordAudible:false},{videoApproval:true},{audioSha256:'0'.repeat(64)},{sourcesSha256:'0'.repeat(64)},{episodeId:'another-episode'}]){await writeFile(path,JSON.stringify({...grant,...change}));await assert.rejects(validateCaptions(dir),{code:'CAPTION_AUTHORIZATION'});}
+ await writeFile(path,JSON.stringify({...grant,confirmedAt:'2026-12-09T00:00:01Z'}));await assert.rejects(validateCaptions(dir),{code:'CAPTION_AUTHORIZATION'});
+});

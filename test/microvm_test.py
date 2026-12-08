@@ -7,12 +7,12 @@ class CompositionContext(unittest.TestCase):
  def test_raw_asr_is_reserved_for_validation_not_composer_context(self):
   with tempfile.TemporaryDirectory()as tmp:
    root=pathlib.Path(tmp);ep=root/'episode';state=root/'state';state.mkdir();ep.mkdir()
-   for name in ['brief.json','script.txt','review/expected-media.json','captions/transcript.json','captions/visual-timing.json','research/script-agent.json','index.html','motion.js']:
+   for name in ['brief.json','script.txt','review/expected-media.json','captions/transcript.json','captions/visual-timing.json','visual-direction.md','research/script-agent.json','index.html','motion.js']:
     p=ep/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('{}')
    with patch.object(worker,'STATE',state),patch.object(worker,'execute'),patch.object(worker,'guest'):
     worker.upload(ep,'/isolated','composition')
     with tarfile.open(state/'episode-input.tar')as archive:names=archive.getnames()
-    self.assertIn('script.txt',names);self.assertIn('review/expected-media.json',names);self.assertNotIn('captions/transcript.json',names);self.assertIn('captions/visual-timing.json',names);self.assertIn('research/script-agent.json',names)
+    self.assertIn('script.txt',names);self.assertIn('review/expected-media.json',names);self.assertNotIn('captions/transcript.json',names);self.assertIn('captions/visual-timing.json',names);self.assertIn('visual-direction.md',names);self.assertNotIn('research/script-agent.json',names)
     worker.upload(ep,'/isolated','native-validation')
     with tarfile.open(state/'episode-input.tar')as archive:names=archive.getnames()
     self.assertIn('captions/transcript.json',names);self.assertIn('index.html',names);self.assertIn('motion.js',names)

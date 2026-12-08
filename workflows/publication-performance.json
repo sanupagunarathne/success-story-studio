@@ -1,6 +1,6 @@
 {
   "id": "sssPerformanceV1",
-  "name": "BeyondOrdinary — 03 Performance Analytics",
+  "name": "BeyondOrdinary \u2014 03 Performance Analytics",
   "active": false,
   "nodes": [
     {
@@ -56,7 +56,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "const v=$json.items?.[0];if(!v||v.id!==$('Confirmed publication identity').first().json.videoId)throw new Error('Official video identity missing/mismatched');const number=x=>x===undefined?null:Number(x);return [{json:{grantId:$('Confirmed publication identity').first().json.grantId,provenance:'official-api',metrics:{views:number(v.statistics?.viewCount),likes:number(v.statistics?.likeCount),comments:number(v.statistics?.commentCount)}}}];"
+        "jsCode": "const v=$json.items?.[0];if(!v||v.id!==$('Confirmed publication identity').first().json.videoId)throw new Error('Official video identity missing/mismatched');const number=x=>{if(x===undefined||x===null||x==='')return null;const value=Number(x);if(!Number.isFinite(value)||value<0)throw new Error('Invalid official count');return value;};return [{json:{grantId:$('Confirmed publication identity').first().json.grantId,provenance:'official-api',metrics:{views:number(v.statistics?.viewCount),likes:number(v.statistics?.likeCount),comments:number(v.statistics?.commentCount)}}}];"
       }
     },
     {

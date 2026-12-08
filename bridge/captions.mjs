@@ -33,6 +33,15 @@ async function ownerSpellings(directory,script,raw,audio){
  if(!identityMatches||grant.scope!=='caption-spelling-only'||grant.approvedBy!=='owner'||grant.videoApproval!==false||!Number.isFinite(Date.parse(grant.confirmedAt))||grant.scriptSha256!==sha(script)||grant.transcriptSha256!==sha(raw)||grant.audioSha256!==sha(audio)||grant.sourcesSha256!==sha(await readFile(resolve(directory,'research/sources.json')))||!Array.isArray(grant.spellings)||!grant.spellings.length)throw failure('CAPTION_AUTHORIZATION','Owner spelling authorization does not bind these exact inputs',409);
  const hash=sha(bytes);return {options:{spellings:grant.spellings,authorizationSha256:hash},authorization:{fileSha256:hash,episodeId:grant.episodeId,scope:grant.scope,approvedBy:grant.approvedBy,confirmedAt:grant.confirmedAt,videoApproval:false}};
 }
+async function ownerAudioReview(directory,script,raw,audio){
+ const path=resolve(directory,'captions/owner-audio-review.json');let canonical;
+ try{canonical=await realpath(path);}catch(ex){if(ex.code==='ENOENT')return {options:{},authorization:null};throw ex;}
+ if(canonical!==path)throw failure('CAPTION_AUTHORIZATION','Owner audio review aliases refused',409);
+ const bytes=await readFile(path);if(bytes.length>8192)throw failure('CAPTION_AUTHORIZATION','Excessive owner audio review',409);
+ const grant=JSON.parse(bytes.toString('utf8'));
+ if(grant.episodeId!==basename(directory)||grant.scope!=='caption-audio-review-only'||grant.approvedBy!=='owner'||grant.audioVerified!==true||grant.approvedWordAudible!==true||grant.videoApproval!==false||!Number.isFinite(Date.parse(grant.confirmedAt))||grant.scriptSha256!==sha(script)||grant.transcriptSha256!==sha(raw)||grant.audioSha256!==sha(audio)||grant.sourcesSha256!==sha(await readFile(resolve(directory,'research/sources.json')))||!Array.isArray(grant.words)||!grant.words.length||grant.words.length>2)throw failure('CAPTION_AUTHORIZATION','Owner audio review must confirm audible approved words and bind exact episode/source/script/audio/raw ASR inputs',409);
+ const hash=sha(bytes);return {options:{reviewedWords:grant.words,audioReviewAuthorizationSha256:hash},authorization:{fileSha256:hash,episodeId:grant.episodeId,scope:grant.scope,approvedBy:'owner',confirmedAt:grant.confirmedAt,audioVerified:true,approvedWordAudible:true,videoApproval:false}};
+}
 export function captionLineWidth(text){
  let width=0;for(const char of text)width+=captionGlyphWidths[char.codePointAt(0)-32]??50.6;return width*1.08;
 }
@@ -76,16 +85,16 @@ function nativeMotion(cues,bands){return cues.map(c=>`window.__timelines.main.se
 const STYLE=`.sss-caption{position:absolute!important;left:150px!important;top:1104px;width:600px!important;height:140px!important;padding:12px 16px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column;justify-content:center;align-items:center;z-index:100;opacity:0;visibility:hidden;color:#f5f6f7;background:rgba(8,8,8,.94);border-radius:12px;font:700 46px/1.15 Arial,sans-serif;text-align:center;pointer-events:none}.sss-caption-line{white-space:nowrap;max-width:100%;margin:0}`;
 export async function prepareVisualTiming(directory){
  const script=await readFile(resolve(directory,'script.txt'),'utf8'),raw=await readFile(resolve(directory,'captions/transcript.json'),'utf8'),audio=await readFile(resolve(directory,'assets/narration.wav'));
- const owner=await ownerSpellings(directory,script,raw,audio);
- const words=alignCaptionWords(script,JSON.parse(raw),owner.options);
- const report={scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),boundaryNote:'Original measured spans; split boundaries retain the deterministic alignment audit and are estimates, not new ASR measurements',words};
+ const owner=await ownerSpellings(directory,script,raw,audio),audioReview=await ownerAudioReview(directory,script,raw,audio);
+ const words=alignCaptionWords(script,JSON.parse(raw),{...owner.options,...audioReview.options});
+ const report={scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),boundaryNote:'Original measured spans; estimated splits are labeled. Raw ASR preserves full source intervals; the controller writes the full alignment audit to native-captions.json before render. No raw ASR is supplied to the composer',words:words.map(({text,start,end,estimated})=>({text,start,end,estimated}))};
  await writeFile(resolve(directory,'captions/visual-timing.json'),JSON.stringify(report,null,2));
  return report;
 }
 export async function installCaptions(directory){
  const f=n=>resolve(directory,n),script=await readFile(f('script.txt'),'utf8'),raw=await readFile(f('captions/transcript.json'),'utf8'),audio=await readFile(f('assets/narration.wav'));
- const owner=await ownerSpellings(directory,script,raw,audio);
- const timing=JSON.parse(raw),expected=JSON.parse(await readFile(f('review/expected-media.json'),'utf8')),words=alignCaptionWords(script,timing,owner.options),cues=makeCaptionCues(words,expected.duration);
+ const owner=await ownerSpellings(directory,script,raw,audio),audioReview=await ownerAudioReview(directory,script,raw,audio);
+ const timing=JSON.parse(raw),expected=JSON.parse(await readFile(f('review/expected-media.json'),'utf8')),words=alignCaptionWords(script,timing,{...owner.options,...audioReview.options}),cues=makeCaptionCues(words,expected.duration);
  let html=(await readFile(f('index.html'),'utf8')).replaceAll('\r\n','\n'),motion=(await readFile(f('motion.js'),'utf8')).replaceAll('\r\n','\n');
  html=html.replace(/<!-- SSS_CAPTIONS_START -->[\s\S]*?<!-- SSS_CAPTIONS_END -->\s*/g,'').replace(/\/\* SSS_CAPTION_STYLE_START \*\/[\s\S]*?\/\* SSS_CAPTION_STYLE_END \*\//g,'');
  motion=motion.replace(/\/\* SSS_CAPTION_MOTION_START \*\/[\s\S]*?\/\* SSS_CAPTION_MOTION_END \*\//g,'').trimEnd()+'\n';
@@ -98,7 +107,7 @@ export async function installCaptions(directory){
  const anchor=html.lastIndexOf('</div>\n<script');if(anchor<0)throw failure('INVALID_NATIVE_PATTERN','Root closing element/script loading pattern not found',409);
  html=html.slice(0,anchor)+`<!-- SSS_CAPTIONS_START -->\n${clips}\n<!-- SSS_CAPTIONS_END -->\n`+html.slice(anchor);
  motion+='\n/* SSS_CAPTION_MOTION_START */\n'+nativeMotion(cues,bands)+'\n/* SSS_CAPTION_MOTION_END */\n';
- const report={version:2,alignmentPolicy:"Exact/equivalent groups; bounded audited ASR differences; character-weighted estimated splits",lineWidthPolicy:'conservative-568px',scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),ownerSpellingAuthorization:owner.authorization,fontPx:46,maxLines:2,maxCharactersPerSecond:26,minimumHoldSeconds:1.5,bands,words,cues};
+ const report={version:2,alignmentPolicy:"Exact/equivalent groups; bounded audited ASR differences; character-weighted estimated splits",lineWidthPolicy:'conservative-568px',scriptSha256:sha(script),transcriptSha256:sha(raw),audioSha256:sha(audio),ownerSpellingAuthorization:owner.authorization,...(audioReview.authorization?{ownerAudioReview:audioReview.authorization}:{}),fontPx:46,maxLines:2,maxCharactersPerSecond:26,minimumHoldSeconds:1.5,bands,words,cues};
  await writeFile(f('index.html'),html);await writeFile(f('motion.js'),motion);await writeFile(f('captions/native-captions.json'),JSON.stringify(report,null,2));
  return report;
 }
@@ -106,10 +115,11 @@ export async function validateCaptions(directory){
  const f=n=>resolve(directory,n),report=JSON.parse(await readFile(f('captions/native-captions.json'),'utf8').catch(()=>{throw failure('CAPTIONS_MISSING','Native narration captions are mandatory before rendering',409);}));
  const script=await readFile(f('script.txt'),'utf8'),raw=await readFile(f('captions/transcript.json'),'utf8'),audio=await readFile(f('assets/narration.wav')),html=await readFile(f('index.html'),'utf8'),motion=await readFile(f('motion.js'),'utf8');
  if(report.scriptSha256!==sha(script)||report.transcriptSha256!==sha(raw)||report.audioSha256!==sha(audio))throw failure('CAPTION_INPUT_CHANGED','Caption source bindings changed',409);
- const owner=await ownerSpellings(directory,script,raw,audio);
+ const owner=await ownerSpellings(directory,script,raw,audio),audioReview=await ownerAudioReview(directory,script,raw,audio);
  if(JSON.stringify(report.ownerSpellingAuthorization||null)!==JSON.stringify(owner.authorization))throw failure('CAPTION_AUTHORIZATION','Caption owner spelling audit changed',409);
+ if(JSON.stringify(report.ownerAudioReview||null)!==JSON.stringify(audioReview.authorization))throw failure('CAPTION_AUTHORIZATION','Caption owner audio audit changed',409);
  if(report.lineWidthPolicy!==undefined&&report.lineWidthPolicy!=='conservative-568px')throw failure('CAPTION_READABILITY','Unknown caption width policy',409);
- const expected=JSON.parse(await readFile(f('review/expected-media.json'),'utf8')),words=alignCaptionWords(script,JSON.parse(raw),owner.options),cues=makeCaptionCues(words,expected.duration,{pixelAware:report.lineWidthPolicy==='conservative-568px'});
+ const expected=JSON.parse(await readFile(f('review/expected-media.json'),'utf8')),words=alignCaptionWords(script,JSON.parse(raw),{...owner.options,...audioReview.options}),cues=makeCaptionCues(words,expected.duration,{pixelAware:report.lineWidthPolicy==='conservative-568px'});
  const bands=placementBands(html);
  if(JSON.stringify(words)!==JSON.stringify(report.words)||JSON.stringify(bands)!==JSON.stringify(report.bands)||JSON.stringify(cues)!==JSON.stringify(report.cues)||report.fontPx!==46||!html.includes(STYLE))throw failure('CAPTION_READABILITY','Caption content/timing/style differs from validated native pattern',409);
  const blocks=[...html.matchAll(/<!-- SSS_CAPTIONS_START -->([\s\S]*?)<!-- SSS_CAPTIONS_END -->/g)],styles=[...html.matchAll(/\/\* SSS_CAPTION_STYLE_START \*\/([\s\S]*?)\/\* SSS_CAPTION_STYLE_END \*\//g)],moves=[...motion.matchAll(/\/\* SSS_CAPTION_MOTION_START \*\/([\s\S]*?)\/\* SSS_CAPTION_MOTION_END \*\//g)];

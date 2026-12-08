@@ -58,7 +58,14 @@ export function alignCaptionWords(script,transcript,options={}){
  for(const entry of entries){
   const {scriptIndex,sourceIndex,approvedText,observedText,start,end}=entry,key=scriptIndex+':'+sourceIndex,w=transcript[sourceIndex];
   if(!Number.isInteger(scriptIndex)||!Number.isInteger(sourceIndex)||approved.has(key)||spoken[scriptIndex]!==approvedText||!w||w.text!==observedText||w.start!==start||w.end!==end||!/^\p{Lu}[\p{L}]+$/u.test(approvedText)||normal(approvedText).length<4||!/^[\p{L}]+$/u.test(observedText))throw failure('CAPTION_AUTHORIZATION','Owner spelling entry differs from exact approved word or measured interval',409);
-  approved.set(key,true);
+  approved.set(key,{kind:'owner-reviewed-name-asr',authorizationSha256:options.authorizationSha256,cost:3});
+ }
+ const reviewed=options.reviewedWords||[];
+ if(!Array.isArray(reviewed)||entries.length+reviewed.length>2||reviewed.length&&!/^[a-f0-9]{64}$/.test(options.audioReviewAuthorizationSha256||''))throw failure('CAPTION_AUTHORIZATION','Invalid owner audio review',409);
+ for(const entry of reviewed){
+  const {scriptIndex,sourceIndex,approvedText,observedText,start,end}=entry,key=scriptIndex+':'+sourceIndex,w=transcript[sourceIndex];
+  if(!Number.isInteger(scriptIndex)||!Number.isInteger(sourceIndex)||approved.has(key)||spoken[scriptIndex]!==approvedText||!w||w.text!==observedText||w.start!==start||w.end!==end||numberText(approvedText.replace(/[.,!?;:]$/,''))!==null||numberText(observedText.replace(/[.,!?;:]$/,''))!==null||!/^\p{L}+(?:['’]\p{L}+)*[.,!?;:]?$/u.test(approvedText)||!/^\p{L}+(?:['’]\p{L}+)*[.,!?;:]?$/u.test(observedText))throw failure('CAPTION_AUTHORIZATION','Audio review must bind one exact approved word and measured ASR interval; number/phrase overrides are refused',409);
+  approved.set(key,{kind:'owner-reviewed-word-asr',authorizationSha256:options.audioReviewAuthorizationSha256,cost:3});
  }
  const table=Array.from({length:n+1},()=>Array(m+1).fill(null));table[0][0]={cost:0};
  const scriptGroups=spoken.map((_,i)=>Array.from({length:6},(_,k)=>spoken.slice(i,i+k+1))),asrGroups=transcript.map((_,i)=>Array.from({length:6},(_,k)=>transcript.slice(i,i+k+1).map(w=>w.text)));
@@ -66,14 +73,14 @@ export function alignCaptionWords(script,transcript,options={}){
   const previous=table[i][j];if(!previous)continue;
   for(let a=1;a<=Math.min(6,n-i);a++)for(let b=1;b<=Math.min(6,m-j);b++){
    if(a>1&&b>1)continue;
-   const match=relation(scriptGroups[i][a-1],asrGroups[j][b-1])||(a===1&&b===1&&approved.has(i+':'+j)?{kind:'owner-reviewed-name-asr',cost:3}:null);if(!match)continue;
+   const match=relation(scriptGroups[i][a-1],asrGroups[j][b-1])||(a===1&&b===1?approved.get(i+':'+j):null);if(!match)continue;
    const cost=previous.cost+match.cost+.03*(a+b-2),old=table[i+a][j+b];
-   if(!old||cost<old.cost-1e-9)table[i+a][j+b]={cost,i,j,a,b,kind:match.kind};
+   if(!old||cost<old.cost-1e-9)table[i+a][j+b]={cost,i,j,a,b,kind:match.kind,...(match.authorizationSha256?{authorizationSha256:match.authorizationSha256}:{})};
   }
  }
  if(!table[n][m])throw failure('CAPTION_ALIGNMENT','Unmatched narration/transcript content; no omissions or unrelated substitutions admitted',409);
  const groups=[];let i=n,j=m;while(i||j){const g=table[i][j];groups.unshift(g);i=g.i;j=g.j;}
- for(const key of approved.keys())if(!groups.some(g=>g.kind==='owner-reviewed-name-asr'&&g.i+':'+g.j===key))throw failure('CAPTION_AUTHORIZATION','Owner spelling mapping was not consumed at its exact bound position',409);
+ for(const [key,review]of approved)if(!groups.some(g=>g.kind===review.kind&&g.i+':'+g.j===key))throw failure('CAPTION_AUTHORIZATION','Owner mapping was not consumed at its exact bound position',409);
  const fuzzy=groups.filter(g=>g.kind!=='equivalent');
  if(fuzzy.reduce((sum,g)=>sum+g.a,0)>Math.min(8,Math.max(1,Math.floor(n*.05))))throw failure('CAPTION_ALIGNMENT','Significant transcription mismatch requires review',409);
  for(let k=0;k<groups.length;k++)if(groups[k].kind!=='equivalent'&&((k>0&&groups[k-1].kind!=='equivalent')||(k+1<groups.length&&groups[k+1].kind!=='equivalent')||groups[k].kind==='contextual-asr'&&(k===0||k===groups.length-1)))throw failure('CAPTION_ALIGNMENT','Unanchored or consecutive transcription differences require review',409);
@@ -84,7 +91,7 @@ export function alignCaptionWords(script,transcript,options={}){
   for(let k=0;k<g.a;k++){
    const from=k===0?start:words.at(-1).end;used+=weights[k];const to=k===g.a-1?end:Number((start+(end-start)*used/total).toFixed(6));
    if(to<=from)throw failure('CAPTION_TIMING','Merged interval too short to subdivide safely',409);
-   words.push({text:text[k],start:from,end:to,originalText:source.map(w=>w.text).join(' '),sourceFirst:g.j,sourceLast:g.j+g.b-1,sourceIntervals:source.map(w=>({text:w.text,start:w.start,end:w.end})),alignment:g.kind,...(g.kind==='owner-reviewed-name-asr'?{ownerAuthorizationSha256:options.authorizationSha256}:{}),estimated:g.a>1,estimateMethod:g.a>1?'character-weighted subdivision of measured outer boundaries':null});
+   words.push({text:text[k],start:from,end:to,originalText:source.map(w=>w.text).join(' '),sourceFirst:g.j,sourceLast:g.j+g.b-1,sourceIntervals:source.map(w=>({text:w.text,start:w.start,end:w.end})),alignment:g.kind,...(g.authorizationSha256?{ownerAuthorizationSha256:g.authorizationSha256}:{}),estimated:g.a>1,estimateMethod:g.a>1?'character-weighted subdivision of measured outer boundaries':null});
   }
  }
  return words;

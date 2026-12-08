@@ -15,3 +15,35 @@ test('manual platform receipts are labeled owner-reported, never official API su
 
 
 test('a modified manual preview package cannot receive upload authorization',async t=>{const {config,id,dir,reviewId}=await fixture(t);config.publishingEnabled=true;const p=await publicationStage('prepare',setup(id),config);await writeFile(resolve(dir,'review/owner-decisions',reviewId+'.json'),JSON.stringify({decision:'approve',outputSha256:p.outputSha256}));await writeFile(resolve(p.packageDirectory,'cover.jpg'),'tampered preview');await assert.rejects(publicationStage('authorize',auth(p),config),{code:'STALE_PACKAGE'});});
+
+
+test('unexpected public visibility is preserved for reconciliation, never treated as authorized publication',async t=>{
+ const {config,id,dir,reviewId}=await fixture(t);config.publishingEnabled=true;
+ const p=await publicationStage('prepare',setup(id),config);
+ await writeFile(resolve(dir,'review/owner-decisions',reviewId+'.json'),JSON.stringify({decision:'approve',outputSha256:p.outputSha256}));
+ const g=await publicationStage('authorize',auth(p),config);
+ await publicationStage('claim',{grantId:g.grantId,accountId:g.destination},config);
+ const receipt=await publicationStage('confirm',{grantId:g.grantId,accountId:g.destination,platformId:'abcdefghijk',actualVisibility:'public',platformStatus:'processed'},config);
+ assert.equal(receipt.status,'needs_reconciliation');assert.equal(receipt.platformId,'abcdefghijk');assert.equal(receipt.expectedVisibility,'private');
+ await assert.rejects(publicationStage('claim',{grantId:g.grantId,accountId:g.destination},config),{code:'UPLOAD_ALREADY_CLAIMED'});
+});
+
+
+test('native Meta claims require public-now numeric destinations and preserve strict confirmation and duplicate protection',async t=>{
+ const {config,id,dir,reviewId}=await fixture(t);config.publishingEnabled=true;
+ for(const platform of ['facebook','instagram']){
+  const p=await publicationStage('prepare',{...setup(id),platform,destination:'123456789012345',visibility:'public'},config);
+  await writeFile(resolve(dir,'review/owner-decisions',reviewId+'.json'),JSON.stringify({decision:'approve',outputSha256:p.outputSha256}));
+  const g=await publicationStage('authorize',auth(p),config);
+  await assert.rejects(publicationStage('claim',{grantId:g.grantId,accountId:'wrong-account'},config),{code:'ACCOUNT_MISMATCH'});
+  await publicationStage('claim',{grantId:g.grantId,accountId:g.destination},config);
+  const confirmed={grantId:g.grantId,accountId:g.destination,platformId:'234567890123456',actualVisibility:'public',platformStatus:'published',url:platform==='facebook'?'https://www.facebook.com/reel/234567890123456':'https://www.instagram.com/reel/example/'};
+  await assert.rejects(publicationStage('confirm',{...confirmed,url:'https://evil.test/reel/example'},config),{code:'PUBLICATION_NOT_CONFIRMED'});
+  await assert.rejects(publicationStage('confirm',{...confirmed,platformId:'arbitrary'},config),{code:'PUBLICATION_NOT_CONFIRMED'});
+  const receipt=await publicationStage('confirm',confirmed,config);assert.equal(receipt.status,'published');assert.equal(receipt.provenance,'official-api');
+  await assert.rejects(publicationStage('claim',{grantId:g.grantId,accountId:g.destination},config),{code:'UPLOAD_ALREADY_CLAIMED'});
+ }
+ const p=await publicationStage('prepare',{...setup(id),platform:'facebook',destination:'123456789012345'},config);
+ const g=await publicationStage('authorize',auth(p),config);
+ await assert.rejects(publicationStage('claim',{grantId:g.grantId,accountId:g.destination},config),{code:'PLATFORM_CONFIGURATION_REQUIRED'});
+});

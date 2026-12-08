@@ -1,6 +1,6 @@
 {
   "id": "sssPublishingV1",
-  "name": "BeyondOrdinary — 02 Publishing",
+  "name": "BeyondOrdinary \u2014 02 Publishing",
   "active": false,
   "nodes": [
     {
@@ -268,7 +268,7 @@
         "binaryProperty": "data",
         "options": {
           "description": "={{$('Claim upload once').first().json.metadata.description}}",
-          "tags": "SuccessStoryStudio,SuccessStory,Shorts",
+          "tags": "BeyondOrdinary,SuccessStory,Shorts",
           "privacyStatus": "private",
           "selfDeclaredMadeForKids": "={{$('Claim upload once').first().json.madeForKids}}",
           "notifySubscribers": false

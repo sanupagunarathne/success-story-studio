@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([ValidateRange(30,600)][int]$ReadinessSeconds=180,[switch]$CheckOnly)
+param([ValidateRange(30,600)][int]$ReadinessSeconds=180,[switch]$CheckOnly,[switch]$EnableDailyProduction,[switch]$EnablePublishing)
 $ErrorActionPreference='Stop'
 function Test-DockerReady {
  $savedPreference=$ErrorActionPreference
@@ -17,7 +17,10 @@ try {
  Set-Location -LiteralPath $project
  $env:SSS_MICROVM_ENABLED='1'
  $env:BRIDGE_HOST='127.0.0.1'
- $env:SSS_PUBLISHING_ENABLED='0'
+ # Explicit operator switches are required; a private .env cannot activate work accidentally.
+ $env:SSS_DAILY_ENABLED=if($EnableDailyProduction){'1'}else{'0'}
+ $env:SSS_PUBLISHING_ENABLED=if($EnablePublishing){'1'}else{'0'}
+ $env:SSS_ALLOW_ALTERNATIVE_TOPIC='0'
  $launched=$false
  $deadline=[DateTime]::UtcNow.AddSeconds($ReadinessSeconds)
  if(!(Test-DockerReady)){
@@ -65,6 +68,8 @@ try {
   if([DateTime]::UtcNow -ge $deadline){throw 'Service readiness deadline exceeded. Check retained logs; no production started.'}
   Start-Sleep -Seconds 5
  }while($true)
+ & node --env-file-if-exists=.env scripts/bridge-control.mjs configuration
+ if($LASTEXITCODE -ne 0){throw 'Existing bridge flags differ from this startup request. Drain/stop it safely before changing activation; no flags were changed.'}
  & node --env-file-if-exists=.env scripts/bridge-control.mjs preflight
  if($LASTEXITCODE -ne 0){throw 'Secure runtime preflight failed; production refused.'}
  # Verify Docker-to-host connectivity, not just host health.
@@ -72,7 +77,7 @@ try {
  if($LASTEXITCODE -ne 0){throw 'Connectivity probe could not be staged.'}
  & docker exec n8n node /tmp/beyondordinary-health.cjs | Out-Null
  if($LASTEXITCODE -ne 0){throw 'n8n cannot reach the loopback bridge.'}
- Write-Output 'BeyondOrdinary ready. Publishing disabled. Daily catch-up requires separately enabled n8n scheduling.'
+ Write-Output "BeyondOrdinary ready. Daily enabled: $($EnableDailyProduction.IsPresent). Publishing enabled: $($EnablePublishing.IsPresent). n8n scheduling and version-bound upload authorization remain separate gates."
 }finally{
  $guard.Dispose()
 }
