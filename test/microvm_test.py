@@ -55,7 +55,7 @@ class ScriptCorrectionRecovery(unittest.TestCase):
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.ep=pathlib.Path(self.temp.name)
   (self.ep/'research').mkdir();(self.ep/'review').mkdir()
-  self.original={'narration':'Valid original narration.','description':'Unsupported mechanism.','claims':[]}
+  self.original={'narration':'Valid original narration.','description':'Unsupported mechanism.','claims':[], 'visualDirection':[{'narrationAnchor':'Valid original narration.','depictionType':'conceptual','character':'anonymous stickman'}]}
   for name,data in [('script-agent.json',self.original),('script-review.json',{'supported':False,'issues':['Mechanism not established by source 1.']}),('sources.json',[{'id':1,'text':'Saved primary evidence only.'}])]:
    (self.ep/'research'/name).write_text(json.dumps(data))
   self.authors=[];self.accept=True;self.defer_once=False
@@ -97,6 +97,37 @@ class QuotaAdmission(unittest.TestCase):
   data={'mode':'oauth','credits':{'has_credits':False,'balance':'0'},'limits':{'allowed':False,'limit_reached':True,'primary_window':{'used_percent':10},'secondary_window':{'used_percent':20}}}
   with patch.object(worker,'author_network'),patch.object(worker,'guest',return_value=data):
    with self.assertRaisesRegex(RuntimeError,'QUOTA_REVIEW_REQUIRED'):worker.quota()
+
+class VisualDirectionAdmission(unittest.TestCase):
+ def test_conceptual_actor_cannot_be_named_researcher(self):
+  draft={'narration':'A supported finding.','visualDirection':[{'narrationAnchor':'supported finding','depictionType':'conceptual','character':'Gary Ruvkun'}]}
+  with self.assertRaisesRegex(RuntimeError,'ANONYMOUS_CONCEPTUAL_ACTOR_REQUIRED'):worker.validate_visual_direction(draft,[])
+  draft['visualDirection'][0]['character']='anonymous stickman'
+  worker.validate_visual_direction(draft,[])
+ def test_historical_quote_and_narration_anchor_are_required(self):
+  draft={'narration':'A supported finding.','visualDirection':[{'narrationAnchor':'supported finding','depictionType':'historical','sourceId':1,'quote':'An exact source passage proving the action.'}]}
+  sources=[{'id':1,'text':'An exact source passage proving the action.'}]
+  worker.validate_visual_direction(draft,sources)
+  draft['visualDirection'][0]['quote']='An invented passage claiming an action.'
+  with self.assertRaisesRegex(RuntimeError,'HISTORICAL_ACTION_EVIDENCE_REQUIRED'):worker.validate_visual_direction(draft,sources)
+  draft['visualDirection'][0]['narrationAnchor']='Unrelated words'
+  with self.assertRaisesRegex(RuntimeError,'VISUAL_ANCHOR_REQUIRED'):worker.validate_visual_direction(draft,sources)
+
+class ScriptTimeoutRecovery(unittest.TestCase):
+ def test_only_timeout_can_recover_complete_saved_draft_without_another_call(self):
+  with tempfile.TemporaryDirectory()as tmp:
+   ep=pathlib.Path(tmp);(ep/'review').mkdir();(ep/'research').mkdir();(ep/'research/sources.json').write_text('[]')
+   draft={'narration':' '.join(['word']*170),'title':'Complete title','description':'Complete description','uncertainClaims':[],'claims':[{'sentence':'still needs independent factual review'}],'visualDirection':[{'narrationAnchor':'word','depictionType':'conceptual','character':'anonymous stickman'}]}
+   def pull(remote,local,maximum):local.write_text(json.dumps(draft))
+   error=RuntimeError('bounded timeout');error.returncode=124
+   with patch.object(worker,'ai',side_effect=error)as author,patch.object(worker,'pull_file',side_effect=pull):
+    worker.script_author(ep,'/isolated','script','prompt');self.assertEqual(author.call_count,1)
+   with patch.object(worker,'ai',side_effect=RuntimeError('AUTHENTICATION_FAILED')),patch.object(worker,'pull_file')as saved:
+    with self.assertRaisesRegex(RuntimeError,'AUTHENTICATION_FAILED'):worker.script_author(ep,'/isolated','script','prompt')
+    saved.assert_not_called()
+   draft['narration']='Incomplete.'
+   with patch.object(worker,'ai',side_effect=error),patch.object(worker,'pull_file',side_effect=pull):
+    with self.assertRaisesRegex(RuntimeError,'INCOMPLETE_TIMEOUT_DRAFT'):worker.script_author(ep,'/isolated','script','prompt')
 
 
 class NativeDiagnostics(unittest.TestCase):

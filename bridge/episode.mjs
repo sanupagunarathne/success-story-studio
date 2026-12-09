@@ -15,6 +15,7 @@ import {randomUUID} from 'node:crypto';
 import {admitNative,requirePreRender} from './pre-render.mjs';
 import {validateCaptions,prepareVisualTiming} from './captions.mjs';
 import { microvmStage } from './microvm.mjs';
+import {narrationSpeedPlan} from './narration-speed.mjs';
 const allowed=new Set(['preflight','init','research','script','narration','timing','composition','render','verify','review']);
 export function visualReviewInputs(mainMarkup,thumbnailMarkup,motionSource,design){
  if([mainMarkup,thumbnailMarkup,motionSource,design].some(value=>typeof value!=='string'||Buffer.byteLength(value)>262144))throw failure('VISUAL_PACKET_TOO_LARGE','Full visual context exceeds the bounded critic packet',409);
@@ -121,7 +122,10 @@ export async function episodeStage(stage,body,config) {
    const brief=await json('brief.json');if(!['am_adam','af_nova'].includes(brief.voice)||!Number.isFinite(brief.speed)||brief.speed<.85||brief.speed>1.15)throw failure('INVALID_BRIEF','Use a retained voice and speed within 0.85-1.15',409);
    if(await stat(file('assets/narration.wav')).catch(()=>null)){const receipt=await json('review/narration-receipt.json');if(receipt.audioSha256!==sha(await readFile(file('assets/narration.wav'))))throw failure('INPUT_CHANGED','Narration changed',409);return {...receipt,cached:true};}
    if(!ttsReady(await checkDependencies(config)))throw failure('DEPENDENCY_UNAVAILABLE','Existing native TTS dependencies are required; no download attempted',503);
-   result=await createTtsJob({topic:brief.topic,narration:await readFile(file('script.txt'),'utf8'),voice:brief.voice||'am_adam',speed:brief.speed||.95},{...config,env});
+   const narration=await readFile(file('script.txt'),'utf8');
+   const speedPlan=await narrationSpeedPlan(episodes,narration.trim().split(/\s+/u).length,brief.voice,brief.speed);
+   await save('review/narration-speed-plan.json',speedPlan);
+   result=await createTtsJob({topic:brief.topic,narration,voice:brief.voice,speed:speedPlan.speed},{...config,env});
    await copyFile(result.audioPath,file('assets/narration.wav'));
    await save('review/narration-job.json',result);result.audioSha256=sha(await readFile(file('assets/narration.wav')));
    if(result.durationSeconds<59||result.durationSeconds>88)throw failure('DURATION_REVIEW_REQUIRED','Actual narration falls outside the production duration band; manual script/speed review required',409);

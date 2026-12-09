@@ -1,6 +1,10 @@
 # BeyondOrdinary ? launch preparation
 
 Public brand: **BeyondOrdinary**. **Extraordinary stories. Real people.**
+Current operations: [private-upload form and reusable reliability changes](docs/PRODUCTION-RELIABILITY.md).
+Original008 is creatively approved; execution72 awaits separate upload authority.
+Owner requested form preparation only, so publishing/scheduling stay off.010
+stopped before narration; no010 retry or011 is authorized.
 The internal Success Story Studio repository and native architecture are retained.
 Latest checkpoint: the single authorized [Episode009 recovery](docs/FINAL-PRODUCTION-LAUNCH.md) produced separate narration/timing but failed duration and strict in/and alignment. No more generation followed. Original verified Episode008 is prepared as a private YouTube test candidate, subject to owner creative acceptance and separate exact upload authorization. The consolidated report contains activation commands and platform actions; scheduling and publishing remain off.
 Current permanent creative direction is [character-driven storytelling](docs/CHARACTER-STORYTELLING.md), from discovery and writing through native composition and independent review. The authorized [Episode008 visual revision](docs/EPISODE008-VISUAL-REVISION.md) stopped at creative review before rendering; its original delivery below remains preserved.

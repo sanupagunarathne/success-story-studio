@@ -1,0 +1,80 @@
+# Controlled launch and production reliability
+
+Original Episode008 has owner creative acceptance for its original hash only.
+Execution72 is the separate native private-upload authorization wait, bound to
+manifest `64889aa0f11ff12f9b337f269d22d92b9f6e97a224bc7debd2163fd2044a9162`,
+channel `UC9qLDryTv9ue1bNQ5Fkxn1A`, private visibility, no schedule and supplied
+thumbnail. Its verified private link is stored locally in
+`.cache/launch-operations/episode008-private-form.json`. The owner subsequently
+selected **prepare the form only; do not upload**. Keep publishing disabled and
+do not submit/resume72 or enable its side effects without new authorization.
+Form71 was submitted while publishing remained off; the bridge refused it with
+PUBLISHING_DISABLED before any grant/claim/upload.71 remains preserved as failed;
+72 replaces only the preparation wait. No upload retry occurred.
+The imported publishing configuration was read back against its exact nodes,
+connections and credential references; it remains inactive. No upload occurred.
+
+## Evidence and permanent changes
+
+| Saved failure | Reusable cause | Change and remaining limit |
+| --- | --- | --- |
+|008 visual revision rejected staging/contact; original008 authoring needed its correction | Complex supporting art competed with enacted character actions; duplicated prose and planned beats could obscure actual implementation | Composer identity guidance shortened and clarified. Existing complete-main/motion-first, thumbnail-next, last60s checks, enacted-ID beat audit and contact/staging critic retained. No increased authoring limits; creative outcome still needs a fresh authorized run |
+|009 both narrations produced ambiguous in/and; Nova replacement58.036s missed59s floor | Fixed speed despite voice-dependent duration; weak unstressed speech can remain ambiguous to tiny.en | Future speed uses median measured same-voice seconds/word, normalized by speed and deduplicated by job ID, targeting70s within approved0.85–1.15. Saved inputs remain unchanged. Writer asks for explicit nouns, short clear sentences and natural spoken numbers. Actual duration59–88s and strict alignment still gate production; estimates cannot guarantee pronunciation or timing |
+|010 initial review rejected named-person gestures and demanded original papers; correction timed out180s | Narration, historical depictions and symbolic actions were not explicitly separated; critic source-category overreach; correction rewrites/context churn | Writer explicitly distinguishes factual claims, historical directions and conceptual directions. Before critic, deterministic checks require exact narration anchors, anonymous conceptual actors, or historical sourceId/exact quote. Independent critic still decides whether quotes actually support the action. Official institutional accounts can support what they report; unsupported scientific mechanisms still fail |
+|010 correction timeout hid useful diagnostics in a source-text tail | Failed subprocess output was not retained as a dedicated evidence log; script saved-file recovery differed from composition recovery | Failed authoring now retains bounded output and explicit timeout classification. Only genuine timeouts may recover an already-saved complete JSON draft; word count, claims and visual declarations must pass before the unchanged independent critic. Auth/quota/security failures never enter recovery. No new call or receipt reset |
+
+Writer, critic and correction prompts are shorter and task-specific. The critic
+gets full saved evidence; composer still gets only compact approved-word timing
+and separate direction, never raw ASR or duplicated research/claims. Corrections
+preserve valid narration for visual/metadata-only defects and write complete JSON
+before refinement. No planning runtime or animation engine was introduced.
+
+Stickmen remain primary actors:80–90% appropriate meaningful presence,>=75%
+character-driven scenes,20–30 meaningful beats/minute, articulated motion/contact
+and diverse cinematic staging. Symbolic actions use anonymous stickmen with a
+persistent conceptual label; they must not imply undocumented named-person actions
+or unsupported mechanics. Static figures, decorative loops and camera drift do
+not earn storytelling credit. Creative critic/source estimates remain distinct
+from finished playback and owner acceptance.
+
+No new TTS, transcription, inference or render was run to validate these changes.
+Episode009's mismatch is not fixed, Episode010 remains failed in execution70,
+and008's rejected visual revision remains rejected. No011 or010 resume is
+authorized. Predictive calibration and tests reduce known failure risks; sustained
+daily reliability and the mandatory creative direction remain live-unproven.
+
+## Launch actions
+
+1. Owner grants the exact private-test authorization when ready. Then drain/restart
+   with `Start-BeyondOrdinary.ps1 -EnablePublishing`, keeping daily production off,
+   and open the existing72 form. Owner confirms authorize-upload, rights, audience
+   and synthetic disclosure. Do not create another execution/upload claim merely
+   because the form is pending. Check form/package hashes again before submission.
+2. After upload, verify official video ID/channel, processed/private status, exact
+   metadata, audience/disclosure and actual cover. Run existing performance reads;
+   unavailable fields remain null. No official upload statistics exist yet.
+3. Public release requires separate authorization for that same official video ID
+   and channel. Change the existing private video in Studio; never rerun upload
+   to change visibility. Preserve private grant/receipt and archive public consent
+   separately. See [release procedure](FINAL-PRODUCTION-LAUNCH.md).
+4. Windows logon/08:55 readiness XML remains prepared, native-validated and disabled;
+   no task is registered.09:00 production, current-day recovery/deduplication and
+   local/n8n notifications reuse existing implementation. Persistent activation
+   requires separate owner authorization; it is not part of this continuation.
+5. Latest saved read-only Analytics execution69 still reports unavailable/no rows,
+   with no specific error reason in its summary. Earlier service-disabled evidence
+   alone cannot establish today's exact cause. Owner enables Analytics in the
+   OAuth client's Google project and checks `youtube.readonly` plus
+   `yt-analytics.readonly`, then runs the existing GET-only audit. No scope or
+   credential was changed here. Data API confirmation/basic statistics do not
+   depend on extended Analytics reports.
+6. Meta exports remain prepared/unimported. Complete actual Page/professional
+   account IDs, Facebook Login for Business, app permissions/roles/PPA and n8n-only
+   credentials before any connection or exact public-destination authorization.
+   Follow [Meta setup](META-REELS.md). TikTok remains manual. Neither delays the
+   YouTube private test.
+
+Tests:107 Node +20 Python passed, including conceptual actor/historical quote
+admission, timeout-only saved-file recovery, incomplete/auth failures and
+same-voice calibration/deduplication. Existing caption mismatch, offline execution,
+immutable approval/upload claims and review-version regressions remain passing.
