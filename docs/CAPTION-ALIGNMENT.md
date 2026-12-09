@@ -4,6 +4,14 @@
 
 Matching covers Unicode normalization/capitalization/punctuation, hyphens and compound terms, split/merged proper names, explicit unambiguous English contractions, cardinal numbers, common spoken years, decimals, percentages and basic dollar/pound/euro expressions. Unknown or ambiguous forms stop instead of guessing. The approved script file and displayed tokens retain their original spelling/punctuation.
 
+Terminal clause commas now normalize before numerical parsing, so approved
+`twenty twenty-four,` can match measured `2024,` using the existing spoken-year
+rule. Interior malformed separators and different numbers still fail. A merged
+year interval keeps its exact outer bounds and labels estimated word splits.
+Geoffrey/Jeffrey is not a global spelling exception: Episode011 uses an explicit
+owner-confirmed audio/spelling grant bound to the original6.00–6.31s interval and
+exact script, evidence, audio and raw-transcript hashes.
+
 Limited ASR orthography/name differences are explicitly recorded, not hidden. Hyphenated compounds require matching phonetic codes, at most two edits and25% distance; arbitrary fuzzy ordinary-word substitutions are refused; proper names additionally require matching phonetic codes (at most two edits/40%). Only the short an/and and it/at confusions are admitted, with neighboring equivalent groups. Consecutive differences stop. Total non-equivalent approved words may not exceed5% (at most8; one allowed for short inputs). These bounded heuristics are not a semantic/factual verifier; source-grounded script approval remains required. Unrelated speech, significant differences and incorrect numbers stop.
 
 Every aligned word records source indices, original text and unmodified source intervals, match classification and whether its boundaries are estimated. One-to-one retains exact times. A compound spanning ASR words retains the first measured start and final measured end, with every original interval kept in the audit. For multiple approved words merged into one ASR interval, deterministic character-length weights subdivide only that interval (six-decimal seconds); the measured outer boundaries remain exact. `estimated` and `estimateMethod` explicitly identify these cases. Such estimates are not measured per-word timestamps.

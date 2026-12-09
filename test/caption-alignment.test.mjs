@@ -10,6 +10,20 @@ test('compound split and merged name coexist without positional drift',()=>{equi
 test('unambiguous contractions support both directions',()=>{equivalent("We don\u2019t know why they won't stop.",'We do not know why they will not stop.');equivalent('We do not stop.',"We don't stop.");equivalent('I am ready.',"I'm ready.");});
 test('numbers, years, decimals, percentages and currency match spoken equivalents',()=>{for(const [a,b]of [['21 objects','twenty one objects'],['2025 discoveries','two thousand twenty five discoveries'],['2025 discoveries','twenty twenty five discoveries'],['2.5 units','two point five units'],['100 items','one hundred items'],['121 items','one hundred and twenty one items'],['25% capacity','twenty five percent capacity'],['$20 remains','twenty dollars remains'],['\u00a320 remains','twenty pounds remains'],['\u20ac20 remains','twenty euros remains'],['-5 degrees','minus five degrees'],['0.5 units','point five units']])equivalent(a,b);});
 test('proper-name ASR spelling is bounded and explicitly audited',()=>{const w=equivalent('Omar Yaghi makes a measured contribution to this story.', 'Omar Yagai makes a measured contribution to this story.');assert.equal(w[1].alignment,'proper-name-asr');assert.equal(w[1].originalText,'Yagai');});
+
+test('terminal clause commas preserve spoken-year equivalence without changing the number or measured outer spans',()=>{
+ const w=equivalent('In twenty twenty-four, the result was recognized.','In 2024, the result was recognized.');
+ assert.equal(w[1].estimated,true);assert.equal(w[1].start,.6);assert.equal(w[2].end,1.2);assert.equal(w[1].originalText,'2024,');
+ equivalent('There were 1,234, with more recorded later.','There were one thousand two hundred thirty four, with more recorded later.');
+ for(const [a,b]of [['In twenty twenty-four, it worked.','In 2025, it worked.'],['There were 1,5, samples.','There were 15, samples.']])assert.throws(()=>alignCaptionWords(a,spans(b)),{code:'CAPTION_ALIGNMENT'});
+});
+
+test('Geoffrey/Jeffrey remains an explicit audio-reviewed name mapping, not a global phonetic substitution',()=>{
+ const script='The scientist Geoffrey Hinton studied this problem.',raw=spans('The scientist Jeffrey Hinton studied this problem.');
+ assert.throws(()=>alignCaptionWords(script,raw),{code:'CAPTION_ALIGNMENT'});
+ const options={authorizationSha256:'b'.repeat(64),spellings:[{scriptIndex:2,sourceIndex:2,approvedText:'Geoffrey',observedText:'Jeffrey',start:1.2,end:1.8}]};
+ const w=alignCaptionWords(script,raw,options);assert.equal(w[2].text,'Geoffrey');assert.equal(w[2].alignment,'owner-reviewed-name-asr');assert.equal(w[2].start,1.2);assert.equal(w[2].end,1.8);
+});
 test('unambiguous article-cardinal numbers and British spelling preserve approved display words',()=>{
  const w=equivalent('A hundred judgments were recorded.','100 judgements were recorded.');assert.equal(w[0].estimated,true);assert.equal(w[1].sourceFirst,0);assert.equal(w[2].alignment,'equivalent');
  equivalent('a thousand samples','1000 samples');assert.throws(()=>alignCaptionWords('a hundred samples',spans('one thousand samples')),{code:'CAPTION_ALIGNMENT'});

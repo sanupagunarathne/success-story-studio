@@ -1,5 +1,36 @@
 # Controlled launch and production reliability
 
+Latest authorized completion attempt after639e1ef: terminal clause commas now
+normalize before existing numeric/year equivalence.109 Node regressions passed,
+including wrong-year/malformed-number rejection and default Geoffrey/Jeffrey
+rejection. Owner listened to the existing6.00–6.31s name excerpt and authorized
+only the hash-bound Geoffrey spelling.011 caption admission now covers183 words/
+182 original intervals,30 cues, minimum1.52s hold and maximum21.12 characters/s.
+Exact approved script/research/audio/raw ASR were reused unchanged.
+
+The same011 job resumed only at composition. Both existing authoring calls timed
+out (300.500s/180.468s); saved main/thumbnail passed offline native validation.
+The single independent visual critic then timed out120.344s. One offline
+inspection confirmed no saved review JSON exists. No additional AI call, render,
+finished MP4, creative acceptance or owner form followed. All native source,
+failed attempts and diagnostic evidence remain preserved. Another critic call
+requires separate authorization; do not reset receipts or infer approval from
+partial critic commentary. No further production runs are authorized.
+
+For original008 ZHbhF4HzQHc, the authorized status update returned
+containsSyntheticMedia:true in its official write response while preserving
+private visibility, audience, license and embedding/statistics settings. A later
+videos.list read omits this field by API design; it is not evidence of failure.
+[Official field semantics](https://developers.google.com/youtube/data/reference/rest/v3/videos).
+The subsequent channel guard still returned eligible and stopped before a
+thumbnail POST. Correct-channel Intermediate features Enabled remains the owner
+account action. No OAuth changes, duplicate upload, public release or schedule
+activation occurred. The audit was restored to its original inactive definition;
+publishing/daily flags stayed false. Saved Analytics audit74 specifically reports
+SERVICE_DISABLED for project608522212895: enable YouTube Analytics API in that
+OAuth client's project before reviewing read-only scopes. Meta permissions/account
+setup and manual TikTok remain independent prerequisites, not authorizations.
+
 Latest reconciliation afterb6b2141: official API reads confirm original008 video
 `ZHbhF4HzQHc`, channel`UC9qLDryTv9ue1bNQ5Fkxn1A`, processing succeeded,
 private visibility, exact title/description, not-made-for-kids, and zero

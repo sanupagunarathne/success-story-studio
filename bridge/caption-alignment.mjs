@@ -6,7 +6,7 @@ const small='zero one two three four five six seven eight nine ten eleven twelve
 const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 const spellings={judgement:'judgment',judgements:'judgments'};
 function numberText(text){
- const cleaned=text.normalize('NFKC').toLowerCase().replace(/[.!?;:]$/,'').trim();
+ const cleaned=text.normalize('NFKC').toLowerCase().replace(/[,.!?;:]$/,'').trim();
  if(cleaned.includes(',')&&!/^[-+]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(cleaned))return null;
  const raw=cleaned.replaceAll(',','').replace(/^a (?=(?:hundred|thousand|million)(?:\s|$))/,'one ');
  if(/^[-+]?\d+(?:\.\d+)?$/.test(raw)){const negative=raw.startsWith('-'),[integer,fraction='']=raw.replace(/^[-+]/,'').split('.'),whole=integer.replace(/^0+(?=\d)/,''),tail=fraction.replace(/0+$/,'');return(negative&&(whole!=='0'||tail)?'-':'')+whole+(tail?'.'+tail:'');}
@@ -27,7 +27,7 @@ function numberText(text){
  return seen?String(total+group):null;
 }
 function canonical(tokens){
- const text=tokens.join(' ').normalize('NFKC').replace(/[.!?;:]$/,'');
+ const text=tokens.join(' ').normalize('NFKC').replace(/[,.!?;:]$/,'');
  const unit=text.match(/^([$\u00a3\u20ac])(.+)$/)||text.match(/^(.+?)(%| percent| dollars?| pounds?| euros?)$/i);
  if(unit){const prefix=['$','\u00a3','\u20ac'].includes(unit[1]),amount=numberText(prefix?unit[2]:unit[1]),symbol=prefix?unit[1]:unit[2].trim().toLowerCase(),suffix={'$':'usd','\u00a3':'gbp','\u20ac':'eur','%':'percent',percent:'percent',dollar:'usd',dollars:'usd',pound:'gbp',pounds:'gbp',euro:'eur',euros:'eur'}[symbol];if(amount!==null&&suffix)return '#'+amount+suffix;}
  const number=numberText(text);if(number!==null)return '#'+number;
