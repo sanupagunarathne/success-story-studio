@@ -1,5 +1,44 @@
 # Controlled launch and production reliability
 
+Latest reconciliation afterb6b2141: official API reads confirm original008 video
+`ZHbhF4HzQHc`, channel`UC9qLDryTv9ue1bNQ5Fkxn1A`, processing succeeded,
+private visibility, exact title/description, not-made-for-kids, and zero
+views/likes/comments. Synthetic-media status is absent and the approved custom
+thumbnail is not applied. The original upload claim/grant remain; its prior state
+was archived before supported local confirmation bound the official video ID and
+recorded statistics. No duplicate video upload occurred.
+
+The thumbnail failure was403 `youtube.thumbnail / forbidden`, not an image-format
+error. The same OAuth credential successfully uploaded; the documented upload
+scope supports thumbnails, including Shorts after processing. Channel status
+`longUploadsStatus:eligible` indicates phone verification is still required.
+Owner reported verification, but the one subsequent guarded check still returned
+eligible and stopped before any thumbnail POST. No speculative scope changes or
+thumbnail retries occurred. Owner must confirm Intermediate features are Enabled
+for the exact channel; only then reconsider the existing video's supplied cover.
+[Official channel status](https://developers.google.com/youtube/data/reference/rest/v3/channels),
+[verification](https://support.google.com/youtube/answer/171664),
+[Shorts/API thumbnail support](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set).
+
+Quota was read once: allowance available,14% primary/82% secondary used; next
+resets9 December2026 18:20:17 and14 December2026 20:22:23 Asia/Colombo.
+The owner-authorized011 continuation archived the exact failed preflight and
+restored the same job67826504-c904-4286-a316-190abf03851b under the exclusive lease.
+No attempts or receipts were reset; standard secure/quota admission ran again.
+011-physics-hinton passed initial factual review, generated65.033333s narration
+at calibrated0.91 speed, and completed native Whisper. CAPTION_ALIGNMENT then
+stopped before composition: Geoffrey/Jeffrey name spelling and twenty twenty-four/
+2024 year grouping.183 approved words,182 intervals. Exact script/audio/raw ASR
+and diagnostics are preserved. No composition, critic or render was spent; no
+finished011 video, thumbnail or owner form exists. Do not repeat production or
+silently broaden numerical/name mappings.
+
+The temporary audit was restored to its original inactive nodes/connections and
+credential references. Supported stop/start returned publishing and daily flags
+to false; public release and persistent scheduling remain unauthorized. All796
+prior episode files were checked; only the new011 topic-ledger entry differs,
+and the prior ledger reconstructs exactly. The checkpoints below are historical.
+
 Latest operational continuation frome69f161: owner authorized the exact original008
 private test and submitted form73. Native YouTube upload returned video ID
 `ZHbhF4HzQHc`. The custom-thumbnail request then failed403: authenticated user
