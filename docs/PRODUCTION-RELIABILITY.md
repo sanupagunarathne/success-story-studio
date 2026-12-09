@@ -1,5 +1,28 @@
 # Controlled launch and production reliability
 
+Latest operational continuation frome69f161: owner authorized the exact original008
+private test and submitted form73. Native YouTube upload returned video ID
+`ZHbhF4HzQHc`. The custom-thumbnail request then failed403: authenticated user
+lacks permission to set custom thumbnails. Execution73 stopped for reconciliation;
+immutable upload claim remains, and no duplicate upload is allowed. Metadata,
+audience/disclosure update and final official confirmation were downstream of the
+failed thumbnail step and were not reached. Do not claim those settings, successful
+processing, displayed cover or performance statistics verified. Public release
+remains unauthorized. The publishing runtime was enabled through the supported
+startup switch for this authorized test; it has not yet been restored off.
+
+Exactly one fresh Episode011 run was started. Its preflight stopped at
+`QUOTA_REVIEW_REQUIRED` before topic selection, episode initialization or AI calls.
+No finished011 media/metadata/owner form exists. Do not retry or select012 without
+new authorization after reviewing allowance availability.
+
+Official GET-only reconciliation was prepared but not executed: automatic approval
+review could not complete because its own usage limit was reached. This was not
+an unsafe-action determination. Do not bypass that approval check. Commit/push and
+further elevated operational work await restored review availability or owner
+guidance. Existing media, grants, failed records and earlier owner waits remain.
+The checkpoints below retain their historical context.
+
 Original Episode008 has owner creative acceptance for its original hash only.
 Execution72 is the separate native private-upload authorization wait, bound to
 manifest `64889aa0f11ff12f9b337f269d22d92b9f6e97a224bc7debd2163fd2044a9162`,

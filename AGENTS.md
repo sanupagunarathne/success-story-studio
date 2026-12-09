@@ -89,3 +89,31 @@ Latest final-launch continuation from7071136: owner authorized exactly one fresh
 Latest controlled-launch checkpoint: original008 owner approval is recorded for review2b13b44c-2ec5-421d-a5b3-8483b0f8448c;66 completed by the owner, not the agent.010-medicine-ruvkun ran once in70, failed initial factual review then its first180s correction timeout; no narration/composition/render or finished delivery. Preserve all010 evidence and prior episodes/waits. No011 or010 retry authorized. Existing publishing workflow configured/read-back inactive for exact original008 private manifest64889aa0f11ff12f9b337f269d22d92b9f6e97a224bc7debd2163fd2044a9162; execution71 is a native owner authorization wait. Owner explicitly answered prepare form only; do not upload. No grant/upload, publishing flag or persistent activation authorized. Future-only compact writer/critic prompts, deterministic depiction admission, measured same-voice speed prediction and timeout-only saved-draft validation are implemented without extra calls/timeouts or weakened review. No production rerun validates them live. See docs/PRODUCTION-RELIABILITY.md. Keep failed009/010 and rejected008-visual-r1 blocked; scheduling/publishing off.
 
 Form follow-up:71 was submitted while publishing was disabled and failed PUBLISHING_DISABLED before grant/claim/upload. Preserved71; replacement preparation-only form72 is verified HTTP200. Owner's prepare-only direction remains controlling. Do not submit72, enable publishing or upload without new explicit authorization. All workflows remain inactive.
+
+## Strict Development Efficiency Policy
+
+Focus exclusively on tasks that directly contribute to a complete, high-quality, reliable and monetization-ready BeyondOrdinary launch.
+
+Before undertaking any task, determine whether it materially affects creative quality, production reliability, publishing, security, automation or monetization.
+
+If it does not, defer it until after launch.
+
+Prefer the simplest reliable implementation using existing infrastructure.
+
+Do not overengineer, repeatedly validate unchanged components, create unnecessary demonstrations, produce excessive documentation or expand the project scope.
+
+Group related tasks together and resolve independent blockers concurrently wherever safe.
+
+Use AI allowances efficiently and avoid unnecessary regeneration.
+
+Preserve all essential quality, factual, security and publishing safeguards.
+
+Do not confuse additional development activity with meaningful product progress.
+
+Measure progress through working production outputs and verified operational capabilities.
+
+The objective is maximum product quality with minimum necessary development effort and the shortest possible time to launch.
+
+Latest owner acceptance direction from the supplied Final Production Readiness and Launch brief: do not accept lower creative quality for speed. Require three consecutive independently verified end-to-end production successes without manual creative intervention, each with owner creative acceptance, before claiming reliable unattended production. Those runs are not automatically authorized: inspect011 first and request authorization for any further attempt. Final public-launch acceptance requires demonstrated creative quality/reliability, verified publishing integrations or reliable manual alternatives, verified daily operations, operational approval controls, monetization safeguards and explicit owner final acceptance. Tests alone are insufficient. Retain sources/provenance/disclosures; no monetization promise. No public release or persistent activation without separate authorization.
+
+Latest actual operations frome69f161: owner explicitly authorized original008 private upload and one fresh011. Form73 confirmations led to one native upload returning ZHbhF4HzQHc. Thumbnail failed403 permission;73 stopped needs_reconciliation before downstream metadata/audience/disclosure update and final official confirmation. Preserve immutable claim4f7ec3a81d8be26a1c09f716df019a678f02d32b11e80e3f1f37c9cc12c3c107 and granta3ffe5f6-fea7-4434-9d8e-8bff10698a74. Never repeat the upload or create a new grant blindly. Publishing runtime was enabled for this authorized test and has not been restored off; persistent schedules/workflows remain inactive.011 stopped QUOTA_REVIEW_REQUIRED during preflight before selection or AI; no011 delivery or creative pass. No further production is authorized. The GET-only YouTube reconciliation was not executed because automatic approval review itself hit a usage limit; do not bypass review. See docs/PRODUCTION-RELIABILITY.md for unresolved verification/operational limits. Earlier form-only instructions are superseded only by this exact private-test authorization; public release remains unauthorized.
