@@ -1,5 +1,10 @@
 # Current connection checkpoint
 
+For the current ordered owner actions and private-first YouTube launch procedure,
+use [final production and launch readiness](FINAL-PRODUCTION-LAUNCH.md). It includes
+the read-only Analytics scopes, prepared Meta connection actions and manual TikTok
+path. Other platform setup does not block the YouTube test.
+
 Latest status: [consolidated launch report](ACCELERATED-LAUNCH.md). The owner reports all four accounts created and Facebook/Instagram linked in Business Suite. YouTube channel access is live-verified; its Analytics API is not enabled/used in the project. Prepared [Meta native Reels exports](META-REELS.md) are unimported and need app permissions/credentials and controlled tests. No upload occurred. Use OPERATING-GUIDE.md for explicit startup switches; setup checkpoints below retain their historical context.
 
 The owner connected **BeyondOrdinary YouTube** to publishing/performance nodes and confirmed OAuth Audience is **In production**. A read-only official API request verified channel **UC9qLDryTv9ue1bNQ5Fkxn1A**, **@beyondordinaryframe**, on2026-12-08. See [current verification and scope limits](BEYONDORDINARY-LAUNCH.md#youtube-verification-and-oauth). No upload occurred; all workflows and publishing remain disabled. Instagram/Facebook/TikTok retain manual packages only.

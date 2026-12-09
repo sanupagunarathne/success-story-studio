@@ -1,5 +1,11 @@
 # BeyondOrdinary — consolidated launch checkpoint
 
+Superseded current checkpoint: [final production and launch readiness](FINAL-PRODUCTION-LAUNCH.md).
+One separately authorized009 narration/timing recovery failed duration and strict
+alignment; no more generation followed. Original008 is prepared as a fallback
+private-test candidate, pending creative acceptance and separate upload authority.
+The historical run and preservation evidence below remain unchanged.
+
 Continuation from `af6b88f`, feature/end-to-end-automation, 8–9 December 2026.
 
 **Episode009 is blocked, as the owner requested after an inconclusive audio review.**

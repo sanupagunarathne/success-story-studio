@@ -1,5 +1,12 @@
 # BeyondOrdinary operator guide
 
+Latest owner-authorized recovery and exact launch/activation instructions:
+[final production and launch report](FINAL-PRODUCTION-LAUNCH.md). The separate009
+narration-r1 failed duration and alignment; its one new attempt is exhausted.
+Original008 is a prepared fallback candidate, still requiring creative acceptance
+and separate private-upload authorization. Historical009 instructions below apply
+to the preserved original, not permission for another recovery.
+
 Current state: [Episode009 blocked by an unclear audio/ASR word](EPISODE009.md).
 Scheduling, publishing and all workflows are off. The owner explicitly kept009
 blocked. No new production, replacement, approval or upload follows from startup.

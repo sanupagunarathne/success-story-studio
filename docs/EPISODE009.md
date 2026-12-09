@@ -1,5 +1,12 @@
 # Episode009 — preserved at caption alignment
 
+Latest continuation from7071136: one owner-authorized replacement narration and
+Whisper timing were saved separately as `009-chemistry-baker-narration-r1`.
+Audio58.036s failed the59–88s band, and strict alignment again rejected approved
+`in` versus raw ASR `and` at24.42–24.48s. No override, further narration,
+composition or render followed. Original evidence below is unchanged. See the
+[consolidated production and launch report](FINAL-PRODUCTION-LAUNCH.md).
+
 **David Baker and the Protein With No Known Match**
 
 Exactly one fresh episode ran from automatic discovery in n8n execution67.
