@@ -99,7 +99,7 @@
 @@ -211,12 +217,13 @@
  .to("#outputLegs",{attr:{d:"M487 909 455 957 432 1005 414 1005 M487 909 508 958 522 1004 541 1004"},duration:.20},47.90)
  .to("#outputShadow",{x:64,duration:.20},47.90)
- 
+
 -.to("#newCard",{opacity:1,y:13,duration:.83,ease:"power2.inOut"},48.10)
 -.to("#outputArms",{attr:{d:"M483 825 515 862 574 829 M489 826 534 811 640 837"},duration:.83,ease:"power2.inOut"},48.10)
 +.set("#newCard",{opacity:1,y:-78},48.10)
@@ -120,7 +120,7 @@
 -.set("#outputArms",{attr:{d:"M477 905 544 929 635 846 M485 905 562 876 701 854"}},50.27)
 +.set("#outputArms",{attr:{d:"M477 905 544 929 635 862 M485 905 562 876 701 862"}},50.27)
  .to("#comparePeaks",{opacity:1,duration:.37},50.27);
- 
+
  main.set("#view8",{scale:1.13,svgOrigin:"492 743"},51.34)
 @@ -300,3 +307,6 @@
  .to("#prizeJoin",{attr:{"stroke-dashoffset":0},duration:.43,ease:"power1.out"},62.77)
@@ -142,7 +142,7 @@
  | 8.94 | A side route appears, and a line follows it from the grid toward a new destination. |
 @@ -37,3 +37,5 @@
  | 61.95 | In inscription detail, the trace from the network exhibit meets the first trace. Their common stem reaches the award, and the framing moves in on the inscription. |
- 
+
  The figure is scheduled on screen for about 89% of the 66.233-second composition. All nine scenes use a figure to establish or act on the central relationship. The 31 developments above average about 28 per minute. These counts come from the source timing.
 +
 +Supervised finishing: six foot swings now clear risers before landing; third damaged cell is actually repaired; resolved image waits for final landing. Native slot clip paths show delivery/emergence. Door is excluded from the54.88s exhibit-detail cut. No additional narrative beats claimed.
