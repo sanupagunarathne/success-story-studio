@@ -1,7 +1,7 @@
 {
   "manualCreativeCoding": true,
   "autonomousCompositionCalls": 0,
-  "rendered": false,
+  "rendered": true,
   "preservedInputs": {
     "script.txt": "5ddea2460345200b6a6027d0fc1b437be3513fbcd811c42245e34c9aa42cec84",
     "assets/narration.wav": "059584f9d548526fb75db4036a169486f640b1e41ecb4986b44e7d81ad5e6528",
@@ -19,8 +19,109 @@
     "DESIGN.md": "c874ef28ab34fa42ea638898c78996420630642ce77d0ad2b8ab2ab0f1d65cc7"
   },
   "reviewPacketHash": "244c79439c7a0941c2bf2475cf652f697c41a04364be55ce69e2770cc9dac534",
-  "reviewGate": "Blocked: passed=true with nonempty creativeReview.issues; explicit schema clarification authorization pending",
+  "reviewGate": "Passed after owner-authorized independent schema-only clarification; original preserved",
   "previewFrames": 20,
   "publicPublishing": false,
-  "persistentScheduling": false
+  "persistentScheduling": false,
+  "finishedAt": "2026-12-10T15:40:46.275Z",
+  "executionId": "83",
+  "reviewId": "4fd0b151-4245-463c-b221-450e85fd86bb",
+  "ownerApproval": false,
+  "unattendedReliabilityAccepted": false,
+  "renderCalls": 1,
+  "upstreamRepeated": false,
+  "captionAttachment": "Existing controller-owned deterministic utility; approved183 words/raw182 intervals preserved",
+  "captions": {
+    "ok": true,
+    "cues": 30,
+    "words": 183,
+    "minimumHoldSeconds": 1.5200000000000031,
+    "maximumCharactersPerSecond": 21.11111111111111,
+    "fontPx": 46
+  },
+  "output": {
+    "video": "production/episodes/011-physics-hinton/episode.mp4",
+    "thumbnail": "production/episodes/011-physics-hinton/thumbnail.jpg",
+    "durationSeconds": 66.233333,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1987,
+    "videoSha256": "c1218c1391e41eb2c85d84fe2ce35a718e905534f2074c9ba3f7b8658bfdaca5",
+    "thumbnailSha256": "84dab184033427b1c301d0359292c219990dce95f353eeb658b457db83f1a0b2"
+  },
+  "technicalPassed": true,
+  "fullDecodePassed": true,
+  "audioPlacementPassed": true,
+  "narrationWindows": [
+    {
+      "startSeconds": 0,
+      "correlation": 0.9991243087782912,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 10,
+      "correlation": 0.9989216681416025,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 20,
+      "correlation": 0.9988026521060978,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 30,
+      "correlation": 0.9988103380095212,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 40,
+      "correlation": 0.9988220504238223,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 50,
+      "correlation": 0.9988605169691839,
+      "lagMilliseconds": 0
+    },
+    {
+      "startSeconds": 60,
+      "correlation": 0.998930289975671,
+      "lagMilliseconds": 0
+    }
+  ],
+  "preRenderSourceHash": "6b1c520d6290dced1dc6d2b5d27cb04e4fe5c6de39ed9e0ea6d9e37f24b63c37",
+  "ownerFormGET": 200,
+  "independentReview": {
+    "supported": true,
+    "creativePassed": true,
+    "blockingIssues": [],
+    "observations": [
+      "At 16.35â€“17.25s, #probeLegs moves the forward foot horizontally at floor height. At 53.40â€“54.16s, #galleryLegs shifts the rear foot with little lift. These read more clearly as weight transfers than planted steps. The display comparison and the panel reveal still read.",
+      "The #stairs sequence holds the profile for 8.61s, with its only push-in near the landing at 26.60s. #overlook widens on the same axis. Distinct physical developments carry both scenes, but the camera-angle cadence is uneven.",
+      "The last new information arrives when #prizeJoin completes at 63.20s. The inscription remains for about 3.03s after the join. The 64.39s push-in and exhibit fade change the framing during that dwell, which gives the viewer time to read."
+    ]
+  },
+  "decodedVisualInspection": {
+    "frames": 9,
+    "times": [
+      0.975,
+      13.26,
+      34.375,
+      64.6,
+      22.25,
+      24.8,
+      48.5,
+      48.93,
+      55.8
+    ],
+    "thumbnailInspected": true,
+    "scope": "Sampled decoded frames, not continuous owner playback or owner acceptance"
+  },
+  "finalSourceHashes": {
+    "index.html": "76c7ccacac25122d0f9c4ab1697a0f073a486a1c1334a54273d1edd928cf1c3c",
+    "motion.js": "438277dca06a67b6f160bb22a656d84fd57ce625f51daf999f1598a202f00570",
+    "DESIGN.md": "c874ef28ab34fa42ea638898c78996420630642ce77d0ad2b8ab2ab0f1d65cc7",
+    "captions/native-captions.json": "dcf236e9a96762eb83fc7a2f27f664e910d074cb3f13d9f5360934eb6e0bc9c0"
+  }
 }
