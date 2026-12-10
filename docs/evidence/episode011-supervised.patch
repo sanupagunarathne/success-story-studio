@@ -1,0 +1,148 @@
+--- a/production/episodes/011-physics-hinton/index.html
++++ b/production/episodes/011-physics-hinton/index.html
+@@ -37,8 +37,8 @@
+ <ellipse class="shadow" cx="296" cy="972" rx="112" ry="17"/>
+ <path id="feedLegs" class="stick" d="M285 833 254 895 224 961 208 961 M285 833 325 891 342 956 361 956"/>
+ <g id="feedBody"><path class="stick" d="M285 833Q283 771 298 732"/><g id="feedHead"><circle class="head" cx="310" cy="694" r="34"/><path id="feedEyes" class="face" d="M318 686l7-2m-7 17q5 3 9-2"/></g></g>
+-<g id="feed"><use href="#hurt" transform="translate(360 704) scale(.75)"/><use id="feedRecovered" class="off" href="#peak" transform="translate(360 704) scale(.75)"/></g>
+-<path id="matchRoute" class="off" d="M548 780Q538 780 536 759L531 742H521m7-7-7 7 7 7" fill="none" stroke="#85C89B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
++<defs><clipPath id="feedOpening"><path d="M0 0H447V1920H0Z M447 687H529V770H447Z"/></clipPath></defs><g clip-path="url(#feedOpening)"><g id="feed"><use href="#hurt" transform="translate(360 704) scale(.75)"/><use id="feedRecovered" class="off" href="#peak" transform="translate(360 704) scale(.75)"/></g>
++</g><path id="matchRoute" class="off" d="M548 780Q538 780 536 759L531 742H521m7-7-7 7 7 7" fill="none" stroke="#85C89B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="feedArms" class="stick thin" d="M295 740 331 796 365 765 M296 744 350 737 447 759"/>
+ </g></svg></section>
+ <section id="junction" class="scene clip" data-start="5.95" data-duration="4.67" data-track-index="3">
+@@ -77,7 +77,7 @@
+ <path d="M150 688h630m-480 94h480m-326 94h326" fill="none" stroke="#596e7e" stroke-width="2" stroke-dasharray="12 12"/>
+ <path class="deck" d="M150 548h630v82H150zM150 688h150v94h154v94h154v102h172v86H150z"/>
+ <path d="M150 688h150v94h154v94h154v102h172" fill="none" stroke="#f1f1ef" stroke-width="6"/>
+-<g transform="translate(495 542) scale(.93)"><use href="#hurt"/><rect id="stairPixel" class="off" x="1" y="1" width="28" height="28" fill="#18232d"/><rect id="stairFix" class="off blue" x="61" y="61" width="28" height="28"/><rect id="stairClean" class="off" x="91" y="91" width="28" height="28" fill="#18232d"/></g>
++<g transform="translate(495 542) scale(.93)"><use href="#hurt"/><rect x="91" y="91" width="28" height="28" fill="#ED908C"/><rect id="stairPixel" class="off" x="1" y="1" width="28" height="28" fill="#18232d"/><rect id="stairFix" class="off blue" x="61" y="61" width="28" height="28"/><rect id="stairClean" class="off" x="91" y="91" width="28" height="28" fill="#18232d"/></g>
+ <path id="energyDrop" class="off" d="M779 649v200m-11-12 11 12 11-12" fill="none" stroke="#F0CC78" stroke-width="4" stroke-linecap="round"/>
+ <circle id="energyLevel" class="off" cx="779" cy="660" r="9" fill="#F0CC78" stroke="#293642" stroke-width="3"/>
+ <g id="bottomImage" class="off"><use href="#peak" transform="translate(663 854) scale(.90)"/><path d="M655 971h114" stroke="#85C89B" stroke-width="5"/></g>
+@@ -141,12 +141,12 @@
+ <text class="lab" x="197" y="628">Categories</text><text class="lab" x="513" y="633">New example</text>
+ <path d="m207 683 175-22v43l-175 21zm0 66 175-21v45l-175 20zM497 748l232 10v50l-232-13z" fill="#3a4857" stroke="#718093" stroke-width="3"/>
+ <use href="#other" transform="translate(218 748) scale(.35)"/><use href="#sample" transform="translate(217 681) scale(.34)"/><use href="#sample" transform="translate(710 844) scale(.57)"/>
+-<g id="sortCard"><use href="#sample" transform="translate(325 763) scale(.43)"/></g>
+-<path id="sortResult" class="off" d="m207 683 175-22v43l-175 21z" fill="none" stroke="#85C89B" stroke-width="4" stroke-linejoin="round"/>
++<defs><clipPath id="categoryOpening"><path d="M0 709 207 683 382 661 1080 573V1920H0Z"/></clipPath><clipPath id="outletOpening"><path d="M497 748 729 758V1920H497Z"/></clipPath></defs><g clip-path="url(#categoryOpening)"><g id="sortCard"><use href="#sample" transform="translate(325 763) scale(.43)"/></g>
++</g><path id="sortResult" class="off" d="m207 683 175-22v43l-175 21z" fill="none" stroke="#85C89B" stroke-width="4" stroke-linejoin="round"/>
+ <path id="outputReady" class="off" d="M498 806h233" stroke="#85C89B" stroke-width="5"/>
+ <path d="M498 806h233" stroke="#718093" stroke-width="3"/>
+-<g id="newCard" class="off"><use href="#generated" transform="translate(573 754) scale(.65)"/></g>
+-<g id="catch" class="off"><use href="#generated" transform="translate(573 767) scale(.65)"/></g>
++<g clip-path="url(#outletOpening)"><g id="newCard" class="off"><use href="#generated" transform="translate(573 754) scale(.65)"/></g>
++</g><g id="catch" class="off"><use href="#generated" transform="translate(573 767) scale(.65)"/></g>
+ <g id="comparePeaks" class="off"><path d="m667 823 9-13 11 15m40 56 12-13 11 13" fill="none" stroke="#F0CC78" stroke-width="3" stroke-linecap="round"/></g>
+ <defs><clipPath id="outputDetailEdge"><path d="M0 0H1080V1035H0Z"/></clipPath></defs>
+ <g id="outputActor"><ellipse id="outputShadow" class="shadow" cx="414" cy="1009" rx="84" ry="14"/><path id="outputLegs" class="stick" d="M407 904 382 960 367 1005 350 1005 M407 904 438 961 459 1004 478 1004"/>
+--- a/production/episodes/011-physics-hinton/motion.js
++++ b/production/episodes/011-physics-hinton/motion.js
+@@ -69,31 +69,37 @@
+ main.to("#stairArms",{attr:{d:"M248 535 271 566 314 566 M247 537 218 561 201 583"},duration:.7},20.18)
+ .to("#lookBody",{x:12,duration:.7},20.18)
+ .to("#stairLegs",{attr:{d:"M241 594 215 635 198 685 180 685 M241 594 264 633 273 685 291 685"},duration:.7},20.18)
+-.to("#bottomImage",{opacity:.6,duration:.4},20.83)
++.set("#bottomImage",{opacity:0},20.83)
+ .to("#stairHead",{rotation:15,svgOrigin:"247 522",duration:.44},20.18)
+ .to("#energyDrop,#energyLevel",{opacity:1,duration:.45},21.15)
+-.to("#lookBody",{x:60,y:39,duration:.42,ease:"power1.in"},22.09)
+-.to("#stairArms",{attr:{d:"M296 574 333 602 362 611 M295 576 270 606 250 629"},duration:.42,ease:"power1.in"},22.09)
+-.to("#stairLegs",{attr:{d:"M289 633 280 650 273 685 291 685 M289 633 332 709 376 779 395 779"},duration:.42,ease:"power1.in"},22.09)
+-.to("#lookBody",{x:145,y:94,duration:.44,ease:"power1.out"},22.51)
+-.to("#stairArms",{attr:{d:"M381 629 416 654 443 651 M380 631 354 657 336 681"},duration:.44,ease:"power1.out"},22.51)
+-.to("#stairLegs",{attr:{d:"M374 688 338 733 322 779 304 779 M374 688 388 734 376 779 395 779"},duration:.44,ease:"power1.out"},22.51)
++.to("#stairLegs",{attr:{d:"M261.571 610.714 229.786 635.857 198 685 180 685 M261.571 610.714 300.786 623.357 340 660 358 660"},duration:0.18,ease:"none"},22.09)
++.to("#stairLegs",{attr:{d:"M289 633 243.5 647 198 685 180 685 M289 633 332.5 694 376 779 395 779"},duration:0.24,ease:"none"},22.27)
++.to("#lookBody",{x:60,y:39,duration:.42,ease:"none"},22.09)
++.to("#stairArms",{attr:{d:"M296 574 333 602 362 611 M295 576 270 606 250 629"},duration:.42,ease:"none"},22.09)
++.to("#stairLegs",{attr:{d:"M323.773 655.5 332.886 645.75 342 660 324 660 M323.773 655.5 349.886 705.25 376 779 395 779"},duration:0.18,ease:"none"},22.51)
++.to("#stairLegs",{attr:{d:"M374 688 348 721.5 322 779 304 779 M374 688 375 721.5 376 779 395 779"},duration:0.26,ease:"none"},22.69)
++.to("#lookBody",{x:145,y:94,duration:.44,ease:"none"},22.51)
++.to("#stairArms",{attr:{d:"M381 629 416 654 443 651 M380 631 354 657 336 681"},duration:.44,ease:"none"},22.51)
++.to("#stairLegs",{attr:{d:"M403.571 705.571 362.786 730.286 322 779 304 779 M403.571 705.571 451.786 717.786 500 754 518 754"},duration:0.18,ease:"none"},24.03)
++.to("#stairLegs",{attr:{d:"M443 729 382.5 742 322 779 304 779 M443 729 489 788.5 535 872 554 872"},duration:0.24,ease:"none"},24.21)
++.to("#lookBody",{x:214,y:135,duration:.42,ease:"none"},24.03)
++.to("#stairArms",{attr:{d:"M450 670 489 706 517 703 M449 672 417 708 400 737"},duration:.42,ease:"none"},24.03)
++.to("#stairLegs",{attr:{d:"M478.182 750.273 487.091 740.136 496 754 478 754 M478.182 750.273 506.591 799.136 535 872 554 872"},duration:0.18,ease:"none"},24.45)
++.to("#stairLegs",{attr:{d:"M529 781 502.5 814.5 476 872 458 872 M529 781 532 814.5 535 872 554 872"},duration:0.26,ease:"none"},24.63)
++.to("#lookBody",{x:300,y:187,duration:.44,ease:"none"},24.45)
++.to("#stairArms",{attr:{d:"M536 722 559 755 587 746 M535 724 515 752 500 778"},duration:.44,ease:"none"},24.45)
++.to("#stairLegs",{attr:{d:"M552.625 801.625 514.312 824.812 476 872 458 872 M552.625 801.625 601.312 812.312 650 847 668 847"},duration:0.18,ease:"none"},25.38)
++.to("#stairLegs",{attr:{d:"M592 836 534 842 476 872 458 872 M592 836 636.5 893.5 681 975 699 975"},duration:0.30,ease:"none"},25.56)
++.to("#lookBody",{x:363,y:242,duration:.48,ease:"none"},25.38)
++.to("#stairArms",{attr:{d:"M599 777 623 824 662 861 M598 779 576 814 557 844"},duration:.48,ease:"none"},25.38)
++.to("#stairLegs",{attr:{d:"M612.077 859.538 631.038 841.269 650 847 632 847 M612.077 859.538 646.538 905.269 681 975 699 975"},duration:0.18,ease:"none"},25.86)
++.to("#stairLegs",{attr:{d:"M650 904 643 927.5 636 975 618 975 M650 904 665.5 927.5 681 975 699 975"},duration:0.34,ease:"none"},26.04)
++.to("#lookBody",{x:421,y:310,duration:.52,ease:"none"},25.86)
++.to("#stairArms",{attr:{d:"M657 845 678 878 699 896 M656 847 628 882 610 913"},duration:.52,ease:"none"},25.86)
+ .to("#stairPixel",{opacity:1,duration:.3},22.95)
+ .to("#energyLevel",{y:64,duration:.32},22.95)
+-.to("#lookBody",{x:214,y:135,duration:.42,ease:"power1.in"},24.03)
+-.to("#stairArms",{attr:{d:"M450 670 489 706 517 703 M449 672 417 708 400 737"},duration:.42,ease:"power1.in"},24.03)
+-.to("#stairLegs",{attr:{d:"M443 729 411 755 376 779 395 779 M443 729 485 775 535 872 554 872"},duration:.42,ease:"power1.in"},24.03)
+-.to("#lookBody",{x:300,y:187,duration:.44,ease:"power1.out"},24.45)
+-.to("#stairArms",{attr:{d:"M536 722 559 755 587 746 M535 724 515 752 500 778"},duration:.44,ease:"power1.out"},24.45)
+-.to("#stairLegs",{attr:{d:"M529 781 496 826 476 872 458 872 M529 781 556 825 535 872 554 872"},duration:.44,ease:"power1.out"},24.45)
+ .to("#stairFix",{opacity:1,duration:.32},24.89)
+ .to("#energyLevel",{y:126,duration:.32},24.89)
+-.to("#lookBody",{x:363,y:242,duration:.48,ease:"power1.in"},25.38)
+-.to("#stairArms",{attr:{d:"M599 777 623 824 662 861 M598 779 576 814 557 844"},duration:.48,ease:"power1.in"},25.38)
+-.to("#stairLegs",{attr:{d:"M592 836 564 852 535 872 554 872 M592 836 648 906 681 975 699 975"},duration:.48,ease:"power1.in"},25.38)
+-.to("#lookBody",{x:421,y:310,duration:.52,ease:"power1.out"},25.86)
+-.to("#stairArms",{attr:{d:"M657 845 678 878 699 896 M656 847 628 882 610 913"},duration:.52,ease:"power1.out"},25.86)
+-.to("#stairLegs",{attr:{d:"M650 904 621 938 616 975 601 975 M650 904 683 927 681 975 699 975"},duration:.52,ease:"power1.out"},25.86)
+ .to("#bottomImage,#stairClean",{opacity:1,duration:.38},26.37)
+ .to("#energyLevel",{y:179,duration:.38},26.37)
+ .to("#view4",{scale:1.18,x:-32,y:9,svgOrigin:"680 907",duration:.82},26.60)
+@@ -211,12 +217,13 @@
+ .to("#outputLegs",{attr:{d:"M487 909 455 957 432 1005 414 1005 M487 909 508 958 522 1004 541 1004"},duration:.20},47.90)
+ .to("#outputShadow",{x:64,duration:.20},47.90)
+ 
+-.to("#newCard",{opacity:1,y:13,duration:.83,ease:"power2.inOut"},48.10)
+-.to("#outputArms",{attr:{d:"M483 825 515 862 574 829 M489 826 534 811 640 837"},duration:.83,ease:"power2.inOut"},48.10)
++.set("#newCard",{opacity:1,y:-78},48.10)
++.to("#newCard",{y:13,duration:.83,ease:"power2.inOut"},48.10)
++.to("#outputArms",{attr:{d:"M483 825 515 862 574 845 M489 826 534 811 640 845"},duration:.83,ease:"power2.inOut"},48.10)
+ .set("#newCard",{opacity:0},48.93)
+ .set("#catch",{opacity:1},48.93)
+ .to("#catch",{x:61,y:17,duration:1,ease:"power2.inOut"},49.21)
+-.to("#outputArms",{attr:{d:"M497 833 558 878 635 846 M503 834 572 817 701 854"},duration:1,ease:"power2.inOut"},49.21)
++.to("#outputArms",{attr:{d:"M497 833 558 878 635 862 M503 834 572 817 701 862"},duration:1,ease:"power2.inOut"},49.21)
+ .to("#outputTorso",{attr:{d:"M505 919 506 865 500 826"},duration:1,ease:"power2.inOut"},49.21)
+ .to("#outputHead",{x:150,y:13,rotation:12,svgOrigin:"362 782",duration:1,ease:"power2.inOut"},49.21)
+ .to("#outputLegs",{attr:{d:"M505 919 466 960 432 1005 414 1005 M505 919 522 958 522 1004 541 1004"},duration:1,ease:"power2.inOut"},49.21)
+@@ -229,7 +236,7 @@
+ .set("#outputShadow",{x:42,y:172},50.27)
+ .set("#outputHead",{x:133,y:73,scale:1.36,rotation:9},50.27)
+ .set("#outputProfile",{opacity:0},50.27)
+-.set("#outputArms",{attr:{d:"M477 905 544 929 635 846 M485 905 562 876 701 854"}},50.27)
++.set("#outputArms",{attr:{d:"M477 905 544 929 635 862 M485 905 562 876 701 862"}},50.27)
+ .to("#comparePeaks",{opacity:1,duration:.37},50.27);
+ 
+ main.set("#view8",{scale:1.13,svgOrigin:"492 743"},51.34)
+@@ -300,3 +307,6 @@
+ .to("#prizeJoin",{attr:{"stroke-dashoffset":0},duration:.43,ease:"power1.out"},62.77)
+ .to("#prizeExhibits",{opacity:.72,duration:.78},64.39)
+ .to("#prizeView",{scale:1.27,x:-12,y:-8,svgOrigin:"467 690",duration:.84},64.39);
++
++// Supervised source-bound interaction repairs.
++main.to("#feed",{opacity:0,duration:.35},2.56).to("#sortCard",{opacity:0,duration:.28},45.99).set("#door",{opacity:0},54.88);
+--- a/production/episodes/011-physics-hinton/DESIGN.md
++++ b/production/episodes/011-physics-hinton/DESIGN.md
+@@ -6,7 +6,7 @@
+ |---|---|
+ | 0.62 | The figure braces and feeds the damaged tile into the angled rack. |
+ | 3.02 | The closest stored picture is outlined, and the figure steps closer to inspect it. |
+-| 4.14 | In rack detail, a trace leads from the stored match to the input, which resolves into the recovered picture. |
++| 4.14 | In rack detail, a trace links the stored match to the input aperture; the intact stored picture remains visible. |
+ | 6.06 | From the oblique view of the fork, the figure bends and raises the recovered grid. |
+ | 7.75 | The figure lowers the grid onto the fork and withdraws its hands. |
+ | 8.94 | A side route appears, and a line follows it from the grid toward a new destination. |
+@@ -37,3 +37,5 @@
+ | 61.95 | In inscription detail, the trace from the network exhibit meets the first trace. Their common stem reaches the award, and the framing moves in on the inscription. |
+ 
+ The figure is scheduled on screen for about 89% of the 66.233-second composition. All nine scenes use a figure to establish or act on the central relationship. The 31 developments above average about 28 per minute. These counts come from the source timing.
++
++Supervised finishing: six foot swings now clear risers before landing; third damaged cell is actually repaired; resolved image waits for final landing. Native slot clip paths show delivery/emergence. Door is excluded from the54.88s exhibit-detail cut. No additional narrative beats claimed.

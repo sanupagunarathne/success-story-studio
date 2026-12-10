@@ -1,0 +1,26 @@
+{
+  "manualCreativeCoding": true,
+  "autonomousCompositionCalls": 0,
+  "rendered": false,
+  "preservedInputs": {
+    "script.txt": "5ddea2460345200b6a6027d0fc1b437be3513fbcd811c42245e34c9aa42cec84",
+    "assets/narration.wav": "059584f9d548526fb75db4036a169486f640b1e41ecb4986b44e7d81ad5e6528",
+    "captions/transcript.json": "bda5da948356e32fe14200cae8daaaa629089106b522e6c2d9be5e18e05f84fb",
+    "captions/visual-timing.json": "e856f90e7b21c5ebbc93ade10f72b0dc5ea3179e68bc86e0b2c3873e3a81c493",
+    "captions/owner-asr-spellings.json": "0b7bb20e843da74e16d02f1b0b9d4ace5a537728ffdc22c81ae7537105acc629",
+    "research/sources.json": "cfb707efff2342da85340ad6b7dbf2ad00063dae2e1f805909a68d33cd9f7b5b",
+    "research/script-agent.json": "58b060dd49b0373c58270dfb7948987d67b72999a8e23a5e7a2a3d84a9c86be3",
+    "research/script-review.json": "f46c917b9a9d7f334f1628bd5ced2683c66d13ec03f01d681350acae8302b2dd",
+    "thumbnail/index.html": "342f6ff0c7fdb7e5cdbb682b79517ec50f043c98157027f2006a013e4bd31c87"
+  },
+  "sourceHashes": {
+    "index.html": "234ee370090316efd441f98dbe3bdd236f27f1f657c9852677cbc549e1c82cb3",
+    "motion.js": "876d34cc58432795bb87837652487e8535b5f034427635a174a41c36b5467851",
+    "DESIGN.md": "c874ef28ab34fa42ea638898c78996420630642ce77d0ad2b8ab2ab0f1d65cc7"
+  },
+  "reviewPacketHash": "244c79439c7a0941c2bf2475cf652f697c41a04364be55ce69e2770cc9dac534",
+  "reviewGate": "Blocked: passed=true with nonempty creativeReview.issues; explicit schema clarification authorization pending",
+  "previewFrames": 20,
+  "publicPublishing": false,
+  "persistentScheduling": false
+}
